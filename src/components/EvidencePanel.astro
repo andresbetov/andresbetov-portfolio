@@ -1,0 +1,42 @@
+---
+interface Props {
+  description: string;
+}
+
+const { description } = Astro.props;
+---
+
+<figure class="evidence-panel">
+  <div class="evidence-panel-visual" aria-hidden="true">
+    <slot />
+  </div>
+  <figcaption class="evidence-panel-description">{description}</figcaption>
+</figure>
+
+<style>
+  .evidence-panel {
+    position: relative;
+    display: flex;
+    block-size: 100%;
+    flex-direction: column;
+    overflow: clip;
+    margin: 0;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-base);
+  }
+
+  .evidence-panel-visual {
+    min-block-size: 0;
+    flex: 1;
+  }
+
+  .evidence-panel-description {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

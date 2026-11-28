@@ -12,16 +12,24 @@
 
   /* Primitive: ink */
   --color-ink-50: #edf2ff;
+  --color-ink-200: #ccd5e8;
   --color-ink-300: #aab8dc;
+  --color-ink-350: #a1b0d4;
   --color-ink-400: #8294c4;
+  --color-ink-450: #8e9bbf;
 
   /* Primitive: accents */
   --color-blue-400: #7b9bff;
+  --color-blue-450: #7c8cff;
   --color-teal-400: #3fd6c0;
   --color-amber-400: #ffb84d;
+  --color-amber-450: #ffb454;
+  --color-violet-300: #b8c0ff;
   --color-violet-400: #b89bff;
   --color-rose-400: #ff7b8e;
   --color-periwinkle-300: #9eb0f2;
+  --color-periwinkle-400: #9eb0d9;
+  --color-slate-400: #7f8cad;
 
   /* Surfaces */
   --color-bg-base: var(--color-navy-950);
@@ -52,14 +60,20 @@
   --color-orbit-label: rgb(170 184 220 / 90%);
   --color-mask: #000;
   --color-grid-dot: rgb(170 184 220 / 16%);
+  --color-evidence-dot: rgb(183 198 255 / 15%);
   --color-glow-coral: rgb(255 123 142 / 14%);
   --color-glow-ambient: rgb(123 155 255 / 10%);
+  --color-glow-chart: rgb(124 140 255 / 16%);
   --color-glow-services: rgb(63 214 192 / 28%);
   --color-glow-data: rgb(255 184 77 / 28%);
   --color-glow-stack-edge: rgb(123 155 255 / 85%);
   --color-glow-stack-services: rgb(63 214 192 / 85%);
   --color-glow-stack-data: rgb(255 184 77 / 85%);
   --color-glow-stack-fault: rgb(255 123 142 / 85%);
+
+  /* Figma gives the amber satellite a teal halo. */
+  --color-glow-satellite-amber: rgb(63 214 192 / 90%);
+  --color-glow-satellite-violet: rgb(184 155 255 / 90%);
 
   /* Tier (layer) colors */
   --color-tier-edge: var(--color-blue-400);
@@ -98,6 +112,16 @@
   --color-viz-holdout: rgb(184 155 255 / 13%);
   --color-viz-holdout-border: rgb(184 155 255 / 70%);
 
+  /* Data visualization */
+  --color-chart-blue: var(--color-blue-450);
+  --color-chart-amber: var(--color-amber-450);
+  --color-chart-lavender: var(--color-violet-300);
+  --color-chart-slate: var(--color-slate-400);
+  --color-chart-label: var(--color-periwinkle-400);
+  --color-chart-value: var(--color-ink-200);
+  --color-chart-muted: var(--color-ink-450);
+  --color-chart-footnote: var(--color-ink-350);
+
   /* Typography families and weights */
   --font-display:
     "Bricolage Grotesque", "Bricolage Grotesque Variable", sans-serif;
@@ -120,6 +144,9 @@
   --type-display-m-size: 2.125rem;
   --type-display-m-line-height: 2.375rem;
   --type-display-m-tracking: -0.025em;
+  --type-heading-l-size: 1.5rem;
+  --type-heading-l-line-height: 1.75rem;
+  --type-heading-l-tracking: -0.02em;
   --type-heading-m-size: 1.25rem;
   --type-heading-m-line-height: 1.625rem;
   --type-heading-m-tracking: -0.005em;
@@ -129,6 +156,8 @@
   --type-body-l-line-height: 1.75rem;
   --type-body-m-size: 0.9375rem;
   --type-body-m-line-height: 1.375rem;
+  --type-body-caption-size: 0.8125rem;
+  --type-body-caption-line-height: 1.0625rem;
   --type-body-s-size: 0.75rem;
   --type-body-s-line-height: 1rem;
 
@@ -154,6 +183,10 @@
   --type-code-caps-s-tracking: 0.08em;
   --type-code-block-size: 0.8125rem;
   --type-code-block-line-height: 1.625rem;
+  --type-chart-label-size: 0.625rem;
+  --type-chart-label-line-height: 0.75rem;
+  --type-chart-axis-size: 0.5625rem;
+  --type-chart-axis-line-height: 0.75rem;
 
   /* Spacing */
   --space-4: 0.25rem;

@@ -1,17 +1,38 @@
 ---
+import type { Tier } from "../data/tiers";
+
 interface Props {
-  iconSrc: string;
+  iconSrc?: string;
   label: string;
+  lead?: string;
+  tier?: Extract<Tier, "edge" | "data">;
+  variant?: "tile" | "dot";
 }
 
-const { iconSrc, label } = Astro.props;
+const { iconSrc, label, lead, tier = "edge", variant = "tile" } = Astro.props;
 ---
 
-<li class="feature-row">
-  <span class="feature-row-tile" aria-hidden="true">
-    <img src={iconSrc} width="16" height="16" alt="" />
+<li class:list={["feature-row", { "feature-row-with-dot": variant === "dot" }]}>
+  {variant === "tile" ? (
+    <span class="feature-row-tile" aria-hidden="true">
+      {iconSrc && <img src={iconSrc} width="16" height="16" alt="" />}
+    </span>
+  ) : (
+    <span
+      class:list={["feature-row-dot", `feature-row-dot-${tier}`]}
+      aria-hidden="true"
+    />
+  )}
+  <span
+    class:list={[
+      "feature-row-label",
+      variant === "tile" ? "type-body-m" : "type-body-caption",
+      { "feature-row-fact": variant === "dot" },
+    ]}
+  >
+    {lead && <span class="feature-row-lead">{lead} </span>}
+    {label}
   </span>
-  <span class="feature-row-label type-body-m">{label}</span>
 </li>
 
 <style>
@@ -20,6 +41,11 @@ const { iconSrc, label } = Astro.props;
     min-block-size: 2rem;
     align-items: center;
     gap: var(--space-12);
+  }
+
+  .feature-row-with-dot {
+    min-block-size: 1.0625rem;
+    gap: var(--space-10);
   }
 
   .feature-row-tile {
@@ -36,5 +62,31 @@ const { iconSrc, label } = Astro.props;
 
   .feature-row-label {
     color: var(--color-text-secondary);
+  }
+
+  .feature-row-fact {
+    color: var(--color-chart-label);
+  }
+
+  .feature-row-lead {
+    color: var(--color-text-primary);
+    font-weight: var(--weight-medium);
+  }
+
+  .feature-row-dot {
+    inline-size: 0.3125rem;
+    block-size: 0.3125rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  .feature-row-dot-edge {
+    background-color: var(--color-tier-edge);
+    box-shadow: 0 0 0.5rem var(--color-glow-stack-edge);
+  }
+
+  .feature-row-dot-data {
+    background-color: var(--color-tier-data);
+    box-shadow: 0 0 0.5rem var(--color-glow-stack-data);
   }
 </style>
