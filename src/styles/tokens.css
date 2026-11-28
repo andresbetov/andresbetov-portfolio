@@ -12,16 +12,24 @@
 
   /* Primitive: ink */
   --color-ink-50: #edf2ff;
+  --color-ink-200: #ccd5e8;
   --color-ink-300: #aab8dc;
+  --color-ink-350: #a1b0d4;
   --color-ink-400: #8294c4;
+  --color-ink-450: #8e9bbf;
 
   /* Primitive: accents */
   --color-blue-400: #7b9bff;
+  --color-blue-450: #7c8cff;
   --color-teal-400: #3fd6c0;
   --color-amber-400: #ffb84d;
+  --color-amber-450: #ffb454;
+  --color-violet-300: #b8c0ff;
   --color-violet-400: #b89bff;
   --color-rose-400: #ff7b8e;
   --color-periwinkle-300: #9eb0f2;
+  --color-periwinkle-400: #9eb0d9;
+  --color-slate-400: #7f8cad;
 
   /* Surfaces */
   --color-bg-base: var(--color-navy-950);
@@ -105,14 +113,14 @@
   --color-viz-holdout-border: rgb(184 155 255 / 70%);
 
   /* Data visualization */
-  --color-chart-blue: #7c8cff;
-  --color-chart-amber: #ffb454;
-  --color-chart-lavender: #b8c0ff;
-  --color-chart-slate: #7f8cad;
-  --color-chart-label: #9eb0d9;
-  --color-chart-value: #ccd5e8;
-  --color-chart-muted: #8e9bbf;
-  --color-chart-footnote: #a1b0d4;
+  --color-chart-blue: var(--color-blue-450);
+  --color-chart-amber: var(--color-amber-450);
+  --color-chart-lavender: var(--color-violet-300);
+  --color-chart-slate: var(--color-slate-400);
+  --color-chart-label: var(--color-periwinkle-400);
+  --color-chart-value: var(--color-ink-200);
+  --color-chart-muted: var(--color-ink-450);
+  --color-chart-footnote: var(--color-ink-350);
 
   /* Typography families and weights */
   --font-display:

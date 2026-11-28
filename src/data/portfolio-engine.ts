@@ -1,28 +1,28 @@
 import type { Tier } from "./tiers";
 
-export type TierTone = Extract<Tier, "edge" | "data" | "security">;
+export type ProjectTier = Extract<Tier, "edge" | "data" | "security">;
 
 export type EvidenceFact = {
   lead: string;
   text: string;
-  tone: Extract<Tier, "edge" | "data">;
+  tier: Extract<Tier, "edge" | "data">;
 };
 
 export type EvidenceCardData = {
   id: string;
   index: string;
-  tone: TierTone;
+  tier: ProjectTier;
   label: string;
   title: string;
   description: string;
   facts?: readonly EvidenceFact[];
 };
 
-export type ChartTone = "blue" | "amber" | "slate";
+export type ChartColor = "blue" | "amber" | "slate";
 
 export type TechStackItem = {
   label: string;
-  tone: TierTone;
+  tier: ProjectTier;
 };
 
 export type ProjectLink = {
@@ -34,7 +34,7 @@ export type ProjectLink = {
 
 export type CorrelationRow = {
   symbol: string;
-  tone: Extract<ChartTone, "blue" | "amber">;
+  color: Extract<ChartColor, "blue" | "amber">;
 };
 
 export type AllocationHolding = {
@@ -47,17 +47,17 @@ export type EvaluationSeries = {
   key: string;
   name: string;
   value: number;
-  tone: ChartTone;
+  color: ChartColor;
   tag?: string;
 };
 
 const correlationRows = [
-  { symbol: "ABBV", tone: "blue" },
-  { symbol: "MRK", tone: "blue" },
-  { symbol: "JNJ", tone: "blue" },
-  { symbol: "CVX", tone: "amber" },
-  { symbol: "JPM", tone: "amber" },
-  { symbol: "WMT", tone: "amber" },
+  { symbol: "ABBV", color: "blue" },
+  { symbol: "MRK", color: "blue" },
+  { symbol: "JNJ", color: "blue" },
+  { symbol: "CVX", color: "amber" },
+  { symbol: "JPM", color: "amber" },
+  { symbol: "WMT", color: "amber" },
 ] satisfies readonly CorrelationRow[];
 
 const allocationHoldings = [
@@ -76,28 +76,28 @@ const evaluationSeries = [
     key: "A",
     name: "HRP (this engine)",
     value: 0.502,
-    tone: "blue",
+    color: "blue",
   },
   {
     key: "B",
     name: "Equal weight",
     value: evaluationBaseline,
-    tone: "slate",
+    color: "slate",
     tag: "BASELINE",
   },
   {
     key: "C",
     name: "Inverse volatility",
     value: 0.521,
-    tone: "amber",
+    color: "amber",
   },
 ] satisfies readonly EvaluationSeries[];
 
 const evaluationLead = evaluationSeries[0];
 const correlationSymbols = correlationRows.map((row) => row.symbol).join(", ");
-const correlationClusters = (["blue", "amber"] as const).map((tone) =>
+const correlationClusters = (["blue", "amber"] as const).map((color) =>
   correlationRows
-    .filter((row) => row.tone === tone)
+    .filter((row) => row.color === color)
     .map((row) => row.symbol)
     .join(", "),
 );
@@ -130,37 +130,37 @@ export const portfolioEngine = {
     relationships: {
       id: "pce-relationships-title",
       index: "01",
-      tone: "edge",
+      tier: "edge",
       label: "ASSET RELATIONSHIPS",
       title: "How assets connect",
       description:
         "Groups stocks by how closely their returns move together, revealing relationships that guide portfolio construction.",
       facts: [
-        { lead: "12 → 6", text: "stocks pass the screen", tone: "edge" },
-        { lead: "Signed distance", text: "keeps hedges apart", tone: "data" },
+        { lead: "12 → 6", text: "stocks pass the screen", tier: "edge" },
+        { lead: "Signed distance", text: "keeps hedges apart", tier: "data" },
       ],
     },
     allocation: {
       id: "pce-allocation-title",
       index: "02",
-      tone: "data",
+      tier: "data",
       label: "PORTFOLIO ALLOCATION",
       title: "From hierarchy to allocation",
       description:
         "The resulting structure guides how capital is distributed, while revealing how much risk each holding contributes.",
       facts: [
-        { lead: "5–30%", text: "weight bounds per asset", tone: "edge" },
+        { lead: "5–30%", text: "weight bounds per asset", tier: "edge" },
         {
           lead: "No inversion",
           text: "of the covariance matrix",
-          tone: "data",
+          tier: "data",
         },
       ],
     },
     evaluation: {
       id: "pce-evaluation-title",
       index: "03",
-      tone: "security",
+      tier: "security",
       label: "OUT-OF-SAMPLE EVALUATION",
       title: "Does the allocation hold up?",
       description:
@@ -209,11 +209,11 @@ export const portfolioEngine = {
     },
   },
   stack: [
-    { label: "Python 3.11–3.13", tone: "edge" },
-    { label: "NumPy · SciPy", tone: "data" },
-    { label: "Hypothesis", tone: "data" },
-    { label: "Ruff · Pyright", tone: "security" },
-    { label: "GitHub Actions", tone: "security" },
+    { label: "Python 3.11–3.13", tier: "edge" },
+    { label: "NumPy · SciPy", tier: "data" },
+    { label: "Hypothesis", tier: "data" },
+    { label: "Ruff · Pyright", tier: "security" },
+    { label: "GitHub Actions", tier: "security" },
   ] satisfies readonly TechStackItem[],
   links: [
     {

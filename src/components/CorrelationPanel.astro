@@ -45,7 +45,7 @@ const cellOpacity = [0.27, 0.53, 0.62, 0.82];
 
     {rows.map((row, rowIndex) => (
       <text
-        class:list={["panel-mono", `row-label-${row.tone}`]}
+        class:list={["panel-mono", `row-label-${row.color}`]}
         x="15"
         y={rowLabelTop + rowIndex * cellStep + 9}
       >
@@ -64,7 +64,7 @@ const cellOpacity = [0.27, 0.53, 0.62, 0.82];
           fill={
             level === 0
               ? "var(--color-chart-slate)"
-              : rows[rowIndex].tone === "blue"
+              : rows[rowIndex].color === "blue"
                 ? "var(--color-chart-blue)"
                 : "var(--color-chart-amber)"
           }
@@ -107,7 +107,7 @@ const cellOpacity = [0.27, 0.53, 0.62, 0.82];
 
     {rows.map((row, index) => (
       <circle
-        class:list={["leaf", `leaf-${row.tone}`]}
+        class:list={["leaf", `leaf-${row.color}`]}
         cx="239"
         cy={54 + index * 28}
         r="2.5"

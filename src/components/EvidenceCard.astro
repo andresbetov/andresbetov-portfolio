@@ -45,7 +45,7 @@ const {
       <div class="evidence-top">
         <div class="evidence-head">
           <span
-            class:list={["evidence-index", `evidence-index-${card.tone}`]}
+            class:list={["evidence-index", `evidence-index-${card.tier}`]}
             aria-hidden="true"
           >
             {card.index}
@@ -59,7 +59,7 @@ const {
               <FeatureRow
                 label={fact.text}
                 lead={fact.lead}
-                tone={fact.tone}
+                tier={fact.tier}
                 variant="dot"
               />
             ))}
@@ -305,10 +305,10 @@ const {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid color-mix(in srgb, var(--evidence-tone) 40%, transparent);
+    border: 1px solid color-mix(in srgb, var(--evidence-tier) 40%, transparent);
     border-radius: 0.625rem;
-    background-color: color-mix(in srgb, var(--evidence-tone) 12%, transparent);
-    color: var(--evidence-tone);
+    background-color: color-mix(in srgb, var(--evidence-tier) 12%, transparent);
+    color: var(--evidence-tier);
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: var(--weight-medium);
@@ -317,15 +317,15 @@ const {
   }
 
   .evidence-index-edge {
-    --evidence-tone: var(--color-tier-edge);
+    --evidence-tier: var(--color-tier-edge);
   }
 
   .evidence-index-data {
-    --evidence-tone: var(--color-tier-data);
+    --evidence-tier: var(--color-tier-data);
   }
 
   .evidence-index-security {
-    --evidence-tone: var(--color-tier-security);
+    --evidence-tier: var(--color-tier-security);
   }
 
   .evidence-label {

@@ -37,7 +37,7 @@ const yLabels = [...ticks].reverse();
         <div class="walk-bars">
           {series.map((item) => (
             <div
-              class:list={["walk-bar", `walk-bar-${item.tone}`]}
+              class:list={["walk-bar", `walk-bar-${item.color}`]}
               style={`--bar-ratio: ${item.value / maxTick};`}
             ></div>
           ))}
@@ -46,7 +46,7 @@ const yLabels = [...ticks].reverse();
 
       <div class="walk-x-labels" aria-hidden="true">
         {series.map((item) => (
-          <span class:list={[`walk-text-${item.tone}`]}>{item.key}</span>
+          <span class:list={[`walk-text-${item.color}`]}>{item.key}</span>
         ))}
       </div>
     </div>
@@ -54,14 +54,14 @@ const yLabels = [...ticks].reverse();
     <ul class="walk-legend">
       {series.map((item) => (
         <li class="walk-legend-row">
-          <span class:list={["walk-key", `walk-text-${item.tone}`]}>
+          <span class:list={["walk-key", `walk-text-${item.color}`]}>
             {item.key}
           </span>
           <span class="walk-name">
             {item.name}
             {item.tag && <span class="walk-tag">{item.tag}</span>}
           </span>
-          <span class:list={["walk-value", `walk-text-${item.tone}`]}>
+          <span class:list={["walk-value", `walk-text-${item.color}`]}>
             {item.value.toFixed(3)}
           </span>
         </li>

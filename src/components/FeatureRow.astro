@@ -5,11 +5,11 @@ interface Props {
   iconSrc?: string;
   label: string;
   lead?: string;
-  tone?: Extract<Tier, "edge" | "data">;
+  tier?: Extract<Tier, "edge" | "data">;
   variant?: "tile" | "dot";
 }
 
-const { iconSrc, label, lead, tone = "edge", variant = "tile" } = Astro.props;
+const { iconSrc, label, lead, tier = "edge", variant = "tile" } = Astro.props;
 ---
 
 <li class:list={["feature-row", { "feature-row-with-dot": variant === "dot" }]}>
@@ -19,7 +19,7 @@ const { iconSrc, label, lead, tone = "edge", variant = "tile" } = Astro.props;
     </span>
   ) : (
     <span
-      class:list={["feature-row-dot", `feature-row-dot-${tone}`]}
+      class:list={["feature-row-dot", `feature-row-dot-${tier}`]}
       aria-hidden="true"
     />
   )}
@@ -30,7 +30,7 @@ const { iconSrc, label, lead, tone = "edge", variant = "tile" } = Astro.props;
       { "feature-row-fact": variant === "dot" },
     ]}
   >
-    {lead && <span class="feature-row-lead">{lead}</span>}
+    {lead && <span class="feature-row-lead">{lead} </span>}
     {label}
   </span>
 </li>
@@ -69,7 +69,6 @@ const { iconSrc, label, lead, tone = "edge", variant = "tile" } = Astro.props;
   }
 
   .feature-row-lead {
-    margin-inline-end: 0.25em;
     color: var(--color-text-primary);
     font-weight: var(--weight-medium);
   }
