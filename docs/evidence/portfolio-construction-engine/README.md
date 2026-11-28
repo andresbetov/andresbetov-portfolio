@@ -2,8 +2,7 @@
 
 Screenshots and browser checks for issue #10, the Portfolio Construction Engine Featured
 project. Captures use the built site at 1440, 768, 390, and 375, plus 1200 for the
-intermediate desktop explore card and 1920 and 2560 for the content-relative background
-glow.
+intermediate desktop cards and 1920 and 2560 for the content-relative background glow.
 
 | File                     | Viewport | State                                       |
 | :----------------------- | :------- | :------------------------------------------ |
@@ -24,6 +23,7 @@ glow.
 | `focus-1440.webp`        | 1440     | GitHub repository link, keyboard focus      |
 | `explore-1200.webp`      | 1200     | Explore card, stacked intermediate layout   |
 | `explore-1440.webp`      | 1440     | Explore card, single desktop row            |
+| `walk-forward-1200.webp` | 1200     | Walk-forward card, constrained intermediate |
 | `wide-1920.webp`         | 1920     | PCE section, glow follows centred content   |
 | `wide-2560.webp`         | 2560     | PCE section, glow follows centred content   |
 
@@ -45,7 +45,11 @@ Featured projects opener.
 - **Console:** no console errors on the production preview page.
 - **Bento layout:** at 1440 the left stack and the walk-forward card share a 776/400 row; at
   768 all evidence cards stack with centered native-size panels; at 390 and 375 the copy
-  precedes each full-width panel. The walk-forward panel is not clipped at any width.
+  precedes each full-width panel. At 1200–1439 the 776/400 row stays and the walk-forward
+  panel fills its narrower card.
+- **Walk-forward clipping:** at 1200, 1220, 1260, 1280, 1300, 1320, 1400, 1439, and 1440
+  the `.walk` and `.evidence-panel` have equal `scrollWidth` and `clientWidth`; the
+  intermediate card is no longer clipped and `walk-forward-1200.webp` shows it at 1200.
 - **Card backgrounds:** cards 01 and 02 render the Figma dot grid — 2.5px dots on a 16px
   step, `#B7C6FF` at 15%, inset 12px from the card edge — with a top-to-bottom fade that
   clears by 70% of the card height. Cards 01 and 02 also keep the two Figma ambient glows
@@ -65,7 +69,8 @@ Featured projects opener.
   copy above and the card bottom by 24px (25px including the border).
 - **Diagrams:** the correlation matrix, hierarchy tree, allocation bars, and walk-forward
   chart are accessible HTML/CSS/SVG. Visible chart text is paired with a visually hidden
-  figure description summarising the data and structure.
+  figure description summarising the data and structure; the correlation description names
+  both clusters (ABBV, MRK, JNJ and CVX, JPM, WMT) and the hierarchy that separates them.
 - **Tech stack dividers:** vertical separators are the Figma short 1×16px lines, centred
   between cells; mobile rows keep full-width horizontal separators.
 - **Focus:** the GitHub repository link shows the shared `:focus-visible` outline (2px

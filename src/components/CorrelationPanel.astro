@@ -9,7 +9,6 @@ const matrixTop = 40;
 const cellStep = 28;
 const cellSize = 26;
 const rowLabelTop = 47;
-const scaleOpacity = [0.2, 0.4, 0.6, 0.82];
 const cellOpacity = [0.27, 0.53, 0.62, 0.82];
 ---
 
@@ -26,7 +25,7 @@ const cellOpacity = [0.27, 0.53, 0.62, 0.82];
     <text class="panel-axis" x="152" y="22">
       {labels.scaleMin}
     </text>
-    {scaleOpacity.map((opacity, index) => (
+    {cellOpacity.map((opacity, index) => (
       <rect
         x={163 + index * 12}
         y="14"

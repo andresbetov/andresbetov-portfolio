@@ -95,6 +95,12 @@ const evaluationSeries = [
 
 const evaluationLead = evaluationSeries[0];
 const correlationSymbols = correlationRows.map((row) => row.symbol).join(", ");
+const correlationClusters = (["blue", "amber"] as const).map((tone) =>
+  correlationRows
+    .filter((row) => row.tone === tone)
+    .map((row) => row.symbol)
+    .join(", "),
+);
 const allocationSummary = allocationHoldings
   .map(
     (holding) =>
@@ -180,7 +186,7 @@ export const portfolioEngine = {
         scaleMax: "1",
         note: "Schematic · illustrative structure",
       },
-      description: `Correlation matrix for ${correlationSymbols} grouped into two clusters, paired with a hierarchy tree that shows how the clusters separate by distance.`,
+      description: `Correlation matrix for ${correlationSymbols} in two clusters: ${correlationClusters[0]} and ${correlationClusters[1]}. The hierarchy tree shows how the clusters separate by distance.`,
     },
     allocation: {
       legend: {
