@@ -1,10 +1,10 @@
 ---
 import Card from "./Card.astro";
 import FeatureRow from "./FeatureRow.astro";
-import type { EvidenceCard } from "../data/portfolio-engine";
+import type { EvidenceCardData } from "../data/portfolio-engine";
 
 interface Props {
-  card: EvidenceCard;
+  card: EvidenceCardData;
   dots?: boolean;
   glow?: "blue-violet" | "amber-blue";
   orbits?: boolean;
@@ -246,7 +246,7 @@ const {
     inline-size: 0.5rem;
     block-size: 0.5rem;
     background-color: var(--color-chart-amber);
-    box-shadow: 0 0 0.5rem 0.125rem var(--color-glow-satellite-teal);
+    box-shadow: 0 0 0.5rem 0.125rem var(--color-glow-satellite-amber);
   }
 
   .evidence-satellite-violet {

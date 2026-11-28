@@ -31,7 +31,6 @@ const { iconSrc, label, lead, tone = "edge", variant = "tile" } = Astro.props;
     ]}
   >
     {lead && <span class="feature-row-lead">{lead}</span>}
-    {lead ? " " : ""}
     {label}
   </span>
 </li>
@@ -70,6 +69,7 @@ const { iconSrc, label, lead, tone = "edge", variant = "tile" } = Astro.props;
   }
 
   .feature-row-lead {
+    margin-inline-end: 0.25em;
     color: var(--color-text-primary);
     font-weight: var(--weight-medium);
   }

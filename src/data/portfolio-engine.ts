@@ -8,7 +8,7 @@ export type EvidenceFact = {
   tone: Extract<Tier, "edge" | "data">;
 };
 
-export type EvidenceCard = {
+export type EvidenceCardData = {
   id: string;
   index: string;
   tone: TierTone;
@@ -160,7 +160,7 @@ export const portfolioEngine = {
       description:
         "Each portfolio is tested on later market data and compared with simpler allocation strategies across multiple historical periods.",
     },
-  } satisfies Record<string, EvidenceCard>,
+  } satisfies Record<string, EvidenceCardData>,
   panels: {
     correlation: {
       rows: correlationRows,
@@ -196,6 +196,7 @@ export const portfolioEngine = {
       axisLabel: "SHARPE",
       ticks: ["0", "0.2", "0.4", "0.6"],
       baseline: evaluationBaseline,
+      delta: evaluationDelta,
       series: evaluationSeries,
       note: "16 folds · No transaction costs · Gap within noise",
       description: `Median out-of-sample Sharpe ratio by strategy: ${evaluationSummary}. ${evaluationLead.name} improves on the ${evaluationBaseline.toFixed(3)} baseline by ${evaluationDelta}, and the gap is within noise.`,

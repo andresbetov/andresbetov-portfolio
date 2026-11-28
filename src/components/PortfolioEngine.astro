@@ -400,6 +400,33 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
     }
   }
 
+  @media (width >= 1200px) and (width < 1440px) {
+    .portfolio-engine-stack {
+      inline-size: 100%;
+    }
+
+    .portfolio-engine-stack-cell {
+      min-inline-size: 0;
+      flex: 1 1 auto;
+      padding-inline: var(--space-12);
+    }
+
+    .portfolio-engine-explore {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .portfolio-engine-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-engine-link {
+      inline-size: auto;
+      min-inline-size: 0;
+    }
+  }
+
   @media (width <= 767.98px) {
     .portfolio-engine {
       --glow-offset: 11.875rem;

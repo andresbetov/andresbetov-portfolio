@@ -62,7 +62,9 @@
   --color-glow-stack-services: rgb(63 214 192 / 85%);
   --color-glow-stack-data: rgb(255 184 77 / 85%);
   --color-glow-stack-fault: rgb(255 123 142 / 85%);
-  --color-glow-satellite-teal: rgb(63 214 192 / 90%);
+
+  /* Figma gives the amber satellite a teal halo. */
+  --color-glow-satellite-amber: rgb(63 214 192 / 90%);
   --color-glow-satellite-violet: rgb(184 155 255 / 90%);
 
   /* Tier (layer) colors */

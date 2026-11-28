@@ -2,14 +2,13 @@
 import EvidencePanel from "./EvidencePanel.astro";
 import { portfolioEngine } from "../data/portfolio-engine";
 
-const { label, axisLabel, ticks, baseline, series, note, description } =
+const { label, axisLabel, ticks, baseline, delta, series, note, description } =
   portfolioEngine.panels.evaluation;
 
 const maxTick = Number(ticks[ticks.length - 1]);
 const baselineRatio = baseline / maxTick;
 const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
 const yLabels = [...ticks].reverse();
-const delta = (series[0].value - baseline).toFixed(3);
 ---
 
 <EvidencePanel description={description}>

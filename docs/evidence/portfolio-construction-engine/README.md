@@ -1,8 +1,9 @@
 # Portfolio Construction Engine evidence
 
 Screenshots and browser checks for issue #10, the Portfolio Construction Engine Featured
-project. Captures use the built site at 1440, 768, 390, and 375, plus 1920 and 2560 for the
-content-relative background glow.
+project. Captures use the built site at 1440, 768, 390, and 375, plus 1200 for the
+intermediate desktop explore card and 1920 and 2560 for the content-relative background
+glow.
 
 | File                     | Viewport | State                                       |
 | :----------------------- | :------- | :------------------------------------------ |
@@ -21,6 +22,8 @@ content-relative background glow.
 | `bento-1440.webp`        | 1440     | Bento evidence cards and walk-forward panel |
 | `walk-forward-1440.webp` | 1440     | Walk-forward panel close-up                 |
 | `focus-1440.webp`        | 1440     | GitHub repository link, keyboard focus      |
+| `explore-1200.webp`      | 1200     | Explore card, stacked intermediate layout   |
+| `explore-1440.webp`      | 1440     | Explore card, single desktop row            |
 | `wide-1920.webp`         | 1920     | PCE section, glow follows centred content   |
 | `wide-2560.webp`         | 2560     | PCE section, glow follows centred content   |
 
@@ -32,6 +35,10 @@ Featured projects opener.
 
 - **No horizontal overflow:** `document.documentElement.scrollWidth` equals the viewport at
   1600, 1440, 1280, 1200, 1199, 1024, 768, 767, 390, 375, and 360.
+- **Intermediate explore width:** at 1200, 1280, 1399, and 1440 both the card and
+  `.portfolio-engine-explore` have equal `scrollWidth` and `clientWidth`. From 1200 to
+  1439 the stack spans the card and the buttons sit below in two columns; at 1440 the
+  Figma single row returns. `explore-1200.webp` and `explore-1440.webp` show both states.
 - **Wide content-relative glow:** at 1920 and 2560 the left ambient glow keeps a 180px
   offset from the centred 1200px content instead of sticking to the viewport edge;
   `wide-1920.webp` and `wide-2560.webp` show the section at those widths.
