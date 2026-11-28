@@ -77,4 +77,5 @@ Featured projects opener.
   teal, 2px offset) in `focus-1440.webp`.
 - **Links:** the two new external links open in a new tab with
   `rel="noopener noreferrer"`; no new internal anchors were added.
-- **Passing gate:** `npm run verify` passes on the working tree.
+- **Passing gate:** `npm run verify` passes: Prettier, ESLint, Stylelint, Astro check
+  (0 errors, 0 warnings, 0 hints), and the static build complete.

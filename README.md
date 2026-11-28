@@ -3,7 +3,7 @@
 Static single-page portfolio built with Astro, with a static quality toolchain and CI/CD
 configured for Cloudflare Workers. The shell, Hero, Elara, and Portfolio Construction
 Engine Featured projects are implemented; the S&P 500 Volatility Featured project and
-footer are in progress.
+footer are next.
 
 Production promotion is intentionally deferred until the Figma-derived content is
 implemented; `portfolio-production` currently runs the Cloudflare placeholder.
