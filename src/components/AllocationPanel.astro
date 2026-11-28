@@ -1,0 +1,191 @@
+---
+import EvidencePanel from "./EvidencePanel.astro";
+import { portfolioEngine } from "../data/portfolio-engine";
+
+const { legend, ticks, holdings, description } =
+  portfolioEngine.panels.allocation;
+
+const barStart = 61;
+const barWidth = 7.72;
+const barThickness = 9;
+const rowTop = 54;
+const rowStep = 31.6;
+const valueLeft = 249;
+const riskValueLeft = 287;
+const gridStep = 77;
+const gridLefts = ticks.map((_, index) => barStart + index * gridStep);
+---
+
+<EvidencePanel description={description}>
+  <svg
+    class="allocation-chart"
+    viewBox="0 0 334 250"
+    role="presentation"
+    focusable="false"
+  >
+    <rect
+      x="15"
+      y="15"
+      width="8"
+      height="8"
+      rx="2"
+      fill="var(--color-chart-blue)"
+    />
+    <text class="panel-legend" x="29" y="24">
+      {legend.weight}
+    </text>
+    <rect
+      x="123"
+      y="15"
+      width="8"
+      height="8"
+      rx="2"
+      fill="var(--color-chart-amber)"
+    />
+    <text class="panel-legend" x="137" y="24">
+      {legend.risk}
+    </text>
+
+    {ticks.map((tick, index) => (
+      <text class="panel-axis" x={gridLefts[index]} y="46" text-anchor="middle">
+        {tick}
+      </text>
+    ))}
+
+    {gridLefts.map((left, index) => (
+      <line
+        class:list={["grid-line", { "grid-line-zero": index === 0 }]}
+        x1={left}
+        x2={left}
+        y1="50"
+        y2="237"
+      />
+    ))}
+
+    {holdings.map((holding, index) => {
+      const top = rowTop + index * rowStep;
+      const weightWidth = holding.weight * barWidth;
+      const riskWidth = holding.risk * barWidth;
+
+      return (
+        <g>
+          <text class="panel-symbol" x="15" y={top + 14}>
+            {holding.symbol}
+          </text>
+
+          <rect
+            class="bar-weight"
+            x={barStart}
+            y={top}
+            width={weightWidth}
+            height={barThickness}
+            rx="2"
+          />
+          <rect
+            class="bar-risk"
+            x={barStart}
+            y={top + 12}
+            width={riskWidth}
+            height={barThickness}
+            rx="2"
+          />
+          <rect
+            class="cap-weight"
+            x={barStart + weightWidth - 2}
+            y={top}
+            width="2"
+            height={barThickness}
+            rx="1"
+          />
+          <rect
+            class="cap-risk"
+            x={barStart + riskWidth - 2}
+            y={top + 12}
+            width="2"
+            height={barThickness}
+            rx="1"
+          />
+
+          <text class="value-weight" x={valueLeft} y={top + 14}>
+            {holding.weight.toFixed(1)}%
+          </text>
+          <text class="value-risk" x={riskValueLeft} y={top + 14}>
+            {holding.risk.toFixed(1)}%
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+</EvidencePanel>
+
+<style>
+  .allocation-chart {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .panel-legend {
+    fill: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+  }
+
+  .panel-axis,
+  .panel-symbol,
+  .value-weight,
+  .value-risk {
+    font-family: var(--font-mono);
+    font-weight: var(--weight-medium);
+  }
+
+  .panel-axis {
+    fill: var(--color-text-primary);
+    font-size: var(--type-chart-axis-size);
+    opacity: 0.7;
+  }
+
+  .panel-symbol {
+    fill: var(--color-text-primary);
+    font-size: var(--type-chart-label-size);
+  }
+
+  .value-weight {
+    fill: var(--color-chart-blue);
+    font-size: var(--type-chart-label-size);
+  }
+
+  .value-risk {
+    fill: var(--color-chart-amber);
+    font-size: var(--type-chart-label-size);
+  }
+
+  .grid-line {
+    stroke: var(--color-border-subtle);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+
+  .grid-line-zero {
+    stroke: var(--color-text-primary);
+    opacity: 0.5;
+  }
+
+  .bar-weight {
+    fill: var(--color-chart-blue);
+    opacity: 0.73;
+  }
+
+  .bar-risk {
+    fill: var(--color-chart-amber);
+    opacity: 0.73;
+  }
+
+  .cap-weight {
+    fill: var(--color-chart-blue);
+  }
+
+  .cap-risk {
+    fill: var(--color-chart-amber);
+  }
+</style>

@@ -52,14 +52,18 @@
   --color-orbit-label: rgb(170 184 220 / 90%);
   --color-mask: #000;
   --color-grid-dot: rgb(170 184 220 / 16%);
+  --color-evidence-dot: rgb(183 198 255 / 15%);
   --color-glow-coral: rgb(255 123 142 / 14%);
   --color-glow-ambient: rgb(123 155 255 / 10%);
+  --color-glow-chart: rgb(124 140 255 / 16%);
   --color-glow-services: rgb(63 214 192 / 28%);
   --color-glow-data: rgb(255 184 77 / 28%);
   --color-glow-stack-edge: rgb(123 155 255 / 85%);
   --color-glow-stack-services: rgb(63 214 192 / 85%);
   --color-glow-stack-data: rgb(255 184 77 / 85%);
   --color-glow-stack-fault: rgb(255 123 142 / 85%);
+  --color-glow-satellite-teal: rgb(63 214 192 / 90%);
+  --color-glow-satellite-violet: rgb(184 155 255 / 90%);
 
   /* Tier (layer) colors */
   --color-tier-edge: var(--color-blue-400);
@@ -98,6 +102,16 @@
   --color-viz-holdout: rgb(184 155 255 / 13%);
   --color-viz-holdout-border: rgb(184 155 255 / 70%);
 
+  /* Data visualization */
+  --color-chart-blue: #7c8cff;
+  --color-chart-amber: #ffb454;
+  --color-chart-lavender: #b8c0ff;
+  --color-chart-slate: #7f8cad;
+  --color-chart-label: #9eb0d9;
+  --color-chart-value: #ccd5e8;
+  --color-chart-muted: #8e9bbf;
+  --color-chart-footnote: #a1b0d4;
+
   /* Typography families and weights */
   --font-display:
     "Bricolage Grotesque", "Bricolage Grotesque Variable", sans-serif;
@@ -120,6 +134,9 @@
   --type-display-m-size: 2.125rem;
   --type-display-m-line-height: 2.375rem;
   --type-display-m-tracking: -0.025em;
+  --type-heading-l-size: 1.5rem;
+  --type-heading-l-line-height: 1.75rem;
+  --type-heading-l-tracking: -0.02em;
   --type-heading-m-size: 1.25rem;
   --type-heading-m-line-height: 1.625rem;
   --type-heading-m-tracking: -0.005em;
@@ -129,6 +146,8 @@
   --type-body-l-line-height: 1.75rem;
   --type-body-m-size: 0.9375rem;
   --type-body-m-line-height: 1.375rem;
+  --type-body-caption-size: 0.8125rem;
+  --type-body-caption-line-height: 1.0625rem;
   --type-body-s-size: 0.75rem;
   --type-body-s-line-height: 1rem;
 
@@ -154,6 +173,10 @@
   --type-code-caps-s-tracking: 0.08em;
   --type-code-block-size: 0.8125rem;
   --type-code-block-line-height: 1.625rem;
+  --type-chart-label-size: 0.625rem;
+  --type-chart-label-line-height: 0.75rem;
+  --type-chart-axis-size: 0.5625rem;
+  --type-chart-axis-line-height: 0.75rem;
 
   /* Spacing */
   --space-4: 0.25rem;

@@ -1,0 +1,327 @@
+---
+import EvidencePanel from "./EvidencePanel.astro";
+import { portfolioEngine } from "../data/portfolio-engine";
+
+const { label, axisLabel, ticks, baseline, series, note, description } =
+  portfolioEngine.panels.evaluation;
+
+const maxTick = Number(ticks[ticks.length - 1]);
+const baselineRatio = baseline / maxTick;
+const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
+const yLabels = [...ticks].reverse();
+const delta = (series[0].value - baseline).toFixed(3);
+---
+
+<EvidencePanel description={description}>
+  <div class="walk">
+    <p class="walk-label">{label}</p>
+
+    <div class="walk-chart" style={`--series-count: ${series.length};`}>
+      <p class="walk-axis-title">{axisLabel}</p>
+      <div class="walk-y-labels" aria-hidden="true">
+        {yLabels.map((tick) => (
+          <span>{tick}</span>
+        ))}
+      </div>
+
+      <div
+        class="walk-plot"
+        style={`--baseline-ratio: ${baselineRatio};`}
+        aria-hidden="true"
+      >
+        {gridlineRatios.map((ratio) => (
+          <span class="walk-gridline" style={`--line-ratio: ${ratio};`}></span>
+        ))}
+        <span class="walk-baseline"></span>
+        <span class="walk-delta">Δ +{delta}</span>
+
+        <div class="walk-bars">
+          {series.map((item) => (
+            <div
+              class:list={["walk-bar", `walk-bar-${item.tone}`]}
+              style={`--bar-ratio: ${item.value / maxTick};`}
+            ></div>
+          ))}
+        </div>
+      </div>
+
+      <div class="walk-x-labels" aria-hidden="true">
+        {series.map((item) => (
+          <span class:list={[`walk-text-${item.tone}`]}>{item.key}</span>
+        ))}
+      </div>
+    </div>
+
+    <ul class="walk-legend">
+      {series.map((item) => (
+        <li class="walk-legend-row">
+          <span class:list={["walk-key", `walk-text-${item.tone}`]}>
+            {item.key}
+          </span>
+          <span class="walk-name">
+            {item.name}
+            {item.tag && <span class="walk-tag">{item.tag}</span>}
+          </span>
+          <span class:list={["walk-value", `walk-text-${item.tone}`]}>
+            {item.value.toFixed(3)}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="walk-note">{note}</p>
+  </div>
+</EvidencePanel>
+
+<style>
+  .walk {
+    display: flex;
+    block-size: 100%;
+    aspect-ratio: 350 / 422;
+    flex-direction: column;
+    padding: var(--space-14) var(--space-16);
+  }
+
+  .walk-label {
+    margin: 0;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-label-size);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: var(--type-chart-label-line-height);
+  }
+
+  .walk-chart {
+    display: grid;
+    min-block-size: 6rem;
+    flex: 1;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-rows: 1rem minmax(0, 1fr) 1rem;
+    column-gap: var(--space-4);
+    margin-block-start: var(--space-10);
+  }
+
+  .walk-axis-title {
+    align-self: end;
+    margin: 0;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-axis-size);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: var(--type-chart-axis-line-height);
+    opacity: 0.75;
+    grid-area: 1 / 2;
+  }
+
+  .walk-y-labels {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-label-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-chart-label-line-height);
+    opacity: 0.85;
+    grid-area: 2 / 1;
+  }
+
+  .walk-plot {
+    position: relative;
+    border-block-end: 1px solid
+      color-mix(in srgb, var(--color-text-tertiary) 50%, transparent);
+    border-inline-start: 1px solid
+      color-mix(in srgb, var(--color-text-tertiary) 50%, transparent);
+    grid-area: 2 / 2;
+  }
+
+  .walk-gridline {
+    position: absolute;
+    inset-block-end: calc(var(--line-ratio) * 100%);
+    inset-inline: 0;
+    border-block-start: 1px solid var(--color-border-subtle);
+    opacity: 0.6;
+  }
+
+  .walk-baseline {
+    position: absolute;
+    inset-block-end: calc(var(--baseline-ratio) * 100%);
+    inset-inline: 0;
+    border-block-start: 1px dashed var(--color-chart-muted);
+  }
+
+  .walk-delta {
+    position: absolute;
+    inset-block-end: calc(var(--baseline-ratio) * 100% + 0.25rem);
+    inset-inline-start: 28%;
+    color: var(--color-chart-blue);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-label-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-chart-label-line-height);
+    white-space: nowrap;
+  }
+
+  .walk-bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--series-count), minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .walk-bar {
+    position: relative;
+    inline-size: 46%;
+    max-inline-size: 2.75rem;
+    justify-self: center;
+    block-size: calc(var(--bar-ratio) * 100%);
+    border-radius: 2px 2px 0 0;
+  }
+
+  .walk-bar::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 2px;
+    border-radius: 1px;
+    background-color: var(--bar-cap);
+    content: "";
+  }
+
+  .walk-bar-blue {
+    --bar-cap: var(--color-chart-blue);
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-chart-blue) 30%,
+      transparent
+    );
+  }
+
+  .walk-bar-slate {
+    --bar-cap: color-mix(in srgb, var(--color-chart-muted) 75%, transparent);
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-chart-muted) 18%,
+      transparent
+    );
+  }
+
+  .walk-bar-amber {
+    --bar-cap: color-mix(in srgb, var(--color-chart-amber) 75%, transparent);
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-chart-amber) 18%,
+      transparent
+    );
+  }
+
+  .walk-x-labels {
+    display: grid;
+    grid-template-columns: repeat(var(--series-count), minmax(0, 1fr));
+    align-items: center;
+    color: var(--color-chart-blue);
+    font-family: var(--font-mono);
+    font-size: var(--type-code-xs-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-code-xs-line-height);
+    text-align: center;
+    grid-area: 3 / 2;
+  }
+
+  .walk-text-blue {
+    color: var(--color-chart-blue);
+  }
+
+  .walk-text-slate {
+    color: var(--color-chart-muted);
+  }
+
+  .walk-text-amber {
+    color: var(--color-chart-amber);
+  }
+
+  .walk-legend {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 0;
+    margin: var(--space-14) 0.875rem 0;
+    list-style: none;
+  }
+
+  .walk-legend-row {
+    display: grid;
+    min-block-size: 1.625rem;
+    align-items: center;
+    border-block-start: 1px solid var(--color-border-subtle);
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    gap: var(--space-10);
+  }
+
+  .walk-key,
+  .walk-value {
+    font-family: var(--font-mono);
+    font-size: var(--type-code-xs-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-code-xs-line-height);
+  }
+
+  .walk-name {
+    display: flex;
+    align-items: center;
+    color: var(--color-chart-value);
+    font-family: var(--font-body);
+    font-size: var(--type-body-caption-size);
+    font-weight: var(--weight-medium);
+    line-height: 1.125rem;
+    gap: var(--space-8);
+  }
+
+  .walk-tag {
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-axis-size);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: var(--type-chart-axis-line-height);
+  }
+
+  .walk-value {
+    font-size: 0.75rem;
+  }
+
+  .walk-note {
+    padding-block-start: var(--space-8);
+    margin: auto 0 0;
+    color: var(--color-chart-muted);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .walk {
+      aspect-ratio: 334 / 250;
+      padding: var(--space-12) var(--space-16);
+    }
+
+    .walk-chart {
+      min-block-size: 4.5rem;
+    }
+
+    .walk-legend-row {
+      min-block-size: 1.125rem;
+    }
+
+    .walk-note {
+      padding-block-start: 0;
+    }
+  }
+</style>

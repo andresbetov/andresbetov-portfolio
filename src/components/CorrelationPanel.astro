@@ -1,0 +1,232 @@
+---
+import EvidencePanel from "./EvidencePanel.astro";
+import { portfolioEngine } from "../data/portfolio-engine";
+
+const { rows, cells, labels, description } = portfolioEngine.panels.correlation;
+
+const matrixLeft = 54;
+const matrixTop = 40;
+const cellStep = 28;
+const cellSize = 26;
+const rowLabelTop = 47;
+const scaleOpacity = [0.2, 0.4, 0.6, 0.82];
+const cellOpacity = [0.27, 0.53, 0.62, 0.82];
+---
+
+<EvidencePanel description={description}>
+  <svg
+    class="correlation-chart"
+    viewBox="0 0 334 250"
+    role="presentation"
+    focusable="false"
+  >
+    <text class="panel-label" x="53" y="22">
+      {labels.correlation}
+    </text>
+    <text class="panel-axis" x="152" y="22">
+      {labels.scaleMin}
+    </text>
+    {scaleOpacity.map((opacity, index) => (
+      <rect
+        x={163 + index * 12}
+        y="14"
+        width="10"
+        height="10"
+        rx="2"
+        fill="var(--color-chart-blue)"
+        fill-opacity={opacity}
+      />
+    ))}
+    <text class="panel-axis" x="214" y="22">
+      {labels.scaleMax}
+    </text>
+    <text class="panel-label" x="239" y="22">
+      {labels.hierarchy}
+    </text>
+
+    {rows.map((row, rowIndex) => (
+      <text
+        class:list={["panel-mono", `row-label-${row.tone}`]}
+        x="15"
+        y={rowLabelTop + rowIndex * cellStep + 9}
+      >
+        {row.symbol}
+      </text>
+    ))}
+
+    {cells.map((row, rowIndex) =>
+      row.map((level, columnIndex) => (
+        <rect
+          x={matrixLeft + columnIndex * cellStep}
+          y={matrixTop + rowIndex * cellStep}
+          width={cellSize}
+          height={cellSize}
+          rx="3"
+          fill={
+            level === 0
+              ? "var(--color-chart-slate)"
+              : rows[rowIndex].tone === "blue"
+                ? "var(--color-chart-blue)"
+                : "var(--color-chart-amber)"
+          }
+          fill-opacity={cellOpacity[level]}
+        />
+      )),
+    )}
+
+    <rect
+      class="cluster cluster-blue"
+      x="51"
+      y="37"
+      width="88"
+      height="88"
+      rx="5"
+    />
+    <rect
+      class="cluster cluster-amber"
+      x="135"
+      y="121"
+      width="88"
+      height="88"
+      rx="5"
+    />
+
+    <g class="tree">
+      <path
+        class="tree-blue"
+        d="M239 54h18.48M239 82h18.48M257.48 54v28M257.48 68h16.8M239 110h35.28M274.28 68v42"
+      />
+      <path
+        class="tree-amber"
+        d="M239 138h25.2M239 166h25.2M264.2 138v28M264.2 152h18.48M239 194h43.68M282.68 152v42"
+      />
+      <path
+        class="tree-lavender"
+        d="M274.28 89h40.32M314.6 89v84M282.68 174h31.92"
+      />
+    </g>
+
+    {rows.map((row, index) => (
+      <circle
+        class:list={["leaf", `leaf-${row.tone}`]}
+        cx="239"
+        cy={54 + index * 28}
+        r="2.5"
+      />
+    ))}
+    <circle class="junction junction-blue" cx="274.28" cy="88" r="3.5" />
+    <circle class="junction junction-amber" cx="282.68" cy="172" r="3.5" />
+    <circle class="junction junction-lavender" cx="314.6" cy="130" r="3.5" />
+
+    <path class="tree-axis" d="M239 212h77.6M239 212v4M316.6 212v4" />
+    <text class="panel-axis" x="239" y="229">
+      {labels.distance}
+    </text>
+    <text class="panel-note" x="15" y="233">
+      {labels.note}
+    </text>
+  </svg>
+</EvidencePanel>
+
+<style>
+  .correlation-chart {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .panel-label,
+  .panel-mono,
+  .panel-axis {
+    font-family: var(--font-mono);
+    font-weight: var(--weight-medium);
+  }
+
+  .panel-label {
+    fill: var(--color-text-tertiary);
+    font-size: var(--type-chart-label-size);
+    letter-spacing: 0.08em;
+  }
+
+  .panel-mono {
+    font-size: var(--type-chart-label-size);
+  }
+
+  .panel-axis {
+    fill: var(--color-text-tertiary);
+    font-size: var(--type-chart-axis-size);
+    opacity: 0.85;
+  }
+
+  .panel-note {
+    fill: var(--color-chart-muted);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+  }
+
+  .row-label-blue {
+    fill: var(--color-chart-blue);
+  }
+
+  .row-label-amber {
+    fill: var(--color-chart-amber);
+  }
+
+  .cluster {
+    fill: none;
+    stroke-width: 1;
+    opacity: 0.55;
+  }
+
+  .cluster-blue {
+    stroke: var(--color-chart-blue);
+  }
+
+  .cluster-amber {
+    stroke: var(--color-chart-amber);
+  }
+
+  .tree path {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .tree-blue {
+    stroke: var(--color-chart-blue);
+  }
+
+  .tree-amber {
+    stroke: var(--color-chart-amber);
+  }
+
+  .tree-lavender {
+    stroke: var(--color-chart-lavender);
+  }
+
+  .leaf-blue {
+    fill: var(--color-chart-blue);
+  }
+
+  .leaf-amber {
+    fill: var(--color-chart-amber);
+  }
+
+  .junction-blue {
+    fill: var(--color-chart-blue);
+  }
+
+  .junction-amber {
+    fill: var(--color-chart-amber);
+  }
+
+  .junction-lavender {
+    fill: var(--color-chart-lavender);
+  }
+
+  .tree-axis {
+    fill: none;
+    stroke: var(--color-text-tertiary);
+    stroke-width: 1;
+    opacity: 0.5;
+  }
+</style>
