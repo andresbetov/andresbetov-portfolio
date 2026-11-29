@@ -17,7 +17,7 @@ export type VolatilityCard = {
 
 export type StackItem = {
   label: string;
-  tier: Tier;
+  tier: Extract<Tier, "edge" | "services" | "data">;
 };
 
 export type ProjectLink = {
@@ -76,6 +76,16 @@ const advantagePeak = advantageGroups.reduce((peak, item) =>
 const advantageTrough = advantageGroups.reduce((trough, item) =>
   item.value < trough.value ? item : trough,
 );
+const modelAdvantageGroups = advantageGroups.filter((item) => item.value > 0);
+const benchmarkAdvantageGroups = advantageGroups.filter(
+  (item) => item.value < 0,
+);
+const modelAdvantageRange = `${modelAdvantageGroups[0].group} to ${
+  modelAdvantageGroups[modelAdvantageGroups.length - 1].group
+}`;
+const benchmarkAdvantageRange = `${benchmarkAdvantageGroups[0].group} to ${
+  benchmarkAdvantageGroups[benchmarkAdvantageGroups.length - 1].group
+}`;
 
 export const sp500 = {
   meta: {
@@ -156,7 +166,7 @@ export const sp500 = {
       peak: advantagePeak,
       trough: advantageTrough,
       groups: advantageGroups,
-      description: `Advantage over the benchmark across ten volatility groups ordered from lowest to highest realized volatility. The model is better in groups 1 to 6, peaking at ${advantagePeak.value}% in group ${advantagePeak.group}. The benchmark is better in groups 7 to 10, most strongly at ${Math.abs(advantageTrough.value)}% in group ${advantageTrough.group}.`,
+      description: `Advantage over the benchmark across ${advantageGroups.length} volatility groups ordered from lowest to highest realized volatility. The model is better in groups ${modelAdvantageRange}, peaking at ${advantagePeak.value}% in group ${advantagePeak.group}. The benchmark is better in groups ${benchmarkAdvantageRange}, most strongly at ${Math.abs(advantageTrough.value)}% in group ${advantageTrough.group}.`,
     },
   },
   stack: [

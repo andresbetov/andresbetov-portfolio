@@ -63,10 +63,6 @@ const { card, glow } = Astro.props;
 </Card>
 
 <style>
-  .volatility-card {
-    --volatility-tier: var(--color-tier-edge);
-  }
-
   .volatility-card-glow {
     --volatility-glow-y: calc(100% - 2.5rem);
 
@@ -203,13 +199,23 @@ const { card, glow } = Astro.props;
       color-mix(in srgb, var(--color-chart-label) 60%, transparent);
   }
 
-  @media (width >= 1200px) {
+  @media (width <= 360px) {
+    .volatility-card-data {
+      white-space: normal;
+    }
+
+    .volatility-card-glow-violet {
+      --volatility-glow-x: calc(100% - 2rem);
+    }
+  }
+
+  @media (width >= 1440px) {
     .volatility-card-panel {
       margin-block-start: auto;
     }
   }
 
-  @media (width >= 768px) and (width < 1200px) {
+  @media (width >= 768px) and (width < 1440px) {
     .volatility-card-glow-violet {
       --volatility-glow-x: calc(100% - 4.6875rem);
     }
@@ -239,12 +245,6 @@ const { card, glow } = Astro.props;
     .volatility-card-data {
       align-self: end;
       grid-area: 2 / 1;
-    }
-  }
-
-  @media (width <= 767.98px) {
-    .volatility-card-panel {
-      inline-size: 100%;
     }
   }
 </style>

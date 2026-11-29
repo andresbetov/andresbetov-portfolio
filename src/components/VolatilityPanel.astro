@@ -7,7 +7,12 @@ interface Props {
 const { description, tone = "base" } = Astro.props;
 ---
 
-<figure class:list={["volatility-panel", `volatility-panel-${tone}`]}>
+<figure
+  class:list={[
+    "volatility-panel",
+    tone === "accent" && "volatility-panel-accent",
+  ]}
+>
   <div class="volatility-panel-visual" aria-hidden="true">
     <slot />
   </div>
