@@ -124,7 +124,7 @@ export const sp500 = {
   panels: {
     validation: {
       foldsLabel: "FOLDS OVER TIME",
-      futureLabel: "FUTURE →",
+      futureLabel: "FUTURE",
       folds: ["fold 1", "fold 2", "fold 3", "fold 4", "fold 5"],
       holdout: {
         value: "500",

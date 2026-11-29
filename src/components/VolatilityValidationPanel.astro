@@ -149,6 +149,7 @@ const legendItems = [
     <text class="panel-caps panel-caps-holdout" x="255" y="26">
       {futureLabel}
     </text>
+    <path class="future-arrow" d="M306 21.5H315M312 18.5L315 21.5L312 24.5" />
 
     <rect class="holdout-tile" x="264" y="79" width="38" height="38" rx="13" />
     <image href="/icons/sp500/lock.svg" x="272" y="87" width="20" height="20" />
@@ -253,6 +254,14 @@ const legendItems = [
 
   .panel-caps-holdout {
     fill: var(--color-chart-holdout);
+  }
+
+  .future-arrow {
+    fill: none;
+    stroke: var(--color-chart-holdout);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.2;
   }
 
   .holdout-tile {
