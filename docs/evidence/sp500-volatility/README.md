@@ -43,6 +43,9 @@ to #12/#13 and is intentionally not part of this slice.
   at 430), matching the PCE diagram panels at every width. Visible chart labels are paired
   with visually hidden figure descriptions that summarise the folds, QLIKE values, and
   volatility-group advantage.
+- **Benchmark glow:** the benchmark panel reproduces Figma's blue glow below the `27.25%`
+  figure: a 130×90 solid ellipse at 22% `#7B9BFF`, blurred 35px, placed at the panel's
+  top-left.
 - **Card ambient glow:** the validation card renders Figma's violet ambient glow
   (`#B89BFF` at 12%) behind the chart panel; the where-it-holds card renders the matching
   amber glow at 9%. Both use a 224×175 ellipse with a solid core to 45% and a long falloff
