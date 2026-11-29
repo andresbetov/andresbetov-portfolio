@@ -173,7 +173,7 @@ export const sp500 = {
       variant: "secondary",
     },
     {
-      label: "Written report",
+      label: "Final report",
       href: "https://github.com/andresbetov/sp500-dataset-ml-pipeline/blob/main/docs/reports/model-performance-and-rigor.md",
       icon: "file-text",
       variant: "primary",
