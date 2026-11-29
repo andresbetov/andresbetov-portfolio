@@ -35,6 +35,9 @@ to #12/#13 and is intentionally not part of this slice.
 - **Cards unclipped:** at 1440, 768, 390, 375, and 360 each `.volatility-card` and
   `.volatility-panel` reports `scrollWidth === clientWidth`. The three evidence cards stack
   in one column on tablet and mobile.
+- **Card content:** the copy outside each diagram uses the same typographic roles as
+  PCE's evidence cards: `type-label-caps` (14px), `type-heading-l` (24px), `type-body-m`
+  (15px), and `type-body-caption` (13px) for the data label.
 - **Chart panels:** they are SVG with a 336:296 viewBox, centered at 334px wide on tablet
   and scaled to the card width on mobile (293px at 375, 308px at 390, 330px at 412, 348px
   at 430), matching the PCE diagram panels at every width. Visible chart labels are paired

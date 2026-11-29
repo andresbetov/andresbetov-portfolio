@@ -33,6 +33,7 @@ const { card, glow } = Astro.props;
         <p
           class:list={[
             "volatility-card-label",
+            "type-label-caps",
             `volatility-card-label-${card.tier}`,
           ]}
         >
@@ -41,10 +42,12 @@ const { card, glow } = Astro.props;
       </div>
 
       <div class="volatility-card-copy">
-        <h4 class="volatility-card-title type-heading-m" id={card.id}>
+        <h4 class="volatility-card-title type-heading-l" id={card.id}>
           {card.title}
         </h4>
-        <p class="volatility-card-description">{card.description}</p>
+        <p class="volatility-card-description type-body-m">
+          {card.description}
+        </p>
       </div>
     </div>
 
@@ -52,7 +55,7 @@ const { card, glow } = Astro.props;
       <slot />
     </div>
 
-    <p class="volatility-card-data">
+    <p class="volatility-card-data type-body-caption">
       <span class="volatility-card-data-dot" aria-hidden="true"></span>
       {card.dataLabel}
     </p>
@@ -102,6 +105,7 @@ const { card, glow } = Astro.props;
     position: relative;
     z-index: 1;
     display: flex;
+    block-size: 100%;
     flex-direction: column;
     gap: var(--space-14);
   }
@@ -109,7 +113,7 @@ const { card, glow } = Astro.props;
   .volatility-card-heading {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-14);
   }
 
   .volatility-card-eyebrow {
@@ -159,17 +163,12 @@ const { card, glow } = Astro.props;
   .volatility-card-label {
     margin: 0;
     color: var(--volatility-tier);
-    font-family: var(--font-body);
-    font-size: 0.6875rem;
-    font-weight: var(--weight-medium);
-    letter-spacing: 0.1em;
-    line-height: 1rem;
   }
 
   .volatility-card-copy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-12);
   }
 
   .volatility-card-title {
@@ -179,9 +178,6 @@ const { card, glow } = Astro.props;
 
   .volatility-card-description {
     color: var(--color-text-secondary);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    line-height: 1.1875rem;
   }
 
   .volatility-card-panel {
@@ -193,11 +189,7 @@ const { card, glow } = Astro.props;
     align-items: center;
     margin: 0;
     color: var(--color-text-tertiary);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: var(--weight-medium);
-    gap: var(--space-8);
-    line-height: 0.875rem;
+    gap: var(--space-10);
     white-space: nowrap;
   }
 
@@ -212,8 +204,8 @@ const { card, glow } = Astro.props;
   }
 
   @media (width >= 1200px) {
-    .volatility-card-heading {
-      min-block-size: 8rem;
+    .volatility-card-panel {
+      margin-block-start: auto;
     }
   }
 
