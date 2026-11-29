@@ -54,8 +54,8 @@ to #12/#13 and is intentionally not part of this slice.
 - **Card ambient glow:** the validation card renders Figma's violet ambient glow
   (`#B89BFF` at 12%) behind the chart panel; the where-it-holds card renders the matching
   amber glow at 9%. Both use a 224×175 ellipse with a solid core to 45% and a long falloff
-  to transparent. At desktop and mobile the violet center is `309px/454px` and the amber
-  center `73px/454px`. On tablet both sit 60px above the card bottom and 75px from the
+  to transparent, and both sit 40px above the card bottom. At desktop and mobile the violet
+  center is 309px from the left and the amber center 73px; on tablet both are 75px from the
   right edge, under the diagram panel. The holdout zone inside the panel keeps its own
   violet gradient.
 - **Tech stack:** one pill row on desktop and tablet; a 2×2 grid with row and column rules
