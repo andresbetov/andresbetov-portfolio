@@ -30,7 +30,7 @@ const rows = groups.map((item) => {
     ...item,
     top,
     width,
-    isModel,
+    tone: isModel ? ("model" as const) : ("benchmark" as const),
     barX: isModel ? modelStart : benchmarkEnd - width,
     capX: isModel ? modelStart + width - 2 : benchmarkEnd - width,
     dropX: isModel ? modelStart + width : benchmarkEnd - width,
@@ -80,20 +80,14 @@ const troughRow = rows.find((row) => row.group === trough.group);
           y2={dividerY}
         />
         <rect
-          class:list={[
-            "advantage-bar",
-            `advantage-bar-${row.isModel ? "model" : "benchmark"}`,
-          ]}
+          class:list={["advantage-bar", `advantage-bar-${row.tone}`]}
           x={row.barX}
           y={row.top}
           width={row.width}
           height={barHeight}
         />
         <rect
-          class:list={[
-            "advantage-cap",
-            `advantage-cap-${row.isModel ? "model" : "benchmark"}`,
-          ]}
+          class:list={["advantage-cap", `advantage-cap-${row.tone}`]}
           x={row.capX}
           y={row.top}
           width="2"
@@ -196,19 +190,19 @@ const troughRow = rows.find((row) => row.group === trough.group);
   }
 
   .advantage-bar-model {
-    fill: var(--color-chart-blue);
+    fill: var(--color-tier-edge);
   }
 
   .advantage-bar-benchmark {
-    fill: var(--color-chart-amber);
+    fill: var(--color-tier-data);
   }
 
   .advantage-cap-model {
-    fill: var(--color-chart-blue);
+    fill: var(--color-tier-edge);
   }
 
   .advantage-cap-benchmark {
-    fill: var(--color-chart-amber);
+    fill: var(--color-tier-data);
   }
 
   .advantage-value {
@@ -222,11 +216,11 @@ const troughRow = rows.find((row) => row.group === trough.group);
   }
 
   .advantage-side-benchmark {
-    fill: var(--color-chart-amber);
+    fill: var(--color-tier-data);
   }
 
   .advantage-side-model {
-    fill: var(--color-chart-blue);
+    fill: var(--color-tier-edge);
   }
 
   .advantage-caption {

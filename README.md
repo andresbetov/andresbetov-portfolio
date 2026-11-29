@@ -1,9 +1,9 @@
 # andresbetov portfolio
 
 Static single-page portfolio built with Astro, with a static quality toolchain and CI/CD
-configured for Cloudflare Workers. The shell, Hero, Elara, and Portfolio Construction
-Engine Featured projects are implemented; the S&P 500 Volatility Featured project and
-footer are next.
+configured for Cloudflare Workers. The shell, Hero, Elara, Portfolio Construction Engine,
+and S&P 500 Volatility Featured projects are implemented; Professional Experience,
+Education, and the footer are next.
 
 Production promotion is intentionally deferred until the Figma-derived content is
 implemented; `portfolio-production` currently runs the Cloudflare placeholder.

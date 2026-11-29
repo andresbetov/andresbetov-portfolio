@@ -317,6 +317,22 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
     inline-size: 13.75rem;
   }
 
+  @media (width < 1200px) {
+    .sp500-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .sp500-evidence {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sp500-explore {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
   @media (width >= 1200px) {
     .sp500-title-break {
       display: initial;
@@ -341,11 +357,6 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
       block-size: 25rem;
     }
 
-    .sp500-meta {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .sp500-title {
       font-size: var(--type-display-l-size);
       letter-spacing: var(--type-display-l-tracking);
@@ -354,15 +365,6 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
 
     .sp500-cards {
       margin-block-start: var(--space-40);
-    }
-
-    .sp500-evidence {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .sp500-explore {
-      flex-direction: column;
-      align-items: stretch;
     }
 
     .sp500-stack {
@@ -394,11 +396,6 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
       block-size: 20rem;
     }
 
-    .sp500-meta {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .sp500-index {
       flex-direction: column;
       align-items: flex-start;
@@ -421,15 +418,6 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
 
     .sp500-cards {
       margin-block-start: var(--space-32);
-    }
-
-    .sp500-evidence {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .sp500-explore {
-      flex-direction: column;
-      align-items: stretch;
     }
 
     .sp500-stack {

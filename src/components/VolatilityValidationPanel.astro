@@ -84,7 +84,7 @@ const legendItems = [
         <rect
           width="2.5"
           height="5"
-          fill="var(--color-chart-amber)"
+          fill="var(--color-tier-data)"
           fill-opacity="0.35"
         />
       </pattern>
@@ -164,36 +164,22 @@ const legendItems = [
 
     {legendItems.map((item) => (
       <g>
-        {item.swatch === "train" && (
-          <rect
-            class="train"
-            x={item.x}
-            y="261"
-            width="14"
-            height="10"
-            rx="3"
-          />
-        )}
-        {item.swatch === "purge" && (
-          <rect
-            class="purge"
-            x={item.x}
-            y="261"
-            width="14"
-            height="10"
-            rx="3"
-          />
-        )}
-        {item.swatch === "test" && (
-          <rect class="test" x={item.x} y="261" width="14" height="10" rx="3" />
-        )}
-        {item.swatch === "holdout" && (
+        {item.swatch === "holdout" ? (
           <image
             href="/icons/sp500/lock-small.svg"
             x={item.x}
             y="258.5"
             width="13"
             height="13"
+          />
+        ) : (
+          <rect
+            class={item.swatch}
+            x={item.x}
+            y="261"
+            width="14"
+            height="10"
+            rx="3"
           />
         )}
         <text class="legend-label" x={item.textX} y="270">
@@ -231,16 +217,16 @@ const legendItems = [
   }
 
   .train {
-    fill: var(--color-chart-blue);
+    fill: var(--color-tier-edge);
     fill-opacity: 0.22;
-    stroke: var(--color-chart-blue);
+    stroke: var(--color-tier-edge);
     stroke-opacity: 0.85;
     stroke-width: 1;
   }
 
   .purge {
     fill: url("#sp500-purge-stripes");
-    stroke: var(--color-chart-amber);
+    stroke: var(--color-tier-data);
     stroke-dasharray: 3 2;
     stroke-opacity: 0.85;
     stroke-width: 1;
@@ -262,7 +248,7 @@ const legendItems = [
   }
 
   .panel-caps-edge {
-    fill: var(--color-chart-blue);
+    fill: var(--color-tier-edge);
   }
 
   .panel-caps-holdout {

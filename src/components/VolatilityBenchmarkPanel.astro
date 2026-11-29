@@ -8,6 +8,23 @@ const { metric, metricLabel, model, classic, footnote, description } =
 const trackWidth = 286;
 const modelRatio = model.value / classic.value;
 const modelWidth = trackWidth * modelRatio;
+
+const series = [
+  {
+    ...model,
+    tone: "model" as const,
+    labelY: 162,
+    trackY: 175,
+    barWidth: modelWidth,
+  },
+  {
+    ...classic,
+    tone: "classic" as const,
+    labelY: 222,
+    trackY: 235,
+    barWidth: trackWidth,
+  },
+];
 ---
 
 <VolatilityPanel description={description} tone="accent">
@@ -26,52 +43,36 @@ const modelWidth = trackWidth * modelRatio;
     </text>
     <line class="benchmark-divider" x1="23" y1="129" x2="309" y2="129" />
 
-    <text class="benchmark-name benchmark-name-primary" x="23" y="162">
-      {model.label}
-    </text>
-    <text class="benchmark-value" x="309" y="162" text-anchor="end">
-      {model.value.toFixed(6)}
-    </text>
-    <rect
-      class="benchmark-track"
-      x="23"
-      y="175"
-      width={trackWidth}
-      height="14"
-      rx="7"
-    />
-    <rect
-      class="benchmark-model-bar"
-      x="23"
-      y="175"
-      width={modelWidth}
-      height="14"
-      rx="7"
-    />
-
-    <text class="benchmark-name benchmark-name-secondary" x="23" y="222">
-      {classic.label}
-    </text>
-    <text class="benchmark-value" x="309" y="222" text-anchor="end">
-      {classic.value.toFixed(6)}
-    </text>
-    <rect
-      class="benchmark-track"
-      x="23"
-      y="235"
-      width={trackWidth}
-      height="14"
-      rx="7"
-    />
-    <rect
-      class="benchmark-classic-bar"
-      x="23"
-      y="235"
-      width={trackWidth}
-      height="14"
-      rx="7"
-    />
-
+    {series.map((item) => (
+      <g>
+        <text
+          class:list={["benchmark-name", `benchmark-name-${item.tone}`]}
+          x="23"
+          y={item.labelY}
+        >
+          {item.label}
+        </text>
+        <text class="benchmark-value" x="309" y={item.labelY} text-anchor="end">
+          {item.value.toFixed(6)}
+        </text>
+        <rect
+          class="benchmark-track"
+          x="23"
+          y={item.trackY}
+          width={trackWidth}
+          height="14"
+          rx="7"
+        />
+        <rect
+          class:list={["benchmark-bar", `benchmark-bar-${item.tone}`]}
+          x="23"
+          y={item.trackY}
+          width={item.barWidth}
+          height="14"
+          rx="7"
+        />
+      </g>
+    ))}
     <text class="benchmark-footnote" x="23" y="280">
       {footnote}
     </text>
@@ -87,8 +88,8 @@ const modelWidth = trackWidth * modelRatio;
     block-size: 11.25rem;
     border-radius: 50%;
     background-image: radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--color-chart-blue) 22%, transparent) 0%,
+      ellipse 130px 90px at 190px 150px,
+      color-mix(in srgb, var(--color-tier-edge) 22%, transparent) 0%,
       transparent 70%
     );
     filter: blur(2rem);
@@ -114,14 +115,14 @@ const modelWidth = trackWidth * modelRatio;
   }
 
   .benchmark-metric-label {
-    fill: var(--color-chart-blue);
+    fill: var(--color-tier-edge);
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: var(--weight-medium);
   }
 
   .benchmark-divider {
-    stroke: var(--color-chart-blue);
+    stroke: var(--color-tier-edge);
     stroke-opacity: 0.25;
     stroke-width: 1;
   }
@@ -137,11 +138,11 @@ const modelWidth = trackWidth * modelRatio;
     font-weight: var(--weight-medium);
   }
 
-  .benchmark-name-primary {
+  .benchmark-name-model {
     fill: var(--color-text-primary);
   }
 
-  .benchmark-name-secondary {
+  .benchmark-name-classic {
     fill: var(--color-text-secondary);
   }
 
@@ -157,20 +158,20 @@ const modelWidth = trackWidth * modelRatio;
     fill-opacity: 0.06;
   }
 
-  .benchmark-model-bar {
-    fill: var(--color-chart-blue);
+  .benchmark-bar-model {
+    fill: var(--color-tier-edge);
     filter: drop-shadow(
-      0 0 6px color-mix(in srgb, var(--color-chart-blue) 55%, transparent)
+      0 0 6px color-mix(in srgb, var(--color-tier-edge) 55%, transparent)
     );
   }
 
-  .benchmark-classic-bar {
-    fill: var(--color-chart-muted);
+  .benchmark-bar-classic {
+    fill: var(--color-text-tertiary);
     fill-opacity: 0.55;
   }
 
   .benchmark-footnote {
-    fill: var(--color-chart-muted);
+    fill: var(--color-text-tertiary);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: var(--weight-medium);

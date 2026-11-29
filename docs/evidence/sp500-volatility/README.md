@@ -1,0 +1,53 @@
+# S&P 500 Volatility evidence
+
+Screenshots and browser checks for issue #11, the S&P 500 Volatility Featured project.
+Captures use the built site at 1440, 768, 390, and 375.
+
+| File                   | Viewport | State                                     |
+| :--------------------- | :------- | :---------------------------------------- |
+| `before-1440.webp`     | 1440     | Full page before the S&P 500 section      |
+| `before-768.webp`      | 768      | Full page before the S&P 500 section      |
+| `before-390.webp`      | 390      | Full page before the S&P 500 section      |
+| `before-375.webp`      | 375      | Full page before the S&P 500 section      |
+| `after-1440.webp`      | 1440     | Full page with the S&P 500 section        |
+| `after-768.webp`       | 768      | Full page with the S&P 500 section        |
+| `after-390.webp`       | 390      | Full page with the S&P 500 section        |
+| `after-375.webp`       | 375      | Full page with the S&P 500 section        |
+| `section-1440.webp`    | 1440     | S&P 500 section only                      |
+| `section-768.webp`     | 768      | S&P 500 section only                      |
+| `section-390.webp`     | 390      | S&P 500 section only                      |
+| `section-375.webp`     | 375      | S&P 500 section only                      |
+| `validation-1440.webp` | 1440     | Validation card and walk-forward diagram  |
+| `benchmark-1440.webp`  | 1440     | Benchmark card and QLIKE comparison       |
+| `advantage-1440.webp`  | 1440     | Where-it-holds card and volatility groups |
+| `explore-1440.webp`    | 1440     | Explore the project card                  |
+| `focus-1440.webp`      | 1440     | GitHub repository link, keyboard focus    |
+
+The S&P 500 section is inserted after the Portfolio Construction Engine and before the
+deferred Experience section. It adds no anchor; `#projects` still resolves to the shared
+Featured projects opener. The Figma frames include the "Browse all work" band, which belongs
+to #12/#13 and is intentionally not part of this slice.
+
+## Browser checks
+
+- **No horizontal overflow:** `document.documentElement.scrollWidth` equals the viewport at
+  1600, 1440, 1280, 1200, 1199, 1024, 768, 767, 390, 375, and 360.
+- **Cards unclipped:** at 1440, 768, 390, 375, and 360 each `.volatility-card` and
+  `.volatility-panel` reports `scrollWidth === clientWidth`. The three evidence cards stack
+  in one column on tablet and mobile.
+- **Chart panels:** they are SVG with a 336:296 viewBox, centered at 334px wide on tablet
+  and scaled to the card width on mobile (308px at 390, 293px at 375). Visible chart labels
+  are paired with visually hidden figure descriptions that summarise the folds, QLIKE
+  values, and volatility-group advantage.
+- **Tech stack:** one pill row on desktop and tablet; a 2×2 grid with row and column rules
+  on mobile. It reports `scrollWidth === clientWidth` at every checked width.
+- **Buttons:** the two explore links sit side by side at 220px each on desktop, split the
+  card width on tablet, and stack at full card width on mobile; neither overflows.
+- **Console:** no console errors on the production preview page.
+- **Links:** both external links return HTTP 200, open in a new tab, and carry
+  `rel="noopener noreferrer"`. No internal links were added.
+- **Earlier sections:** the page above the S&P 500 section is visually unchanged from the
+  before captures. The pixel difference in the cropped comparison is below 0.04%, caused by
+  WebP encoding of the two captures.
+- **Passing gate:** `npm run verify` passes: Prettier, ESLint, Stylelint, Astro check
+  (0 errors, 0 warnings, 0 hints), and the static build complete.
