@@ -65,11 +65,14 @@ const { card, glow } = Astro.props;
   }
 
   .volatility-card-glow {
+    --volatility-glow-y: 28.375rem;
+
     position: absolute;
     z-index: 0;
     inset: 0;
     background-image: radial-gradient(
-      ellipse 10rem 7.8125rem at var(--volatility-glow-x) 28.375rem,
+      ellipse 10rem 7.8125rem at var(--volatility-glow-x)
+        var(--volatility-glow-y),
       var(--volatility-glow-color) 0%,
       var(--volatility-glow-color) 65%,
       transparent 100%
@@ -215,6 +218,14 @@ const { card, glow } = Astro.props;
   }
 
   @media (width >= 768px) and (width < 1200px) {
+    .volatility-card-glow {
+      --volatility-glow-y: calc(100% - 3.75rem);
+    }
+
+    .volatility-card-glow-violet {
+      --volatility-glow-x: calc(100% - 4.6875rem);
+    }
+
     .volatility-card-body {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 20.875rem;
