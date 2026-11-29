@@ -8,12 +8,16 @@ interface Props {
 }
 
 const { card, glow } = Astro.props;
-const className = glow
-  ? `volatility-card volatility-card-glow-${glow}`
-  : "volatility-card";
 ---
 
-<Card labelledby={card.id} class={className}>
+<Card labelledby={card.id} class="volatility-card">
+  {glow && (
+    <span
+      class:list={["volatility-card-glow", `volatility-card-glow-${glow}`]}
+      aria-hidden="true"
+    />
+  )}
+
   <div class="volatility-card-body">
     <div class="volatility-card-heading">
       <div class="volatility-card-eyebrow">
@@ -58,28 +62,37 @@ const className = glow
 <style>
   .volatility-card {
     --volatility-tier: var(--color-tier-edge);
+  }
 
-    background-repeat: no-repeat;
+  .volatility-card-glow {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image: radial-gradient(
+      ellipse 10rem 7.8125rem at var(--volatility-glow-x) 28.375rem,
+      var(--volatility-glow-color) 0%,
+      var(--volatility-glow-color) 65%,
+      transparent 100%
+    );
+    pointer-events: none;
   }
 
   .volatility-card-glow-violet {
-    background-image: radial-gradient(
-      ellipse 10rem 7.8125rem at 61% 50%,
-      color-mix(in srgb, var(--color-tier-security) 12%, transparent) 0%,
-      transparent 70%
+    --volatility-glow-x: 19.3125rem;
+    --volatility-glow-color: color-mix(
+      in srgb,
+      var(--color-tier-security) 12%,
+      transparent
     );
-    background-position: center calc(100% + 3.75rem);
-    background-size: 100% 15.625rem;
   }
 
   .volatility-card-glow-amber {
-    background-image: radial-gradient(
-      ellipse 10rem 7.8125rem at 19% 50%,
-      color-mix(in srgb, var(--color-tier-data) 9%, transparent) 0%,
-      transparent 70%
+    --volatility-glow-x: 4.5625rem;
+    --volatility-glow-color: color-mix(
+      in srgb,
+      var(--color-tier-data) 9%,
+      transparent
     );
-    background-position: center calc(100% + 3.75rem);
-    background-size: 100% 15.625rem;
   }
 
   .volatility-card-body {

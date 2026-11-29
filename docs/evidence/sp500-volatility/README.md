@@ -39,6 +39,10 @@ to #12/#13 and is intentionally not part of this slice.
   and scaled to the card width on mobile (308px at 390, 293px at 375). Visible chart labels
   are paired with visually hidden figure descriptions that summarise the folds, QLIKE
   values, and volatility-group advantage.
+- **Card ambient glow:** the validation card renders Figma's violet ambient glow
+  (`#B89BFF` at 12%, a 160×125 ellipse centred at 309px/454px) behind the chart panel. The
+  holdout zone inside the panel keeps its own violet gradient. The where-it-holds card
+  renders the matching amber glow at 9% and 73px/454px.
 - **Tech stack:** one pill row on desktop and tablet; a 2×2 grid with row and column rules
   on mobile. It reports `scrollWidth === clientWidth` at every checked width.
 - **Buttons:** the two explore links sit side by side at 220px each on desktop, split the
