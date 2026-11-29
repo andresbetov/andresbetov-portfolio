@@ -339,7 +339,11 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
     }
 
     .sp500-grid {
-      --grid-mask-y: 15.6925rem;
+      --grid-mask-x: calc(
+        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) +
+          66.25rem
+      );
+      --grid-mask-y: 24.0938rem;
     }
   }
 
@@ -355,6 +359,14 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
       );
       inline-size: 35rem;
       block-size: 25rem;
+    }
+
+    .sp500-grid {
+      --grid-mask-x: calc(
+        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) +
+          35.5rem
+      );
+      --grid-mask-y: 25rem;
     }
 
     .sp500-title {
@@ -394,6 +406,14 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
       );
       inline-size: 26.25rem;
       block-size: 20rem;
+    }
+
+    .sp500-grid {
+      --grid-mask-x: calc(
+        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) +
+          20.625rem
+      );
+      --grid-mask-y: 20.625rem;
     }
 
     .sp500-index {

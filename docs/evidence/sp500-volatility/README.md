@@ -3,25 +3,27 @@
 Screenshots and browser checks for issue #11, the S&P 500 Volatility Featured project.
 Captures use the built site at 1440, 768, 390, and 375.
 
-| File                   | Viewport | State                                     |
-| :--------------------- | :------- | :---------------------------------------- |
-| `before-1440.webp`     | 1440     | Full page before the S&P 500 section      |
-| `before-768.webp`      | 768      | Full page before the S&P 500 section      |
-| `before-390.webp`      | 390      | Full page before the S&P 500 section      |
-| `before-375.webp`      | 375      | Full page before the S&P 500 section      |
-| `after-1440.webp`      | 1440     | Full page with the S&P 500 section        |
-| `after-768.webp`       | 768      | Full page with the S&P 500 section        |
-| `after-390.webp`       | 390      | Full page with the S&P 500 section        |
-| `after-375.webp`       | 375      | Full page with the S&P 500 section        |
-| `section-1440.webp`    | 1440     | S&P 500 section only                      |
-| `section-768.webp`     | 768      | S&P 500 section only                      |
-| `section-390.webp`     | 390      | S&P 500 section only                      |
-| `section-375.webp`     | 375      | S&P 500 section only                      |
-| `validation-1440.webp` | 1440     | Validation card and walk-forward diagram  |
-| `benchmark-1440.webp`  | 1440     | Benchmark card and QLIKE comparison       |
-| `advantage-1440.webp`  | 1440     | Where-it-holds card and volatility groups |
-| `explore-1440.webp`    | 1440     | Explore the project card                  |
-| `focus-1440.webp`      | 1440     | GitHub repository link, keyboard focus    |
+| File                   | Viewport | State                                      |
+| :--------------------- | :------- | :----------------------------------------- |
+| `before-1440.webp`     | 1440     | Full page before the S&P 500 section       |
+| `before-768.webp`      | 768      | Full page before the S&P 500 section       |
+| `before-390.webp`      | 390      | Full page before the S&P 500 section       |
+| `before-375.webp`      | 375      | Full page before the S&P 500 section       |
+| `after-1440.webp`      | 1440     | Full page with the S&P 500 section         |
+| `after-768.webp`       | 768      | Full page with the S&P 500 section         |
+| `after-390.webp`       | 390      | Full page with the S&P 500 section         |
+| `after-375.webp`       | 375      | Full page with the S&P 500 section         |
+| `section-1440.webp`    | 1440     | S&P 500 section only                       |
+| `section-768.webp`     | 768      | S&P 500 section only                       |
+| `section-390.webp`     | 390      | S&P 500 section only                       |
+| `section-375.webp`     | 375      | S&P 500 section only                       |
+| `validation-1440.webp` | 1440     | Validation card and walk-forward diagram   |
+| `benchmark-1440.webp`  | 1440     | Benchmark card and QLIKE comparison        |
+| `advantage-1440.webp`  | 1440     | Where-it-holds card and volatility groups  |
+| `explore-1440.webp`    | 1440     | Explore the project card                   |
+| `wide-1920.webp`       | 1920     | Section, grid follows the centered content |
+| `wide-2560.webp`       | 2560     | Section, grid follows the centered content |
+| `focus-1440.webp`      | 1440     | GitHub repository link, keyboard focus     |
 
 The S&P 500 section is inserted after the Portfolio Construction Engine and before the
 deferred Experience section. It adds no anchor; `#projects` still resolves to the shared
@@ -46,6 +48,9 @@ to #12/#13 and is intentionally not part of this slice.
 - **Benchmark glow:** the benchmark panel reproduces Figma's blue glow below the `27.25%`
   figure: a 130×90 solid ellipse at 22% `#7B9BFF`, blurred 35px, placed at the panel's
   top-left.
+- **Section background:** the grid mask is centered on the violet background glow and
+  positioned from the centered shell content, so at 1920 and 2560 it follows the content
+  instead of anchoring to the viewport edge.
 - **Card ambient glow:** the validation card renders Figma's violet ambient glow
   (`#B89BFF` at 12%) behind the chart panel; the where-it-holds card renders the matching
   amber glow at 9%. Both use a 224×175 ellipse with a solid core to 45% and a long falloff
