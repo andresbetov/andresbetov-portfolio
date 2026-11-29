@@ -88,6 +88,37 @@ to #12/#13 and is intentionally not part of this slice.
   before captures. The pixel difference in the cropped comparison is below 0.04%, caused by
   WebP encoding of the two captures.
 
+## Final audit
+
+```text
+documentElement.scrollWidth === innerWidth
+  320, 360, 375, 390, 430, 767, 768, 1024, 1199, 1200, 1280,
+  1439, 1440, 1600, 1920, 2560
+
+card / panel / stack / link scrollWidth === clientWidth
+  all checked widths; card data labels wrap at 360 and below
+
+console errors
+  0
+
+https://github.com/andresbetov/sp500-dataset-ml-pipeline
+  200
+https://github.com/andresbetov/sp500-dataset-ml-pipeline/blob/main/docs/reports/model-performance-and-rigor.md
+  200
+
+aria-labelledby references
+  17/17 resolve
+
+duplicate ids
+  0
+
+broken images
+  0
+
+figure descriptions
+  3
+```
+
 ## Verification
 
 ```text
