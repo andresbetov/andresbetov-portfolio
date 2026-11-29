@@ -58,8 +58,9 @@ to #12/#13 and is intentionally not part of this slice.
   center is 309px from the left and the amber center 73px; on tablet both are 75px from the
   right edge, under the diagram panel. The holdout zone inside the panel keeps its own
   violet gradient.
-- **Tech stack:** one pill row on desktop and tablet; a 2×2 grid with row and column rules
-  on mobile. It reports `scrollWidth === clientWidth` at every checked width.
+- **Tech stack:** one pill row on desktop and tablet; a 2×2 grid on mobile with full-width
+  row rules and short centred vertical dividers. It reports `scrollWidth === clientWidth` at
+  every checked width.
 - **Buttons:** the two explore links sit side by side at 220px each on desktop, split the
   card width on tablet, and stack at full card width on mobile; neither overflows.
 - **Console:** no console errors on the production preview page.

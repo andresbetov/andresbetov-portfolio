@@ -455,8 +455,8 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
       content: none;
     }
 
-    .sp500-stack-cell:nth-child(even) {
-      border-inline-start: 1px solid var(--color-border-strong);
+    .sp500-stack-cell:nth-child(even)::before {
+      content: "";
     }
 
     .sp500-stack-cell:nth-child(n + 3) {
