@@ -36,9 +36,10 @@ to #12/#13 and is intentionally not part of this slice.
   `.volatility-panel` reports `scrollWidth === clientWidth`. The three evidence cards stack
   in one column on tablet and mobile.
 - **Chart panels:** they are SVG with a 336:296 viewBox, centered at 334px wide on tablet
-  and scaled to the card width on mobile (308px at 390, 293px at 375). Visible chart labels
-  are paired with visually hidden figure descriptions that summarise the folds, QLIKE
-  values, and volatility-group advantage.
+  and scaled to the card width on mobile (293px at 375, 308px at 390, 330px at 412, 348px
+  at 430), matching the PCE diagram panels at every width. Visible chart labels are paired
+  with visually hidden figure descriptions that summarise the folds, QLIKE values, and
+  volatility-group advantage.
 - **Card ambient glow:** the validation card renders Figma's violet ambient glow
   (`#B89BFF` at 12%, a 160×125 ellipse centred at 309px/454px) behind the chart panel. The
   holdout zone inside the panel keeps its own violet gradient. The where-it-holds card
