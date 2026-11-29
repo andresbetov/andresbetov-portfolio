@@ -174,6 +174,7 @@ export const sp500 = {
     { label: "XGBoost", tier: "services" },
     { label: "Parquet", tier: "services" },
     { label: "pytest", tier: "data" },
+    { label: "Machine Learning", tier: "services" },
   ] satisfies readonly StackItem[],
   links: [
     {

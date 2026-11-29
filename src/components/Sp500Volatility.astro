@@ -335,6 +335,33 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
     }
   }
 
+  @media (width >= 1200px) and (width < 1440px) {
+    .sp500-explore {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .sp500-stack {
+      inline-size: 100%;
+    }
+
+    .sp500-stack-cell {
+      min-inline-size: 0;
+      flex: 1 1 auto;
+      padding-inline: var(--space-12);
+    }
+
+    .sp500-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sp500-link {
+      inline-size: auto;
+      min-inline-size: 0;
+    }
+  }
+
   @media (width >= 1200px) {
     .sp500-title-break {
       display: initial;
@@ -465,6 +492,10 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
 
     .sp500-stack-cell:nth-child(n + 3) {
       border-block-start: 1px solid var(--color-border-strong);
+    }
+
+    .sp500-stack-cell:last-child {
+      grid-column: 1 / -1;
     }
 
     .sp500-links {
