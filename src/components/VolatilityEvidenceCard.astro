@@ -1,0 +1,236 @@
+---
+import Card from "./Card.astro";
+import type { VolatilityCard } from "../data/sp500-volatility";
+
+interface Props {
+  card: VolatilityCard;
+  glow?: "violet" | "amber";
+}
+
+const { card, glow } = Astro.props;
+const className = glow
+  ? `volatility-card volatility-card-glow-${glow}`
+  : "volatility-card";
+---
+
+<Card labelledby={card.id} class={className}>
+  <div class="volatility-card-body">
+    <div class="volatility-card-heading">
+      <div class="volatility-card-eyebrow">
+        <span
+          class:list={[
+            "volatility-card-index",
+            `volatility-card-index-${card.tier}`,
+          ]}
+          aria-hidden="true"
+        >
+          {card.index}
+        </span>
+        <p
+          class:list={[
+            "volatility-card-label",
+            `volatility-card-label-${card.tier}`,
+          ]}
+        >
+          {card.label}
+        </p>
+      </div>
+
+      <div class="volatility-card-copy">
+        <h4 class="volatility-card-title type-heading-m" id={card.id}>
+          {card.title}
+        </h4>
+        <p class="volatility-card-description">{card.description}</p>
+      </div>
+    </div>
+
+    <div class="volatility-card-panel">
+      <slot />
+    </div>
+
+    <p class="volatility-card-data">
+      <span class="volatility-card-data-dot" aria-hidden="true"></span>
+      {card.dataLabel}
+    </p>
+  </div>
+</Card>
+
+<style>
+  .volatility-card {
+    --volatility-tier: var(--color-tier-edge);
+
+    background-repeat: no-repeat;
+  }
+
+  .volatility-card-glow-violet {
+    background-image: radial-gradient(
+      ellipse 10rem 7.8125rem at center,
+      color-mix(in srgb, var(--color-tier-security) 12%, transparent) 0%,
+      transparent 70%
+    );
+    background-position: 61% calc(100% + 3.75rem);
+    background-size: 100% 15.625rem;
+  }
+
+  .volatility-card-glow-amber {
+    background-image: radial-gradient(
+      ellipse 10rem 7.8125rem at center,
+      color-mix(in srgb, var(--color-tier-data) 9%, transparent) 0%,
+      transparent 70%
+    );
+    background-position: 19% calc(100% + 3.75rem);
+    background-size: 100% 15.625rem;
+  }
+
+  .volatility-card-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-14);
+  }
+
+  .volatility-card-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .volatility-card-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+  }
+
+  .volatility-card-index {
+    display: inline-flex;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid
+      color-mix(in srgb, var(--volatility-tier) 40%, transparent);
+    border-radius: 0.625rem;
+    background-color: color-mix(
+      in srgb,
+      var(--volatility-tier) 12%,
+      transparent
+    );
+    color: var(--volatility-tier);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: 1rem;
+  }
+
+  .volatility-card-index-edge,
+  .volatility-card-label-edge {
+    --volatility-tier: var(--color-tier-edge);
+  }
+
+  .volatility-card-index-services,
+  .volatility-card-label-services {
+    --volatility-tier: var(--color-tier-services);
+  }
+
+  .volatility-card-index-security,
+  .volatility-card-label-security {
+    --volatility-tier: var(--color-tier-security);
+  }
+
+  .volatility-card-label {
+    margin: 0;
+    color: var(--volatility-tier);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.1em;
+    line-height: 1rem;
+  }
+
+  .volatility-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .volatility-card-title {
+    margin: 0;
+    color: var(--color-text-primary);
+  }
+
+  .volatility-card-description {
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.1875rem;
+  }
+
+  .volatility-card-panel {
+    min-inline-size: 0;
+  }
+
+  .volatility-card-data {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    gap: var(--space-8);
+    line-height: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .volatility-card-data-dot {
+    inline-size: 0.3125rem;
+    block-size: 0.3125rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-chart-label);
+    box-shadow: 0 0 0.375rem
+      color-mix(in srgb, var(--color-chart-label) 60%, transparent);
+  }
+
+  @media (width >= 1200px) {
+    .volatility-card-heading {
+      min-block-size: 8rem;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .volatility-card-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 20.875rem;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: var(--space-24) var(--space-32);
+    }
+
+    .volatility-card-heading {
+      align-self: start;
+      grid-area: 1 / 1;
+    }
+
+    .volatility-card-panel {
+      inline-size: 100%;
+      align-self: center;
+      grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .volatility-card-data {
+      align-self: end;
+      grid-area: 2 / 1;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .volatility-card-panel {
+      inline-size: 100%;
+      max-inline-size: 19.25rem;
+      margin-inline: auto;
+    }
+  }
+</style>

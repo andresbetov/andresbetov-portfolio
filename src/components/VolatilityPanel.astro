@@ -1,0 +1,47 @@
+---
+interface Props {
+  description: string;
+  tone?: "base" | "accent";
+}
+
+const { description, tone = "base" } = Astro.props;
+---
+
+<figure class:list={["volatility-panel", `volatility-panel-${tone}`]}>
+  <div class="volatility-panel-visual" aria-hidden="true">
+    <slot />
+  </div>
+  <figcaption class="volatility-panel-description">{description}</figcaption>
+</figure>
+
+<style>
+  .volatility-panel {
+    position: relative;
+    inline-size: 100%;
+    overflow: clip;
+    margin: 0;
+    aspect-ratio: 336 / 296;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-base);
+  }
+
+  .volatility-panel-accent {
+    border-color: var(--color-border-edge-soft);
+    background-color: var(--color-tint-edge);
+  }
+
+  .volatility-panel-visual {
+    position: absolute;
+    inset: 0;
+  }
+
+  .volatility-panel-description {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
