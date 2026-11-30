@@ -1,0 +1,267 @@
+---
+import Card from "./Card.astro";
+import DegreeRow from "./DegreeRow.astro";
+import SectionOpener from "./SectionOpener.astro";
+import { educationSection, institutions } from "../data/education";
+---
+
+<section class="education" aria-labelledby="education">
+  <span class="section-seam" aria-hidden="true"></span>
+  <span class="section-fade" aria-hidden="true"></span>
+  <span class="education-glow" aria-hidden="true"></span>
+  <div class="section-grid education-grid" aria-hidden="true"></div>
+
+  <div class="education-content shell-container">
+    <SectionOpener id="education" {...educationSection} />
+
+    <div class="education-cards">
+      {institutions.map((institution) => (
+        <Card
+          class="education-card"
+          labelledby={`education-${institution.id}-title`}
+        >
+          <span
+            class:list={[
+              "education-hatch",
+              `education-hatch-${institution.id}`,
+            ]}
+            aria-hidden="true"
+          ></span>
+
+          <header
+            class:list={[
+              "education-card-header",
+              `education-card-header-${institution.id}`,
+            ]}
+          >
+            <h3
+              class="education-institution"
+              id={`education-${institution.id}-title`}
+            >
+              {institution.name}
+            </h3>
+            <p class="education-years type-code-caps-m">{institution.years}</p>
+          </header>
+
+          <ul
+            class="education-degrees"
+            aria-labelledby={`education-${institution.id}-title`}
+          >
+            {institution.degrees.map((degree) => (
+              <DegreeRow degree={degree} />
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .education {
+    position: relative;
+    overflow: clip;
+    padding-block: 5rem 6rem;
+  }
+
+  .education-glow {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: 16.68rem;
+    inset-inline-start: calc(
+      max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) + 46.25rem
+    );
+    inline-size: 40rem;
+    block-size: 28.75rem;
+    border-radius: 50%;
+    background-image: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-tier-edge) 16%, transparent) 0%,
+      transparent 70%
+    );
+    filter: blur(4rem);
+    pointer-events: none;
+  }
+
+  .education-grid {
+    --grid-mask-x: 73.75rem;
+    --grid-mask-y: 31.05rem;
+    --grid-mask-width: 34.375rem;
+    --grid-mask-height: 25.625rem;
+  }
+
+  .education-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-56);
+  }
+
+  .education-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  :global(.card.education-card) {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-32);
+    border-color: var(--color-border-edge-strong);
+    background-image: linear-gradient(
+      180deg,
+      var(--color-surface-institution-start) 0%,
+      var(--color-surface-institution-end) 100%
+    );
+    box-shadow: var(--shadow-card);
+    gap: var(--space-28);
+  }
+
+  .education-hatch {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: -1px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .education-hatch-ecci {
+    inset-inline-start: -27.6875rem;
+    inline-size: 129.169rem;
+    block-size: 27.669rem;
+    background-image: url("/images/education/ecci-hatch.svg");
+  }
+
+  .education-hatch-el-bosque {
+    inset-inline-start: -18.1875rem;
+    inline-size: 110.919rem;
+    block-size: 18.169rem;
+    background-image: url("/images/education/bosque-hatch.svg");
+  }
+
+  .education-card-header,
+  .education-degrees {
+    position: relative;
+    z-index: 1;
+  }
+
+  .education-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    flex-wrap: wrap;
+    row-gap: var(--space-12);
+  }
+
+  .education-card-header-el-bosque {
+    padding-block: var(--space-6);
+  }
+
+  .education-institution {
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 1.9375rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 2.25rem;
+    white-space: nowrap;
+  }
+
+  .education-years {
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .education-degrees {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    gap: var(--space-16);
+    flex-direction: column;
+    list-style: none;
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .education {
+      padding-block: var(--space-56);
+    }
+
+    .education-glow {
+      inset-block-start: 25rem;
+      inset-inline-start: calc(
+        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) + 18rem
+      );
+      inline-size: 35rem;
+      block-size: 25rem;
+    }
+
+    .education-grid {
+      --grid-mask-x: 38rem;
+      --grid-mask-y: 37.5rem;
+      --grid-mask-width: 28.125rem;
+      --grid-mask-height: 22.5rem;
+    }
+
+    .education-content {
+      gap: var(--space-40);
+    }
+
+    :global(.card.education-card) {
+      padding: var(--space-28);
+      border-radius: var(--radius-xl);
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .education {
+      padding-block: var(--space-40);
+    }
+
+    .education-glow {
+      inset-block-start: 21.25rem;
+      inset-inline-start: calc(
+        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) + 7.5rem
+      );
+      inline-size: 26.25rem;
+      block-size: 20rem;
+    }
+
+    .education-grid {
+      --grid-mask-x: 21.875rem;
+      --grid-mask-y: 31.25rem;
+      --grid-mask-width: 18.75rem;
+      --grid-mask-height: 16.25rem;
+    }
+
+    .education-content {
+      gap: var(--space-32);
+    }
+
+    :global(.card.education-card) {
+      padding: var(--space-20);
+      border-radius: var(--radius-lg);
+    }
+
+    .education-card-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+
+    .education-institution {
+      font-variation-settings:
+        "opsz" 14,
+        "wdth" 96;
+      white-space: nowrap;
+    }
+  }
+
+  @media (width <= 374.98px) {
+    .education-institution {
+      white-space: normal;
+    }
+  }
+</style>

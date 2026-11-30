@@ -2,8 +2,8 @@
 
 Static single-page portfolio built with Astro, with a static quality toolchain and CI/CD
 configured for Cloudflare Workers. The shell, Hero, Elara, Portfolio Construction Engine,
-and S&P 500 Volatility Featured projects are implemented; Professional Experience,
-Education, and the footer are next.
+S&P 500 Volatility Featured project, Professional Experience, and Education are implemented;
+the footer is next.
 
 Production promotion is intentionally deferred until the Figma-derived content is
 implemented; `portfolio-production` currently runs the Cloudflare placeholder.
@@ -96,7 +96,7 @@ subagents.
 `npm run verify` runs Prettier check, ESLint, Stylelint, Astro Check and the static build.
 The build only compiles the site; layout and responsive behavior are checked in a browser,
 and screenshots for implemented slices live in `docs/evidence/`. Full acceptance of the
-remaining sections and their anchors is deferred until they exist.
+footer and the Contact anchor is deferred until they exist.
 
 There is intentionally **no automated test suite** at this stage. Tests will be added only
 for concrete processes or flows where they provide real value — for example, content
@@ -116,9 +116,8 @@ A code change is ready for review when:
    screenshots.
 5. A fresh reviewer has checked it against the brief, or the change is trivial.
 
-Link and anchor checks are deferred until the remaining sections exist; `#projects`
-resolves to the Featured projects opener, while Experience, Education, and Contact remain
-unresolved.
+`#projects`, `#experience`, and `#education` resolve to their section openers; the Contact
+anchor remains unresolved until the footer slice.
 
 ## Package compatibility notes
 

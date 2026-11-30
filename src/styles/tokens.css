@@ -5,8 +5,13 @@
 :root {
   /* Primitive: navy */
   --color-navy-950: #0a1128;
+  --color-navy-920: #0e1834;
   --color-navy-900: #0f1a38;
+  --color-navy-880: #0f1c3b;
+  --color-navy-850: #121f3e;
   --color-navy-800: #15224a;
+  --color-navy-750: #17254d;
+  --color-navy-720: #1d2f5b;
   --color-navy-700: #22305e;
   --color-navy-600: #34457c;
 
@@ -22,7 +27,9 @@
   /* Primitive: accents */
   --color-blue-400: #7b9bff;
   --color-blue-450: #7c8cff;
+  --color-teal-300: #5cebd6;
   --color-teal-400: #3fd6c0;
+  --color-teal-500: #33ada1;
   --color-amber-400: #ffb84d;
   --color-amber-450: #ffb454;
   --color-violet-300: #b8c0ff;
@@ -37,6 +44,20 @@
   --color-bg-base: var(--color-navy-950);
   --color-surface-1: var(--color-navy-900);
   --color-surface-2: var(--color-navy-800);
+  --color-surface-role-start: var(--color-navy-720);
+  --color-surface-role-end: var(--color-navy-850);
+  --color-surface-institution-start: var(--color-navy-750);
+  --color-surface-institution-end: var(--color-navy-920);
+  --color-surface-contribution: color-mix(
+    in srgb,
+    var(--color-navy-880) 70%,
+    transparent
+  );
+  --color-surface-degree: color-mix(
+    in srgb,
+    var(--color-navy-950) 75%,
+    transparent
+  );
 
   /* Borders */
   --color-border-subtle: var(--color-navy-700);
@@ -48,6 +69,9 @@
   --color-text-secondary: var(--color-ink-300);
   --color-text-tertiary: var(--color-ink-400);
   --color-text-on-light: var(--color-navy-950);
+  --color-text-body: var(--color-ink-250);
+  --color-text-contribution-index: var(--color-teal-300);
+  --color-text-contribution-label: var(--color-teal-500);
   --color-action-inverse: var(--color-ink-50);
   --color-name-end: var(--color-periwinkle-300);
 
@@ -59,12 +83,15 @@
   --color-line-amber: rgb(255 184 77 / 70%);
   --color-line-ink-mid: rgb(170 184 220 / 22%);
   --color-line-ink-end: rgb(170 184 220 / 14%);
+  --color-rule-step: rgb(51 69 125 / 80%);
+  --color-grid-card: rgb(170 184 220 / 9%);
   --color-orbit-label: rgb(170 184 220 / 90%);
   --color-mask: #000;
   --color-grid-dot: rgb(170 184 220 / 16%);
   --color-evidence-dot: rgb(183 198 255 / 15%);
   --color-glow-coral: rgb(255 123 142 / 14%);
   --color-glow-ambient: rgb(123 155 255 / 10%);
+  --color-glow-experience: rgb(46 189 214 / 26%);
   --color-glow-chart: rgb(124 140 255 / 16%);
   --color-glow-services: rgb(63 214 192 / 28%);
   --color-glow-data: rgb(255 184 77 / 28%);
@@ -93,7 +120,10 @@
 
   /* Translucent borders */
   --color-border-edge-soft: rgb(123 155 255 / 30%);
+  --color-border-edge-strong: rgb(123 155 255 / 70%);
   --color-border-services-soft: rgb(63 214 192 / 30%);
+  --color-border-services-faint: rgb(63 214 192 / 24%);
+  --color-border-services-strong: rgb(63 214 192 / 90%);
   --color-border-data-soft: rgb(255 184 77 / 30%);
   --color-border-security-soft: rgb(184 155 255 / 34%);
   --color-border-security: rgb(184 155 255 / 50%);
@@ -232,6 +262,10 @@
 
   /* Interaction */
   --opacity-pressed: 0.85;
+
+  /* Elevation */
+  --shadow-card: 0 1.125rem 2.5rem -0.75rem
+    color-mix(in srgb, var(--color-mask) 35%, transparent);
 
   /* Focus */
   --focus-outline: 2px solid var(--color-border-services-focus);
