@@ -170,11 +170,11 @@ export const sp500 = {
     },
   },
   stack: [
+    { label: "Machine Learning", tier: "services" },
     { label: "Python 3.12", tier: "edge" },
     { label: "XGBoost", tier: "services" },
     { label: "Parquet", tier: "services" },
     { label: "pytest", tier: "data" },
-    { label: "Machine Learning", tier: "services" },
   ] satisfies readonly StackItem[],
   links: [
     {

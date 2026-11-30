@@ -486,15 +486,15 @@ const { evidence, links, meta, stack, subtitle, titleLead, titleTrail } = sp500;
       min-inline-size: 0;
     }
 
-    .sp500-stack-cell:nth-child(even)::before {
+    .sp500-stack-cell:nth-child(odd):not(:first-child)::before {
       content: "";
     }
 
-    .sp500-stack-cell:nth-child(n + 3) {
+    .sp500-stack-cell:nth-child(n + 2) {
       border-block-start: 1px solid var(--color-border-strong);
     }
 
-    .sp500-stack-cell:last-child {
+    .sp500-stack-cell:first-child {
       grid-column: 1 / -1;
     }
 
