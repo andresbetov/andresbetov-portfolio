@@ -47,9 +47,11 @@ unresolved until the footer slice.
   The contribution cards keep the number and copy side by side at 768 and 390; the number
   steps from 56px to 44px on mobile. At 768 the description measure is capped at 26.5rem so
   the Figma line breaks and 134px step cards are preserved; the section is 1093px tall
-  against the frame's 1093px. The card surface applies Figma's 70% radial Grid fade and the
-  section glow uses `#2EBDD6` at 26% with 80px, 70px, and 55px blur at desktop, tablet, and
-  mobile. The card center and edge samples now match the frame closely.
+  against the frame's 1093px. The card surface keeps Figma's 70% radial fade and the section
+  glow uses `#2EBDD6` at 26% with 80px, 70px, and 55px blur at desktop, tablet, and mobile.
+  Its 1px border uses the Figma base blue `#2B3D73` with the teal `#39B2AD` tint localised
+  where the top-left effect touches it. The card carries no internal line grid or dot
+  texture; the amber bottom-right glow is 38×22rem at 15% above the vignette.
 - **Education:** the institution cards and degree rows use the Figma gradients, borders,
   diagonal hatch, and tier dots. At 768 and 390 the degree rows stack title, details, then
   the credential button. The button remains 200×48 and centred inside a full-width action
@@ -103,8 +105,8 @@ Result (47 files):
 
 generating static routes
   ├─ /index.html (+16ms)
-✓ Completed in 24ms.
+✓ Completed in 23ms.
 
-1 page(s) built in 361ms.
+1 page(s) built in 371ms.
 Complete!
 ```

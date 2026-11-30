@@ -13,51 +13,52 @@ import { experience, experienceSection } from "../data/experience";
   <div class="experience-content shell-container">
     <SectionOpener id="experience" {...experienceSection} />
 
-    <Card class="experience-card" labelledby="experience-role">
-      <span
-        class="experience-card-glow experience-card-glow-services"
-        aria-hidden="true"
-      ></span>
-      <span
-        class="experience-card-glow experience-card-glow-data"
-        aria-hidden="true"
-      ></span>
-      <span class="experience-card-grid" aria-hidden="true"></span>
-      <span class="experience-card-fade" aria-hidden="true"></span>
+    <div class="experience-card-frame">
+      <Card class="experience-card" labelledby="experience-role">
+        <span
+          class="experience-card-glow experience-card-glow-services"
+          aria-hidden="true"
+        ></span>
+        <span class="experience-card-fade" aria-hidden="true"></span>
+        <span
+          class="experience-card-glow experience-card-glow-data"
+          aria-hidden="true"
+        ></span>
 
-      <div class="experience-identity">
-        <p class="experience-company type-code-caps-s">
-          {`${experience.company}  /  ${experience.contract}`}
-        </p>
-        <h3 class="experience-role" id="experience-role">
-          {experience.role}
-        </h3>
-        <p class="experience-summary type-body-m">{experience.summary}</p>
-        <span class="experience-spacer" aria-hidden="true"></span>
-        <span class="experience-divider" aria-hidden="true"></span>
-        <div class="experience-meta type-code-caps-s">
-          <p>{experience.period}</p>
-          <p>{experience.location}</p>
+        <div class="experience-identity">
+          <p class="experience-company type-code-caps-s">
+            {`${experience.company}  /  ${experience.contract}`}
+          </p>
+          <h3 class="experience-role" id="experience-role">
+            {experience.role}
+          </h3>
+          <p class="experience-summary type-body-m">{experience.summary}</p>
+          <span class="experience-spacer" aria-hidden="true"></span>
+          <span class="experience-divider" aria-hidden="true"></span>
+          <div class="experience-meta type-code-caps-s">
+            <p>{experience.period}</p>
+            <p>{experience.location}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="experience-contributions">
-        <p
-          class="experience-contributions-label type-code-caps-s"
-          id="experience-contributions-label"
-        >
-          {experience.contributionsLabel}
-        </p>
-        <ol
-          class="experience-contributions-list"
-          aria-labelledby="experience-contributions-label"
-        >
-          {experience.contributions.map((contribution) => (
-            <ExperienceContribution contribution={contribution} />
-          ))}
-        </ol>
-      </div>
-    </Card>
+        <div class="experience-contributions">
+          <p
+            class="experience-contributions-label type-code-caps-s"
+            id="experience-contributions-label"
+          >
+            {experience.contributionsLabel}
+          </p>
+          <ol
+            class="experience-contributions-list"
+            aria-labelledby="experience-contributions-label"
+          >
+            {experience.contributions.map((contribution) => (
+              <ExperienceContribution contribution={contribution} />
+            ))}
+          </ol>
+        </div>
+      </Card>
+    </div>
   </div>
 </section>
 
@@ -98,10 +99,36 @@ import { experience, experienceSection } from "../data/experience";
     gap: 4.6875rem;
   }
 
+  .experience-card-frame {
+    position: relative;
+    border-radius: var(--radius-xl);
+  }
+
+  .experience-card-frame::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      ellipse 28rem 17rem at 0 0,
+      var(--color-border-experience-accent) 0%,
+      var(--color-border-experience-accent) 35%,
+      var(--color-border-experience) 70%,
+      var(--color-border-experience) 100%
+    );
+    content: "";
+    mask:
+      linear-gradient(var(--color-mask) 0 0) content-box,
+      linear-gradient(var(--color-mask) 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
   :global(.card.experience-card) {
     display: grid;
     padding: 2.5rem;
-    border-color: var(--color-border-services-strong);
+    border-color: transparent;
     background-image: linear-gradient(
       180deg,
       var(--color-surface-role-start) 0%,
@@ -110,19 +137,6 @@ import { experience, experienceSection } from "../data/experience";
     box-shadow: var(--shadow-card);
     grid-template-columns: 22.5rem minmax(0, 1fr);
     gap: 4rem;
-  }
-
-  .experience-card-grid {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, var(--color-grid-card) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-grid-card) 1px, transparent 1px);
-    background-position: 2rem 1.25rem;
-    background-size: 4rem 4rem;
-    opacity: 0.7;
-    pointer-events: none;
   }
 
   .experience-card-fade {
@@ -160,14 +174,16 @@ import { experience, experienceSection } from "../data/experience";
   }
 
   .experience-card-glow-data {
-    inset-block-end: -10.625rem;
-    inset-inline-end: -10rem;
+    inset-block-end: -8rem;
+    inset-inline-end: -8rem;
+    inline-size: 38rem;
+    block-size: 22rem;
     background-color: color-mix(
       in srgb,
-      var(--color-tier-data) 9%,
+      var(--color-tier-data) 15%,
       transparent
     );
-    filter: blur(2.1875rem);
+    filter: blur(2.5rem);
   }
 
   .experience-identity,
@@ -279,9 +295,14 @@ import { experience, experienceSection } from "../data/experience";
       );
     }
 
-    .experience-card-glow-data {
-      inset-block-end: -10.625rem;
-      inset-inline: 17.94rem auto;
+    .experience-card-frame::after {
+      background: radial-gradient(
+        ellipse 12rem 28rem at 0 0,
+        var(--color-border-experience-accent) 0%,
+        var(--color-border-experience-accent) 25%,
+        var(--color-border-experience) 65%,
+        var(--color-border-experience) 100%
+      );
     }
   }
 
@@ -312,6 +333,20 @@ import { experience, experienceSection } from "../data/experience";
       gap: 2rem;
     }
 
+    .experience-card-frame {
+      border-radius: var(--radius-lg);
+    }
+
+    .experience-card-frame::after {
+      background: radial-gradient(
+        ellipse 13.75rem 13.75rem at 1.25rem 15rem,
+        var(--color-border-experience-accent) 0%,
+        var(--color-border-experience-accent) 30%,
+        var(--color-border-experience) 70%,
+        var(--color-border-experience) 100%
+      );
+    }
+
     :global(.card.experience-card) {
       padding: var(--space-20);
       border-radius: var(--radius-lg);
@@ -326,11 +361,6 @@ import { experience, experienceSection } from "../data/experience";
         color-mix(in srgb, var(--color-bg-base) 55%, transparent) 60%,
         var(--color-bg-base) 100%
       );
-    }
-
-    .experience-card-glow-data {
-      inset-block-end: -10.625rem;
-      inset-inline: -3.1875rem auto;
     }
   }
 

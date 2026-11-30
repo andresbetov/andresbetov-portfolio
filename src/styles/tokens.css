@@ -62,6 +62,8 @@
   /* Borders */
   --color-border-subtle: var(--color-navy-700);
   --color-border-strong: var(--color-navy-600);
+  --color-border-experience: #2b3d73;
+  --color-border-experience-accent: #39b2ad;
   --color-rule: rgb(34 48 94 / 70%);
 
   /* Text and actions */
@@ -84,7 +86,6 @@
   --color-line-ink-mid: rgb(170 184 220 / 22%);
   --color-line-ink-end: rgb(170 184 220 / 14%);
   --color-rule-step: rgb(51 69 125 / 80%);
-  --color-grid-card: rgb(170 184 220 / 9%);
   --color-orbit-label: rgb(170 184 220 / 90%);
   --color-mask: #000;
   --color-grid-dot: rgb(170 184 220 / 16%);
@@ -123,7 +124,6 @@
   --color-border-edge-strong: rgb(123 155 255 / 70%);
   --color-border-services-soft: rgb(63 214 192 / 30%);
   --color-border-services-faint: rgb(63 214 192 / 24%);
-  --color-border-services-strong: rgb(63 214 192 / 90%);
   --color-border-data-soft: rgb(255 184 77 / 30%);
   --color-border-security-soft: rgb(184 155 255 / 34%);
   --color-border-security: rgb(184 155 255 / 50%);
