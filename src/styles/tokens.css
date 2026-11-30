@@ -32,6 +32,7 @@
   --color-teal-500: #33ada1;
   --color-amber-400: #ffb84d;
   --color-amber-450: #ffb454;
+  --color-orange-400: #ff8a3d;
   --color-violet-300: #b8c0ff;
   --color-violet-400: #b89bff;
   --color-lilac-400: #e09eff;
@@ -62,8 +63,7 @@
   /* Borders */
   --color-border-subtle: var(--color-navy-700);
   --color-border-strong: var(--color-navy-600);
-  --color-border-experience: #2b3d73;
-  --color-border-experience-accent: #39b2ad;
+  --color-border-context: rgb(237 242 255 / 20%);
   --color-rule: rgb(34 48 94 / 70%);
 
   /* Text and actions */
@@ -93,6 +93,11 @@
   --color-glow-coral: rgb(255 123 142 / 14%);
   --color-glow-ambient: rgb(123 155 255 / 10%);
   --color-glow-experience: rgb(46 189 214 / 26%);
+  --color-glow-experience-warm: color-mix(
+    in srgb,
+    var(--color-orange-400) 12%,
+    transparent
+  );
   --color-glow-chart: rgb(124 140 255 / 16%);
   --color-glow-services: rgb(63 214 192 / 28%);
   --color-glow-data: rgb(255 184 77 / 28%);
@@ -123,7 +128,6 @@
   --color-border-edge-soft: rgb(123 155 255 / 30%);
   --color-border-edge-strong: rgb(123 155 255 / 70%);
   --color-border-services-soft: rgb(63 214 192 / 30%);
-  --color-border-services-faint: rgb(63 214 192 / 24%);
   --color-border-data-soft: rgb(255 184 77 / 30%);
   --color-border-security-soft: rgb(184 155 255 / 34%);
   --color-border-security: rgb(184 155 255 / 50%);

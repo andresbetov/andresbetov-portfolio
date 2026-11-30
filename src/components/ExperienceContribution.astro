@@ -29,9 +29,10 @@ const { contribution } = Astro.props;
     display: grid;
     align-items: center;
     padding: var(--space-20) var(--space-28);
-    border: 1px solid var(--color-border-services-faint);
+    border: 1px solid var(--color-border-context);
     border-radius: 1.125rem;
     background-color: var(--color-surface-contribution);
+    background-clip: padding-box;
     grid-template-columns: 4.5rem 1px minmax(0, 1fr);
     gap: var(--space-28);
   }

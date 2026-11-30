@@ -49,9 +49,11 @@ unresolved until the footer slice.
   the Figma line breaks and 134px step cards are preserved; the section is 1093px tall
   against the frame's 1093px. The card surface keeps Figma's 70% radial fade and the section
   glow uses `#2EBDD6` at 26% with 80px, 70px, and 55px blur at desktop, tablet, and mobile.
-  Its 1px border uses the Figma base blue `#2B3D73` with the teal `#39B2AD` tint localised
-  where the top-left effect touches it. The card carries no internal line grid or dot
-  texture; the amber bottom-right glow is 38×22rem at 15% above the vignette.
+  Its 1px border has a `#22305E` base, matching the last Volatility card, with green
+  `#3FD6C0` at the top-left and orange `#FF8A3D` at the bottom-right, both mixed 45% with
+  the base and covering `14 × 10rem` around each corner. The card carries no internal line
+  grid or dot texture; the orange bottom-right glow is 38×22rem at 12% with 64px blur above
+  the vignette. The three steps use the same context border at 20% over their background.
 - **Education:** the institution cards and degree rows use the Figma gradients, borders,
   diagonal hatch, and tier dots. At 768 and 390 the degree rows stack title, details, then
   the credential button. The button remains 200×48 and centred inside a full-width action
@@ -104,9 +106,9 @@ Result (47 files):
 > astro build
 
 generating static routes
-  ├─ /index.html (+16ms)
-✓ Completed in 23ms.
+  ├─ /index.html (+18ms)
+✓ Completed in 27ms.
 
-1 page(s) built in 371ms.
+1 page(s) built in 467ms.
 Complete!
 ```
