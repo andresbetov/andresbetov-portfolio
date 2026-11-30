@@ -12,6 +12,7 @@
 
   /* Primitive: ink */
   --color-ink-50: #edf2ff;
+  --color-ink-250: #c7d1ed;
   --color-ink-200: #ccd5e8;
   --color-ink-300: #aab8dc;
   --color-ink-350: #a1b0d4;
@@ -26,6 +27,7 @@
   --color-amber-450: #ffb454;
   --color-violet-300: #b8c0ff;
   --color-violet-400: #b89bff;
+  --color-lilac-400: #e09eff;
   --color-rose-400: #ff7b8e;
   --color-periwinkle-300: #9eb0f2;
   --color-periwinkle-400: #9eb0d9;
@@ -119,6 +121,8 @@
   --color-chart-slate: var(--color-slate-400);
   --color-chart-label: var(--color-periwinkle-400);
   --color-chart-value: var(--color-ink-200);
+  --color-chart-value-soft: var(--color-ink-250);
+  --color-chart-holdout: var(--color-lilac-400);
   --color-chart-muted: var(--color-ink-450);
   --color-chart-footnote: var(--color-ink-350);
 

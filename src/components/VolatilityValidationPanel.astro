@@ -1,0 +1,309 @@
+---
+import VolatilityPanel from "./VolatilityPanel.astro";
+import { sp500 } from "../data/sp500-volatility";
+
+const { foldsLabel, futureLabel, folds, holdout, legend, description } =
+  sp500.panels.validation;
+
+const laneTop = 49;
+const laneStep = 40;
+const barTop = 54;
+const trainStart = 65;
+const trainBaseWidth = 24;
+const trainStep = 22;
+const purgeWidth = 10;
+const purgeGap = 3;
+const testWidth = 32;
+const legendStart = 39.5;
+
+const foldRows = folds.map((label, index) => {
+  const top = barTop + index * laneStep;
+  const trainWidth = trainBaseWidth + index * trainStep;
+  const purgeLeft = trainStart + trainWidth + purgeGap;
+  const testLeft = purgeLeft + purgeWidth + purgeGap;
+
+  return {
+    label,
+    labelY: top + 14,
+    train: { x: trainStart, y: top, width: trainWidth },
+    purge: { x: purgeLeft, y: top, width: purgeWidth },
+    test: { x: testLeft, y: top, width: testWidth },
+  };
+});
+
+const legendItems = [
+  { ...legend[0], x: legendStart, textX: legendStart + 22 },
+  { ...legend[1], x: legendStart + 64, textX: legendStart + 86 },
+  { ...legend[2], x: legendStart + 131, textX: legendStart + 153 },
+  { ...legend[3], x: legendStart + 189, textX: legendStart + 210 },
+];
+---
+
+<VolatilityPanel description={description}>
+  <svg
+    class="validation-chart"
+    viewBox="0 0 336 296"
+    role="presentation"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="sp500-holdout-zone" x1="0" y1="0" x2="1" y2="0">
+        <stop
+          offset="0"
+          stop-color="var(--color-chart-holdout)"
+          stop-opacity="0"
+        />
+        <stop
+          offset="0.25"
+          stop-color="var(--color-chart-holdout)"
+          stop-opacity="0.03"
+        />
+        <stop
+          offset="0.471"
+          stop-color="var(--color-chart-holdout)"
+          stop-opacity="0.075"
+        />
+        <stop
+          offset="0.632"
+          stop-color="var(--color-chart-holdout)"
+          stop-opacity="0.12"
+        />
+        <stop
+          offset="1"
+          stop-color="var(--color-chart-holdout)"
+          stop-opacity="0.19"
+        />
+      </linearGradient>
+      <pattern
+        id="sp500-purge-stripes"
+        width="5"
+        height="5"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
+        <rect
+          width="2.5"
+          height="5"
+          fill="var(--color-tier-data)"
+          fill-opacity="0.35"
+        />
+      </pattern>
+    </defs>
+
+    <rect
+      x="61"
+      y="0"
+      width="275"
+      height="296"
+      fill="url(#sp500-holdout-zone)"
+    />
+
+    {folds.map((_, index) => (
+      <rect
+        class="lane"
+        x="61"
+        y={laneTop + index * laneStep}
+        width="172"
+        height="30"
+        rx="10"
+      />
+    ))}
+
+    <line class="axis" x1="61" y1="37" x2="317" y2="37" />
+
+    {foldRows.map((row) => (
+      <g>
+        <text class="fold-label" x="15" y={row.labelY}>
+          {row.label}
+        </text>
+        <rect
+          class="train"
+          x={row.train.x}
+          y={row.train.y}
+          width={row.train.width}
+          height="20"
+          rx="6"
+        />
+        <rect
+          class="purge"
+          x={row.purge.x}
+          y={row.purge.y}
+          width={row.purge.width}
+          height="20"
+          rx="3"
+        />
+        <rect
+          class="test"
+          x={row.test.x}
+          y={row.test.y}
+          width={row.test.width}
+          height="20"
+          rx="6"
+        />
+      </g>
+    ))}
+
+    <text class="panel-caps panel-caps-edge" x="61" y="26">
+      {foldsLabel}
+    </text>
+    <text class="panel-caps panel-caps-holdout" x="255" y="26">
+      {futureLabel}
+    </text>
+    <path class="future-arrow" d="M306 21.5H315M312 18.5L315 21.5L312 24.5" />
+
+    <rect class="holdout-tile" x="264" y="79" width="38" height="38" rx="13" />
+    <image href="/icons/sp500/lock.svg" x="272" y="87" width="20" height="20" />
+    <text class="holdout-value" x="283" y="156" text-anchor="middle">
+      {holdout.value}
+    </text>
+    <text class="holdout-label" x="283" y="181" text-anchor="middle">
+      {holdout.label}
+    </text>
+    <text class="holdout-note" x="283" y="199" text-anchor="middle">
+      {holdout.note}
+    </text>
+
+    {legendItems.map((item) => (
+      <g>
+        {item.swatch === "holdout" ? (
+          <image
+            href="/icons/sp500/lock-small.svg"
+            x={item.x}
+            y="258.5"
+            width="13"
+            height="13"
+          />
+        ) : (
+          <rect
+            class={item.swatch}
+            x={item.x}
+            y="261"
+            width="14"
+            height="10"
+            rx="3"
+          />
+        )}
+        <text class="legend-label" x={item.textX} y="270">
+          {item.label}
+        </text>
+      </g>
+    ))}
+  </svg>
+</VolatilityPanel>
+
+<style>
+  .validation-chart {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .lane {
+    fill: var(--color-text-primary);
+    fill-opacity: 0.03;
+    stroke: var(--color-border-subtle);
+    stroke-width: 1;
+  }
+
+  .axis {
+    stroke: var(--color-border-strong);
+    stroke-width: 1;
+  }
+
+  .fold-label {
+    fill: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+  }
+
+  .train {
+    fill: var(--color-tier-edge);
+    fill-opacity: 0.22;
+    stroke: var(--color-tier-edge);
+    stroke-opacity: 0.85;
+    stroke-width: 1;
+  }
+
+  .purge {
+    fill: url("#sp500-purge-stripes");
+    stroke: var(--color-tier-data);
+    stroke-dasharray: 3 2;
+    stroke-opacity: 0.85;
+    stroke-width: 1;
+  }
+
+  .test {
+    fill: var(--color-tier-services);
+    fill-opacity: 0.22;
+    stroke: var(--color-tier-services);
+    stroke-opacity: 0.85;
+    stroke-width: 1;
+  }
+
+  .panel-caps {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.1em;
+  }
+
+  .panel-caps-edge {
+    fill: var(--color-tier-edge);
+  }
+
+  .panel-caps-holdout {
+    fill: var(--color-chart-holdout);
+  }
+
+  .future-arrow {
+    fill: none;
+    stroke: var(--color-chart-holdout);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.2;
+  }
+
+  .holdout-tile {
+    fill: var(--color-chart-holdout);
+    fill-opacity: 0.2;
+    stroke: var(--color-chart-holdout);
+    stroke-opacity: 0.55;
+    stroke-width: 1;
+  }
+
+  .holdout-value {
+    fill: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 100;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.025em;
+  }
+
+  .holdout-label,
+  .holdout-note,
+  .legend-label {
+    font-family: var(--font-body);
+  }
+
+  .holdout-label {
+    fill: var(--color-chart-value-soft);
+    font-size: 12px;
+    font-weight: var(--weight-regular);
+  }
+
+  .holdout-note {
+    fill: var(--color-chart-holdout);
+    font-size: 12px;
+    font-weight: var(--weight-medium);
+  }
+
+  .legend-label {
+    fill: var(--color-chart-value-soft);
+    font-size: 12px;
+    font-weight: var(--weight-medium);
+  }
+</style>

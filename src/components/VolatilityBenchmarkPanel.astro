@@ -1,0 +1,179 @@
+---
+import VolatilityPanel from "./VolatilityPanel.astro";
+import { sp500 } from "../data/sp500-volatility";
+
+const { metric, metricLabel, model, classic, footnote, description } =
+  sp500.panels.benchmark;
+
+const trackWidth = 286;
+const modelRatio = model.value / classic.value;
+const modelWidth = trackWidth * modelRatio;
+
+const series = [
+  {
+    ...model,
+    tone: "model" as const,
+    labelY: 162,
+    trackY: 175,
+    barWidth: modelWidth,
+  },
+  {
+    ...classic,
+    tone: "classic" as const,
+    labelY: 222,
+    trackY: 235,
+    barWidth: trackWidth,
+  },
+];
+---
+
+<VolatilityPanel description={description} tone="accent">
+  <span class="benchmark-glow" aria-hidden="true"></span>
+  <svg
+    class="benchmark-chart"
+    viewBox="0 0 336 296"
+    role="presentation"
+    focusable="false"
+  >
+    <text class="benchmark-metric" x="23" y="76">
+      {metric}
+    </text>
+    <text class="benchmark-metric-label" x="23" y="109">
+      {metricLabel}
+    </text>
+    <line class="benchmark-divider" x1="23" y1="129" x2="309" y2="129" />
+
+    {series.map((item) => (
+      <g>
+        <text
+          class:list={["benchmark-name", `benchmark-name-${item.tone}`]}
+          x="23"
+          y={item.labelY}
+        >
+          {item.label}
+        </text>
+        <text class="benchmark-value" x="309" y={item.labelY} text-anchor="end">
+          {item.value.toFixed(6)}
+        </text>
+        <rect
+          class="benchmark-track"
+          x="23"
+          y={item.trackY}
+          width={trackWidth}
+          height="14"
+          rx="7"
+        />
+        <rect
+          class:list={["benchmark-bar", `benchmark-bar-${item.tone}`]}
+          x="23"
+          y={item.trackY}
+          width={item.barWidth}
+          height="14"
+          rx="7"
+        />
+      </g>
+    ))}
+    <text class="benchmark-footnote" x="23" y="280">
+      {footnote}
+    </text>
+  </svg>
+</VolatilityPanel>
+
+<style>
+  .benchmark-glow {
+    position: absolute;
+    inset-block-start: -4.4375rem;
+    inset-inline-start: -3.1875rem;
+    inline-size: 16.25rem;
+    block-size: 11.25rem;
+    border-radius: 50%;
+    background-image: radial-gradient(
+      ellipse 130px 90px at 190px 150px,
+      color-mix(in srgb, var(--color-tier-edge) 22%, transparent) 0%,
+      color-mix(in srgb, var(--color-tier-edge) 22%, transparent) 100%
+    );
+    filter: blur(35px);
+    pointer-events: none;
+  }
+
+  .benchmark-chart {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .benchmark-metric {
+    fill: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 100;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.025em;
+  }
+
+  .benchmark-metric-label {
+    fill: var(--color-tier-edge);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: var(--weight-medium);
+  }
+
+  .benchmark-divider {
+    stroke: var(--color-tier-edge);
+    stroke-opacity: 0.25;
+    stroke-width: 1;
+  }
+
+  .benchmark-name,
+  .benchmark-metric-label,
+  .benchmark-footnote {
+    font-family: var(--font-body);
+  }
+
+  .benchmark-name {
+    font-size: 12px;
+    font-weight: var(--weight-medium);
+  }
+
+  .benchmark-name-model {
+    fill: var(--color-text-primary);
+  }
+
+  .benchmark-name-classic {
+    fill: var(--color-text-secondary);
+  }
+
+  .benchmark-value {
+    fill: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+  }
+
+  .benchmark-track {
+    fill: var(--color-text-primary);
+    fill-opacity: 0.06;
+  }
+
+  .benchmark-bar-model {
+    fill: var(--color-tier-edge);
+    filter: drop-shadow(
+      0 0 6px color-mix(in srgb, var(--color-tier-edge) 55%, transparent)
+    );
+  }
+
+  .benchmark-bar-classic {
+    fill: var(--color-text-tertiary);
+    fill-opacity: 0.55;
+  }
+
+  .benchmark-footnote {
+    fill: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+  }
+</style>

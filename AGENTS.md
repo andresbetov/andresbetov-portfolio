@@ -1,6 +1,6 @@
 # Agent instructions
 
-This is a static Astro portfolio. The shell, Hero, Elara, and Portfolio Construction Engine Featured projects are implemented; the S&P 500 Volatility Featured project and footer are next. Production promotion is deferred until the full Figma-derived content is implemented and reviewed.
+This is a static Astro portfolio. The shell, Hero, Elara, Portfolio Construction Engine, and S&P 500 Volatility Featured projects are implemented; Professional Experience, Education, and the footer are next. Production promotion is deferred until the full Figma-derived content is implemented and reviewed.
 
 ## Commands
 
