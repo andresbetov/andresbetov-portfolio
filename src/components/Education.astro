@@ -8,11 +8,11 @@ import { educationSection, institutions } from "../data/education";
 <section class="education" aria-labelledby="education">
   <span class="section-seam" aria-hidden="true"></span>
   <span class="section-fade" aria-hidden="true"></span>
-  <span class="education-glow" aria-hidden="true"></span>
   <div class="section-grid education-grid" aria-hidden="true"></div>
+  <span class="education-glow" aria-hidden="true"></span>
 
   <div class="education-content shell-container">
-    <SectionOpener id="education" {...educationSection} />
+    <SectionOpener id="education" {...educationSection} balanced />
 
     <div class="education-cards">
       {institutions.map((institution) => (
@@ -59,32 +59,44 @@ import { educationSection, institutions } from "../data/education";
 
 <style>
   .education {
+    --education-card-padding: var(--space-32);
+    --education-shell-left: max(
+      var(--layout-gutter),
+      (100% - var(--layout-max-width)) / 2
+    );
+    --education-glow-offset: 46.25rem;
+    --education-glow-width: 40rem;
+    --education-glow-left: calc(
+      var(--education-shell-left) + var(--education-glow-offset)
+    );
+    --education-glow-center: calc(
+      var(--education-glow-left) + var(--education-glow-width) / 2
+    );
+
     position: relative;
     overflow: clip;
-    padding-block: 5rem 6rem;
+    padding-block: 3.4375rem 6rem;
   }
 
   .education-glow {
     position: absolute;
     z-index: 0;
     inset-block-start: 16.68rem;
-    inset-inline-start: calc(
-      max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) + 46.25rem
-    );
-    inline-size: 40rem;
+    inset-inline-start: var(--education-glow-left);
+    inline-size: var(--education-glow-width);
     block-size: 28.75rem;
     border-radius: 50%;
-    background-image: radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--color-tier-edge) 16%, transparent) 0%,
-      transparent 70%
+    background-color: color-mix(
+      in srgb,
+      var(--color-tier-edge) 26%,
+      transparent
     );
-    filter: blur(4rem);
+    filter: blur(5rem);
     pointer-events: none;
   }
 
   .education-grid {
-    --grid-mask-x: 73.75rem;
+    --grid-mask-x: var(--education-glow-center);
     --grid-mask-y: 31.05rem;
     --grid-mask-width: 34.375rem;
     --grid-mask-height: 25.625rem;
@@ -107,15 +119,75 @@ import { educationSection, institutions } from "../data/education";
   :global(.card.education-card) {
     display: flex;
     flex-direction: column;
-    padding: var(--space-32);
-    border-color: var(--color-border-edge-strong);
-    background-image: linear-gradient(
-      180deg,
-      var(--color-surface-institution-start) 0%,
-      var(--color-surface-institution-end) 100%
-    );
+    padding: var(--education-card-padding);
     box-shadow: var(--shadow-card);
     gap: var(--space-28);
+  }
+
+  :global(.card.education-card)::before,
+  :global(.card.education-card)::after {
+    position: absolute;
+    z-index: 0;
+    inset-inline: 0;
+    block-size: calc(var(--education-card-padding) * 1.25);
+    background-repeat: no-repeat;
+    content: "";
+    pointer-events: none;
+  }
+
+  :global(.card.education-card)::before {
+    inset-block-start: 0;
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-tier-edge) 12%, transparent) 0%,
+      color-mix(in srgb, var(--color-tier-edge) 9.5%, transparent) 20%,
+      color-mix(in srgb, var(--color-tier-edge) 6%, transparent) 45%,
+      color-mix(in srgb, var(--color-tier-edge) 3%, transparent) 65%,
+      color-mix(in srgb, var(--color-tier-edge) 1%, transparent) 82%,
+      transparent 100%
+    );
+  }
+
+  :global(.card.education-card)::after {
+    inset-block-end: 0;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-tier-edge) 12%, transparent) 0%,
+      color-mix(in srgb, var(--color-tier-edge) 9.5%, transparent) 20%,
+      color-mix(in srgb, var(--color-tier-edge) 6%, transparent) 45%,
+      color-mix(in srgb, var(--color-tier-edge) 3%, transparent) 65%,
+      color-mix(in srgb, var(--color-tier-edge) 1%, transparent) 82%,
+      transparent 100%
+    );
+  }
+
+  :global(.card.education-card:first-child)::after,
+  :global(.card.education-card:last-child)::before {
+    block-size: calc(var(--education-card-padding) * 0.625);
+  }
+
+  :global(.card.education-card:first-child)::after {
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-tier-edge) 7%, transparent) 0%,
+      color-mix(in srgb, var(--color-tier-edge) 5.5%, transparent) 20%,
+      color-mix(in srgb, var(--color-tier-edge) 3.5%, transparent) 45%,
+      color-mix(in srgb, var(--color-tier-edge) 1.5%, transparent) 65%,
+      color-mix(in srgb, var(--color-tier-edge) 0.5%, transparent) 82%,
+      transparent 100%
+    );
+  }
+
+  :global(.card.education-card:last-child)::before {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-tier-edge) 7%, transparent) 0%,
+      color-mix(in srgb, var(--color-tier-edge) 5.5%, transparent) 20%,
+      color-mix(in srgb, var(--color-tier-edge) 3.5%, transparent) 45%,
+      color-mix(in srgb, var(--color-tier-edge) 1.5%, transparent) 65%,
+      color-mix(in srgb, var(--color-tier-edge) 0.5%, transparent) 82%,
+      transparent 100%
+    );
   }
 
   .education-hatch {
@@ -124,6 +196,7 @@ import { educationSection, institutions } from "../data/education";
     inset-block-start: -1px;
     background-repeat: no-repeat;
     background-size: 100% 100%;
+    opacity: 0.7;
     pointer-events: none;
   }
 
@@ -139,6 +212,21 @@ import { educationSection, institutions } from "../data/education";
     inline-size: 110.919rem;
     block-size: 18.169rem;
     background-image: url("/images/education/bosque-hatch.svg");
+  }
+
+  @media (width < 1200px) {
+    .education-hatch {
+      block-size: calc(100% + 2px);
+      background-repeat: repeat-y;
+    }
+
+    .education-hatch-ecci {
+      background-size: 100% 28rem;
+    }
+
+    .education-hatch-el-bosque {
+      background-size: 100% 17.5rem;
+    }
   }
 
   .education-card-header,
@@ -186,20 +274,20 @@ import { educationSection, institutions } from "../data/education";
 
   @media (width >= 768px) and (width < 1200px) {
     .education {
-      padding-block: var(--space-56);
+      --education-card-padding: var(--space-28);
+      --education-glow-offset: 18rem;
+      --education-glow-width: 35rem;
+
+      padding-block: 2.5938rem var(--space-56);
     }
 
     .education-glow {
       inset-block-start: 25rem;
-      inset-inline-start: calc(
-        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) + 18rem
-      );
-      inline-size: 35rem;
       block-size: 25rem;
+      filter: blur(4.375rem);
     }
 
     .education-grid {
-      --grid-mask-x: 38rem;
       --grid-mask-y: 37.5rem;
       --grid-mask-width: 28.125rem;
       --grid-mask-height: 22.5rem;
@@ -208,29 +296,24 @@ import { educationSection, institutions } from "../data/education";
     .education-content {
       gap: var(--space-40);
     }
-
-    :global(.card.education-card) {
-      padding: var(--space-28);
-      border-radius: var(--radius-xl);
-    }
   }
 
   @media (width <= 767.98px) {
     .education {
-      padding-block: var(--space-40);
+      --education-card-padding: var(--space-20);
+      --education-glow-offset: 7.5rem;
+      --education-glow-width: 26.25rem;
+
+      padding-block: 2.0625rem var(--space-40);
     }
 
     .education-glow {
       inset-block-start: 21.25rem;
-      inset-inline-start: calc(
-        max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) + 7.5rem
-      );
-      inline-size: 26.25rem;
       block-size: 20rem;
+      filter: blur(3.4375rem);
     }
 
     .education-grid {
-      --grid-mask-x: 21.875rem;
       --grid-mask-y: 31.25rem;
       --grid-mask-width: 18.75rem;
       --grid-mask-height: 16.25rem;
@@ -241,7 +324,6 @@ import { educationSection, institutions } from "../data/education";
     }
 
     :global(.card.education-card) {
-      padding: var(--space-20);
       border-radius: var(--radius-lg);
     }
 

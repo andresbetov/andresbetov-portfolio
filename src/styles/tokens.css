@@ -47,8 +47,6 @@
   --color-surface-2: var(--color-navy-800);
   --color-surface-role-start: var(--color-navy-720);
   --color-surface-role-end: var(--color-navy-850);
-  --color-surface-institution-start: var(--color-navy-750);
-  --color-surface-institution-end: var(--color-navy-920);
   --color-surface-contribution: color-mix(
     in srgb,
     var(--color-navy-880) 70%,
