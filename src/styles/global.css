@@ -139,6 +139,39 @@ body.menu-open {
   pointer-events: none;
 }
 
+.section-seam {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 0;
+  inset-inline: max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2);
+  block-size: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-line-amber) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 1rem
+    color-mix(in srgb, var(--color-tier-data) 50%, transparent);
+  pointer-events: none;
+}
+
+.section-fade {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 26.25rem;
+  background-image: linear-gradient(
+    180deg,
+    var(--color-bg-base) 0%,
+    color-mix(in srgb, var(--color-bg-base) 85%, transparent) 35%,
+    color-mix(in srgb, var(--color-bg-base) 35%, transparent) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
 /* Typography roles */
 .type-section,
 .type-display-xl,

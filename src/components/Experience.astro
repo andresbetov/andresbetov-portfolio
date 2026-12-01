@@ -1,0 +1,369 @@
+---
+import Card from "./Card.astro";
+import ExperienceContribution from "./ExperienceContribution.astro";
+import SectionOpener from "./SectionOpener.astro";
+import { experience, experienceSection } from "../data/experience";
+---
+
+<section class="experience" aria-labelledby="experience">
+  <span class="section-seam" aria-hidden="true"></span>
+  <span class="experience-glow" aria-hidden="true"></span>
+  <div class="section-grid experience-grid" aria-hidden="true"></div>
+
+  <div class="experience-content shell-container">
+    <SectionOpener id="experience" {...experienceSection} balanced />
+
+    <Card class="experience-card" labelledby="experience-role">
+      <span
+        class="experience-card-glow experience-card-glow-services"
+        aria-hidden="true"
+      ></span>
+      <span class="experience-card-fade" aria-hidden="true"></span>
+      <span
+        class="experience-card-glow experience-card-glow-data"
+        aria-hidden="true"
+      ></span>
+      <span class="experience-card-border" aria-hidden="true"></span>
+
+      <div class="experience-identity">
+        <p class="experience-company type-code-caps-s">
+          {`${experience.company}  /  ${experience.contract}`}
+        </p>
+        <h3 class="experience-role" id="experience-role">
+          {experience.role}
+        </h3>
+        <p class="experience-summary type-body-m">{experience.summary}</p>
+        <span class="experience-spacer" aria-hidden="true"></span>
+        <span class="experience-divider" aria-hidden="true"></span>
+        <div class="experience-meta type-code-caps-s">
+          <p>{experience.period}</p>
+          <p>{experience.location}</p>
+        </div>
+      </div>
+
+      <div class="experience-contributions">
+        <p
+          class="experience-contributions-label type-code-caps-s"
+          id="experience-contributions-label"
+        >
+          {experience.contributionsLabel}
+        </p>
+        <ol
+          class="experience-contributions-list"
+          aria-labelledby="experience-contributions-label"
+        >
+          {experience.contributions.map((contribution) => (
+            <ExperienceContribution contribution={contribution} />
+          ))}
+        </ol>
+      </div>
+    </Card>
+  </div>
+</section>
+
+<style>
+  .experience {
+    --experience-shell-left: max(
+      var(--layout-gutter),
+      (100% - var(--layout-max-width)) / 2
+    );
+    --experience-glow-offset: 8.75rem;
+    --experience-glow-width: 40rem;
+    --experience-glow-left: calc(
+      var(--experience-shell-left) - var(--experience-glow-offset)
+    );
+    --experience-glow-center: calc(
+      var(--experience-glow-left) + var(--experience-glow-width) / 2
+    );
+
+    position: relative;
+    overflow: clip;
+    padding-block: 3.4375rem 4.25rem;
+  }
+
+  .experience-glow {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: 18.75rem;
+    inset-inline-start: var(--experience-glow-left);
+    inline-size: var(--experience-glow-width);
+    block-size: 28.75rem;
+    border-radius: 50%;
+    background-color: var(--color-glow-experience);
+    filter: blur(5rem);
+    pointer-events: none;
+  }
+
+  .experience-grid {
+    --grid-mask-x: var(--experience-glow-center);
+    --grid-mask-y: 33.125rem;
+    --grid-mask-width: 34.375rem;
+    --grid-mask-height: 25.625rem;
+  }
+
+  .experience-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4.6875rem;
+  }
+
+  .experience-card-border {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background-color: var(--color-border-subtle);
+    background-image:
+      radial-gradient(
+        ellipse 14rem 10rem at 0 0,
+        color-mix(
+            in srgb,
+            var(--color-tier-services) 45%,
+            var(--color-border-subtle)
+          )
+          0%,
+        color-mix(
+            in srgb,
+            var(--color-tier-services) 45%,
+            var(--color-border-subtle)
+          )
+          25%,
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 14rem 10rem at 100% 100%,
+        color-mix(
+            in srgb,
+            var(--color-orange-400) 45%,
+            var(--color-border-subtle)
+          )
+          0%,
+        color-mix(
+            in srgb,
+            var(--color-orange-400) 45%,
+            var(--color-border-subtle)
+          )
+          25%,
+        transparent 100%
+      );
+    mask:
+      linear-gradient(var(--color-mask) 0 0) content-box,
+      linear-gradient(var(--color-mask) 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global(.card.experience-card) {
+    display: grid;
+    padding: 2.5rem;
+    border-color: transparent;
+    background-image: linear-gradient(
+      180deg,
+      var(--color-surface-role-start) 0%,
+      var(--color-surface-role-end) 100%
+    );
+    box-shadow: var(--shadow-card);
+    grid-template-columns: 22.5rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .experience-card-fade {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image: radial-gradient(
+      ellipse 41.667rem 17.083rem at 600px 246px,
+      transparent 0%,
+      color-mix(in srgb, var(--color-bg-base) 55%, transparent) 60%,
+      var(--color-bg-base) 100%
+    );
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .experience-card-glow {
+    position: absolute;
+    z-index: 0;
+    inline-size: 35rem;
+    block-size: 20rem;
+    border-radius: 50%;
+    filter: blur(4.375rem);
+    pointer-events: none;
+  }
+
+  .experience-card-glow-services {
+    inset-block-start: -10rem;
+    inset-inline-start: -10rem;
+    background-color: color-mix(
+      in srgb,
+      var(--color-tier-services) 16%,
+      transparent
+    );
+  }
+
+  .experience-card-glow-data {
+    inset-block-end: -8rem;
+    inset-inline-end: -8rem;
+    inline-size: 38rem;
+    block-size: 22rem;
+    background-color: var(--color-glow-experience-warm);
+    filter: blur(4rem);
+  }
+
+  .experience-identity,
+  .experience-contributions {
+    position: relative;
+    z-index: 1;
+    min-inline-size: 0;
+  }
+
+  .experience-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .experience-company {
+    color: var(--color-tier-services);
+    white-space: pre-wrap;
+  }
+
+  .experience-role {
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.015em;
+    line-height: 2.5rem;
+  }
+
+  .experience-summary {
+    color: var(--color-text-body);
+  }
+
+  .experience-spacer {
+    flex: 1;
+  }
+
+  .experience-divider {
+    block-size: 1px;
+    background-color: var(--color-border-subtle);
+  }
+
+  .experience-meta {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text-body);
+    gap: var(--space-10);
+    white-space: pre-wrap;
+  }
+
+  .experience-contributions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-28);
+  }
+
+  .experience-contributions-label {
+    color: var(--color-tier-edge);
+  }
+
+  .experience-contributions-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    gap: var(--space-12);
+    list-style: none;
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .experience {
+      --experience-glow-offset: 10rem;
+      --experience-glow-width: 35rem;
+
+      padding-block: 2.5938rem var(--space-56);
+    }
+
+    .experience-glow {
+      inset-block-start: 17.34rem;
+      block-size: 25rem;
+      filter: blur(4.375rem);
+    }
+
+    .experience-grid {
+      --grid-mask-y: 29.85rem;
+      --grid-mask-width: 28.125rem;
+      --grid-mask-height: 22.5rem;
+    }
+
+    .experience-content {
+      gap: 2.5rem;
+    }
+
+    :global(.card.experience-card) {
+      padding: var(--space-28);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .experience-card-fade {
+      background-image: radial-gradient(
+        ellipse 41.667rem 29.34rem at 600px 422.5px,
+        transparent 0%,
+        color-mix(in srgb, var(--color-bg-base) 55%, transparent) 60%,
+        var(--color-bg-base) 100%
+      );
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .experience {
+      --experience-glow-offset: 11.875rem;
+      --experience-glow-width: 26.25rem;
+
+      padding-block: 2.0625rem var(--space-40);
+    }
+
+    .experience-glow {
+      inset-block-start: 21.25rem;
+      block-size: 20rem;
+      filter: blur(3.4375rem);
+    }
+
+    .experience-grid {
+      --grid-mask-y: 31.25rem;
+      --grid-mask-width: 18.75rem;
+      --grid-mask-height: 16.25rem;
+    }
+
+    .experience-content {
+      gap: 2rem;
+    }
+
+    :global(.card.experience-card) {
+      padding: var(--space-20);
+      border-radius: var(--radius-lg);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .experience-card-fade {
+      background-image: radial-gradient(
+        ellipse 41.667rem 34.583rem at 600px 498px,
+        transparent 0%,
+        color-mix(in srgb, var(--color-bg-base) 55%, transparent) 60%,
+        var(--color-bg-base) 100%
+      );
+    }
+  }
+
+  @media (width <= 389.98px) {
+    .experience-meta {
+      letter-spacing: 0.06em;
+    }
+  }
+</style>

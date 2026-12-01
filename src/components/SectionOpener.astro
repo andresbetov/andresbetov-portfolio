@@ -5,15 +5,16 @@ interface Props {
   label: string;
   title: string;
   meta: string;
+  balanced?: boolean;
 }
 
-const { id, index, label, title, meta } = Astro.props;
+const { id, index, label, title, meta, balanced } = Astro.props;
 const titleParts = title.trim().split(/\s+/);
 const titleEnd = titleParts.pop() ?? title;
 const titleStart = titleParts.join(" ");
 ---
 
-<div class="section-opener">
+<div class:list={["section-opener", balanced && "section-opener-balanced"]}>
   <p class="section-opener-eyebrow type-code-caps-m">
     <span class="section-opener-index">{index}</span>
     <span class="section-opener-dash" aria-hidden="true"></span>
@@ -40,6 +41,10 @@ const titleStart = titleParts.join(" ");
     flex-direction: column;
     align-items: flex-start;
     gap: 1.375rem;
+  }
+
+  .section-opener-balanced {
+    gap: 0.625rem;
   }
 
   .section-opener-eyebrow {
@@ -81,6 +86,10 @@ const titleStart = titleParts.join(" ");
     -webkit-background-clip: text;
   }
 
+  .section-opener-balanced .section-opener-title {
+    margin-block-start: 1.5rem;
+  }
+
   @media (width >= 1200px) {
     .section-opener-title {
       /* The 1440px frame is 10.1em wide; keep the title on one line as the
@@ -95,6 +104,10 @@ const titleStart = titleParts.join(" ");
     align-items: center;
     inline-size: 100%;
     gap: var(--space-16);
+  }
+
+  .section-opener-balanced .section-opener-rule {
+    margin-block-start: 1.5625rem;
   }
 
   .section-opener-node {
@@ -128,6 +141,20 @@ const titleStart = titleParts.join(" ");
     white-space: nowrap;
   }
 
+  @media (width >= 768px) and (width < 1200px) {
+    .section-opener-balanced {
+      gap: 1rem;
+    }
+
+    .section-opener-balanced .section-opener-title {
+      margin-block-start: 0.75rem;
+    }
+
+    .section-opener-balanced .section-opener-rule {
+      margin-block-start: 0.9063rem;
+    }
+  }
+
   @media (width <= 767.98px) {
     .section-opener-title {
       background-image: none;
@@ -145,6 +172,18 @@ const titleStart = titleParts.join(" ");
       color: transparent;
       /* stylelint-disable-next-line property-no-vendor-prefix */
       -webkit-background-clip: text;
+    }
+
+    .section-opener-balanced {
+      gap: 1.125rem;
+    }
+
+    .section-opener-balanced .section-opener-title {
+      margin-block-start: 0.5rem;
+    }
+
+    .section-opener-balanced .section-opener-rule {
+      margin-block-start: 0.4375rem;
     }
   }
 </style>
