@@ -379,16 +379,16 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
   }
 
   .footer-legal {
-    display: flex;
+    display: grid;
+    grid-template-columns:
+      max-content max-content minmax(4.6875rem, 1fr)
+      max-content;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-16);
+    column-gap: 0;
   }
 
   .footer-legal-meta {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.75rem, 9.5vw, 9.0625rem);
+    display: contents;
   }
 
   .footer-handle,
@@ -404,14 +404,30 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     white-space: nowrap;
   }
 
+  .footer-handle {
+    grid-column: 1;
+    margin-inline-end: clamp(1rem, 8.5vw, 7.625rem);
+  }
+
+  .footer-copyright {
+    grid-column: 2;
+  }
+
+  .footer-date {
+    grid-column: 3;
+    justify-self: center;
+  }
+
   .footer-back-to-top {
     display: inline-flex;
+    grid-column: 4;
     align-items: center;
     color: var(--color-text-secondary);
     font-family: var(--font-mono);
     block-size: 1.0625rem;
     font-size: 0.75rem;
     font-weight: var(--weight-medium);
+    justify-self: end;
     letter-spacing: 0.12em;
     line-height: 1rem;
     gap: var(--space-8);
@@ -510,12 +526,9 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
       gap: var(--space-12) 4.3125rem;
     }
 
-    .footer-legal-meta {
-      display: contents;
-    }
-
     .footer-handle {
       grid-area: 1 / 1;
+      margin-inline-end: 0;
     }
 
     .footer-copyright {
@@ -524,6 +537,7 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 
     .footer-date {
       grid-area: 2 / 2;
+      justify-self: center;
     }
 
     .footer-back-to-top {
@@ -587,16 +601,15 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 
     .footer-legal {
       display: grid;
-      grid-template-columns: 1fr auto;
-      row-gap: 0;
-    }
-
-    .footer-legal-meta {
-      display: contents;
+      grid-template-columns:
+        minmax(0, 1fr) auto
+        minmax(0, 1fr);
+      gap: 0;
     }
 
     .footer-handle {
       grid-column: 1 / -1;
+      margin-inline-end: 0;
     }
 
     .footer-copyright {
@@ -606,12 +619,12 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     }
 
     .footer-date {
-      grid-column: 1;
+      grid-column: 2;
       margin-block-start: var(--space-20);
     }
 
     .footer-back-to-top {
-      grid-column: 2;
+      grid-column: 3;
       justify-self: end;
       margin-block-start: var(--space-20);
     }
@@ -620,6 +633,18 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     .footer-copyright,
     .footer-date {
       letter-spacing: 0.04em;
+    }
+  }
+
+  @media (width <= 359.98px) {
+    .footer-back-to-top {
+      font-size: 0.625rem;
+      letter-spacing: 0.08em;
+      gap: var(--space-6);
+    }
+
+    .footer-back-arrow {
+      font-size: 0.75rem;
     }
   }
 </style>
