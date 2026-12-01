@@ -4,17 +4,33 @@ interface Props {
   index: string;
   label: string;
   title: string;
-  meta: string;
+  meta?: string;
   balanced?: boolean;
+  variant?: "section" | "contact";
 }
 
-const { id, index, label, title, meta, balanced } = Astro.props;
+const {
+  id,
+  index,
+  label,
+  title,
+  meta,
+  balanced,
+  variant = "section",
+} = Astro.props;
+const isContact = variant === "contact";
 const titleParts = title.trim().split(/\s+/);
 const titleEnd = titleParts.pop() ?? title;
 const titleStart = titleParts.join(" ");
 ---
 
-<div class:list={["section-opener", balanced && "section-opener-balanced"]}>
+<div
+  class:list={[
+    "section-opener",
+    balanced && "section-opener-balanced",
+    isContact && "section-opener-contact",
+  ]}
+>
   <p class="section-opener-eyebrow type-code-caps-m">
     <span class="section-opener-index">{index}</span>
     <span class="section-opener-dash" aria-hidden="true"></span>
@@ -22,17 +38,25 @@ const titleStart = titleParts.join(" ");
   </p>
 
   <h2 class="section-opener-title type-section" id={id}>
-    {titleStart ? `${titleStart} ` : ""}
-    <span class="section-opener-title-end">{titleEnd}</span>
+    {isContact ? (
+      title
+    ) : (
+      <>
+        {titleStart ? `${titleStart} ` : ""}
+        <span class="section-opener-title-end">{titleEnd}</span>
+      </>
+    )}
   </h2>
 
-  <div class="section-opener-rule">
-    <span class="section-opener-node" aria-hidden="true">
-      <img src="/icons/hero/scroll-node.svg" width="27" height="27" alt="" />
-    </span>
-    <span class="section-opener-line" aria-hidden="true"></span>
-    <p class="section-opener-meta type-code-caps-m">{meta}</p>
-  </div>
+  {!isContact && meta && (
+    <div class="section-opener-rule">
+      <span class="section-opener-node" aria-hidden="true">
+        <img src="/icons/hero/scroll-node.svg" width="27" height="27" alt="" />
+      </span>
+      <span class="section-opener-line" aria-hidden="true"></span>
+      <p class="section-opener-meta type-code-caps-m">{meta}</p>
+    </div>
+  )}
 </div>
 
 <style>
@@ -45,6 +69,10 @@ const titleStart = titleParts.join(" ");
 
   .section-opener-balanced {
     gap: 0.625rem;
+  }
+
+  .section-opener-contact {
+    gap: var(--space-28);
   }
 
   .section-opener-eyebrow {
@@ -84,6 +112,18 @@ const titleStart = titleParts.join(" ");
     color: transparent;
     /* stylelint-disable-next-line property-no-vendor-prefix */
     -webkit-background-clip: text;
+  }
+
+  .section-opener-contact .section-opener-title {
+    max-inline-size: 100%;
+    background-image: none;
+    color: var(--color-text-primary);
+    font-size: 4rem;
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 96;
+    letter-spacing: -0.03em;
+    line-height: 1.2031;
   }
 
   .section-opener-balanced .section-opener-title {
@@ -184,6 +224,10 @@ const titleStart = titleParts.join(" ");
 
     .section-opener-balanced .section-opener-rule {
       margin-block-start: 0.4375rem;
+    }
+
+    .section-opener-contact .section-opener-title {
+      font-size: 2.75rem;
     }
   }
 </style>

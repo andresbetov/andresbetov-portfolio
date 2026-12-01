@@ -24,12 +24,67 @@ import "../styles/global.css";
       crossorigin
     />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">
       Skip to content
     </a>
     <PageAtmosphere />
     <SiteHeader />
     <slot />
+
+    <script>
+      document.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          !(event.target instanceof Element)
+        ) {
+          return;
+        }
+
+        const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+        const href = anchor?.getAttribute("href");
+
+        if (!anchor || !href || href.length < 2 || href === "#main") {
+          return;
+        }
+
+        const target = document.getElementById(href.slice(1));
+
+        if (!target) {
+          return;
+        }
+
+        let focusTarget: HTMLElement | null;
+
+        if (href === "#top") {
+          focusTarget = document.querySelector<HTMLElement>(".brand");
+        } else {
+          focusTarget = target.matches("h1, h2, h3")
+            ? target
+            : (target.querySelector<HTMLElement>("h1, h2, h3") ?? target);
+        }
+
+        if (!focusTarget) {
+          return;
+        }
+
+        if (!focusTarget.hasAttribute("tabindex")) {
+          focusTarget.setAttribute("tabindex", "-1");
+        }
+
+        if (focusTarget.matches("h1, h2, h3")) {
+          focusTarget.setAttribute("data-nav-focus-target", "");
+        }
+
+        requestAnimationFrame(() => {
+          focusTarget.focus({ preventScroll: true });
+        });
+      });
+    </script>
   </body>
 </html>

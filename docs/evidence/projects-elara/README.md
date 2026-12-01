@@ -38,7 +38,7 @@ clientWidth`; the remaining interior overflow is the intentionally clipped decor
 - **Nav focus:** at 390, opening MENU and choosing Projects leaves `location.hash` at
   `#projects`, closes the menu, and focuses the opener `h2#projects-title` (`tabindex="-1"`,
   `data-nav-focus-target`). `#projects` resolves to the section that starts the Featured
-  area. Experience, Education, and Contact remain unresolved until #12/#13.
+  area. Experience, Education, and Contact are resolved by #12 and #13.
 - **Link focus:** the GitHub organization link shows the shared `:focus-visible` outline
   (2px teal, 2px offset) in `button-focus-1440.webp`.
 - **Copy:** the “Run it locally” Copy button writes the four commands (without the `$`

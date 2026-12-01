@@ -51,6 +51,7 @@ import { navigation } from "../data/navigation";
     "[data-menu-toggle-label]",
   );
   const main = document.getElementById("main");
+  const footer = document.querySelector<HTMLElement>("body > footer");
 
   if (header && menu && toggle && toggleLabel) {
     const desktopQuery = window.matchMedia("(width >= 768px)");
@@ -79,12 +80,17 @@ import { navigation } from "../data/navigation";
         open && scrollbarWidth > 0 ? `${scrollbarWidth}px` : "0px",
       );
 
-      if (main) {
-        main.inert = open;
+      for (const region of [main, footer]) {
+        if (!region) {
+          continue;
+        }
+
+        region.inert = open;
+
         if (open) {
-          main.setAttribute("aria-hidden", "true");
+          region.setAttribute("aria-hidden", "true");
         } else {
-          main.removeAttribute("aria-hidden");
+          region.removeAttribute("aria-hidden");
         }
       }
 
@@ -118,33 +124,11 @@ import { navigation } from "../data/navigation";
         return;
       }
 
-      const link = event.target.closest("a[href]");
-
-      if (!(link instanceof HTMLAnchorElement)) {
+      if (!(event.target.closest("a[href]") instanceof HTMLAnchorElement)) {
         return;
       }
 
       setOpen(false, { restoreFocus: true });
-
-      const href = link.getAttribute("href");
-      const target =
-        href?.startsWith("#") && href.length > 1
-          ? document.getElementById(href.slice(1))
-          : null;
-
-      if (target) {
-        const focusTarget =
-          target.querySelector<HTMLElement>("h1, h2, h3") ?? target;
-
-        if (!focusTarget.hasAttribute("tabindex")) {
-          focusTarget.setAttribute("tabindex", "-1");
-        }
-
-        focusTarget.setAttribute("data-nav-focus-target", "");
-        requestAnimationFrame(() => {
-          focusTarget.focus({ preventScroll: true });
-        });
-      }
     });
 
     document.addEventListener("keydown", (event) => {
