@@ -116,7 +116,9 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
         <p class="footer-handle">{footer.handle}</p>
         <div class="footer-legal-meta">
           <p class="footer-copyright">{footer.copyright}</p>
-          <p class="footer-date">{footer.date}</p>
+          <time class="footer-date" datetime="2026-12-01">
+            {footer.date}
+          </time>
         </div>
         <a class="footer-back-to-top" href="#top">
           <span class="footer-back-label">{footer.backToTop}</span>
