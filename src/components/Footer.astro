@@ -211,6 +211,11 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 
 <style>
   .footer {
+    --footer-shell-left: max(
+      var(--layout-gutter),
+      (100% - var(--layout-max-width)) / 2
+    );
+
     position: relative;
     z-index: 1;
     overflow: clip;
@@ -232,7 +237,7 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     position: absolute;
     z-index: 0;
     inset-block-start: 4.105rem;
-    inset-inline-start: -3.75rem;
+    inset-inline-start: calc(var(--footer-shell-left) - 11.25rem);
     inline-size: 40rem;
     block-size: 28.75rem;
     border-radius: 50%;
@@ -242,7 +247,7 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
   }
 
   .footer-grid {
-    --grid-mask-x: 16.25rem;
+    --grid-mask-x: calc(var(--footer-shell-left) + 8.75rem);
     --grid-mask-y: 18.48rem;
     --grid-mask-width: 68.75rem;
     --grid-mask-height: 51.25rem;
@@ -547,13 +552,13 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 
     .footer-glow {
       inset-block-start: 16.034rem;
-      inset-inline-start: -7.5rem;
+      inset-inline-start: calc(var(--footer-shell-left) - 10rem);
       inline-size: 35rem;
       block-size: 25rem;
     }
 
     .footer-grid {
-      --grid-mask-x: 10rem;
+      --grid-mask-x: calc(var(--footer-shell-left) + 7.5rem);
       --grid-mask-y: 28.534rem;
       --grid-mask-width: 56.25rem;
       --grid-mask-height: 45rem;
@@ -621,13 +626,13 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 
     .footer-glow {
       inset-block-start: 20.371rem;
-      inset-inline-start: -10.625rem;
+      inset-inline-start: calc(var(--footer-shell-left) - 11.875rem);
       inline-size: 26.25rem;
       block-size: 20rem;
     }
 
     .footer-grid {
-      --grid-mask-x: 2.5rem;
+      --grid-mask-x: calc(var(--footer-shell-left) + 1.25rem);
       --grid-mask-y: 30.371rem;
       --grid-mask-width: 37.5rem;
       --grid-mask-height: 32.5rem;
