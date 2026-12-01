@@ -30,8 +30,8 @@ the layout, overflow, and wide-viewport checks.
 
 The S&P 500 section is inserted after the Portfolio Construction Engine and before the
 deferred Experience section. It adds no anchor; `#projects` still resolves to the shared
-Featured projects opener. The Figma frames include the "Browse all work" band, which belongs
-to #12/#13 and is intentionally not part of this slice.
+Featured projects opener. The Figma frames include the "Browse all work" band, which is
+implemented by #23 and is not part of this slice.
 
 ## Acceptance criteria
 

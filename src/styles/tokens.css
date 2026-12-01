@@ -32,8 +32,11 @@
   --color-teal-300: #5cebd6;
   --color-teal-400: #3fd6c0;
   --color-teal-500: #33ada1;
+  --color-amber-300: #ffd175;
   --color-amber-400: #ffb84d;
   --color-amber-450: #ffb454;
+  --color-amber-500: #ffa838;
+  --color-cream-100: #ffebbf;
   --color-orange-400: #ff8a3d;
   --color-violet-300: #b8c0ff;
   --color-violet-400: #b89bff;
@@ -113,6 +116,49 @@
   --color-glow-stack-data: rgb(255 184 77 / 85%);
   --color-glow-stack-fault: rgb(255 123 142 / 85%);
 
+  /* Featured work CTA */
+  --color-surface-cta-start: var(--color-navy-750);
+  --color-surface-cta-end: var(--color-navy-920);
+  --color-surface-cta-stack: color-mix(
+    in srgb,
+    var(--color-surface-1) 80%,
+    transparent
+  );
+  --color-surface-cta-stack-soft: color-mix(
+    in srgb,
+    var(--color-surface-1) 45%,
+    transparent
+  );
+  --color-border-cta-stack: color-mix(
+    in srgb,
+    var(--color-border-subtle) 80%,
+    transparent
+  );
+  --color-border-cta-stack-soft: color-mix(
+    in srgb,
+    var(--color-border-subtle) 45%,
+    transparent
+  );
+  --color-glow-cta: color-mix(in srgb, var(--color-amber-400) 10%, transparent);
+  --color-glow-cta-soft: color-mix(
+    in srgb,
+    var(--color-amber-400) 6%,
+    transparent
+  );
+  --color-cta-dot: var(--color-amber-400);
+  --color-action-accent-start: var(--color-amber-300);
+  --color-action-accent-end: var(--color-amber-500);
+  --color-border-action-accent: color-mix(
+    in srgb,
+    var(--color-cream-100) 70%,
+    transparent
+  );
+  --color-glow-action-accent: color-mix(
+    in srgb,
+    var(--color-amber-400) 45%,
+    transparent
+  );
+
   /* Figma gives the amber satellite a teal halo. */
   --color-glow-satellite-amber: rgb(63 214 192 / 90%);
   --color-glow-satellite-violet: rgb(184 155 255 / 90%);
@@ -189,6 +235,9 @@
   --type-display-m-size: 2.125rem;
   --type-display-m-line-height: 2.375rem;
   --type-display-m-tracking: -0.025em;
+  --type-cta-title-size: 2.5rem;
+  --type-cta-title-line-height: 3rem;
+  --type-cta-title-tracking: -0.02em;
   --type-heading-l-size: 1.5rem;
   --type-heading-l-line-height: 1.75rem;
   --type-heading-l-tracking: -0.02em;
@@ -205,6 +254,8 @@
   --type-body-caption-line-height: 1.0625rem;
   --type-body-s-size: 0.75rem;
   --type-body-s-line-height: 1rem;
+  --type-cta-body-size: 1rem;
+  --type-cta-body-line-height: 1.3125rem;
 
   /* Label */
   --type-label-m-size: 0.875rem;
@@ -214,6 +265,8 @@
   --type-label-caps-tracking: 0.08em;
   --type-label-s-size: 0.75rem;
   --type-label-s-line-height: 1rem;
+  --type-cta-label-size: 1.0625rem;
+  --type-cta-label-line-height: 1.375rem;
 
   /* Code */
   --type-code-m-size: 0.8125rem;
@@ -246,6 +299,7 @@
   --space-28: 1.75rem;
   --space-32: 2rem;
   --space-40: 2.5rem;
+  --space-48: 3rem;
   --space-56: 3.5rem;
   --space-120: 7.5rem;
 
@@ -301,6 +355,8 @@
   :root {
     --type-section-size: 4rem;
     --type-section-line-height: 4rem;
+    --type-cta-title-size: 2.375rem;
+    --type-cta-title-line-height: 2.875rem;
   }
 }
 
