@@ -646,16 +646,21 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     .footer-email {
       inline-size: auto;
       max-inline-size: 100%;
-      gap: var(--space-12);
+      gap: var(--space-8);
     }
 
     .footer-email-label {
       flex: 1;
-      font-size: 1.625rem;
+      font-size: clamp(1.3125rem, 6.7vw, 1.625rem);
       font-variation-settings:
         "opsz" 14,
-        "wdth" 86;
+        "wdth" 90;
       line-height: 1.2;
+    }
+
+    .footer-email-icon {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
     }
 
     .footer-links {
@@ -712,21 +717,6 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     .footer-copyright,
     .footer-date {
       letter-spacing: 0.04em;
-    }
-  }
-
-  @media (width <= 374.98px) {
-    .footer-email-label {
-      font-size: 1.5625rem;
-    }
-  }
-
-  @media (width <= 359.98px) {
-    .footer-email-label {
-      font-size: 1.375rem;
-      font-variation-settings:
-        "opsz" 14,
-        "wdth" 84;
     }
   }
 </style>
