@@ -1,6 +1,6 @@
 # Agent instructions
 
-This is a static Astro portfolio. The shell, Hero, Elara, Portfolio Construction Engine, S&P 500 Volatility Featured project, Professional Experience, and Education are implemented; the footer is next. Production promotion is deferred until the full Figma-derived content is implemented and reviewed.
+This is a static Astro portfolio. The shell, Hero, Elara, Portfolio Construction Engine, S&P 500 Volatility Featured project, Professional Experience, Education, and Footer are implemented. Production promotion remains deferred until the full Figma-derived content is reviewed.
 
 ## Commands
 
@@ -27,8 +27,6 @@ This is a static Astro portfolio. The shell, Hero, Elara, Portfolio Construction
 3. The diff matches the agreed slice and excludes unrequested scope.
 4. The PR includes evidence: the `verify` result and, for UI changes, before/after screenshots. Use `@pr`.
 5. A fresh reviewer has checked it, or the change is trivial.
-
-Link and anchor checks are deferred until the footer and Contact section exist.
 
 ## Working style
 

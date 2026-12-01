@@ -4,6 +4,8 @@
  */
 :root {
   /* Primitive: navy */
+  --color-navy-1000: #04070f;
+  --color-navy-975: #080b1a;
   --color-navy-950: #0a1128;
   --color-navy-920: #0e1834;
   --color-navy-900: #0f1a38;
@@ -57,11 +59,15 @@
     var(--color-navy-950) 75%,
     transparent
   );
+  --color-surface-footer-start: var(--color-navy-975);
+  --color-surface-footer-end: var(--color-navy-1000);
 
   /* Borders */
   --color-border-subtle: var(--color-navy-700);
   --color-border-strong: var(--color-navy-600);
   --color-border-context: rgb(237 242 255 / 20%);
+  --color-border-footer-soft: rgb(170 184 220 / 25%);
+  --color-border-footer-email: rgb(170 184 220 / 30%);
   --color-rule: rgb(34 48 94 / 70%);
 
   /* Text and actions */
@@ -99,6 +105,9 @@
   --color-glow-chart: rgb(124 140 255 / 16%);
   --color-glow-services: rgb(63 214 192 / 28%);
   --color-glow-data: rgb(255 184 77 / 28%);
+  --color-glow-footer: rgb(184 155 255 / 9%);
+  --color-divider-footer-start: rgb(170 184 220 / 22%);
+  --color-divider-footer-end: rgb(170 184 220 / 4%);
   --color-glow-stack-edge: rgb(123 155 255 / 85%);
   --color-glow-stack-services: rgb(63 214 192 / 85%);
   --color-glow-stack-data: rgb(255 184 77 / 85%);
@@ -241,6 +250,7 @@
   --space-120: 7.5rem;
 
   /* Radius */
+  --radius-sm: 0.625rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;

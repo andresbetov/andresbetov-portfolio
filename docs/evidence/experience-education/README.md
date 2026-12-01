@@ -4,8 +4,8 @@ Screenshots and browser checks for issue #12, the Professional Experience and Ed
 sections. Captures use the built site at 1440, 768, 390, and 375.
 
 The sections are inserted after the S&P 500 Volatility project, in that order. `#experience`
-and `#education` are the `id`s of the two section-opener `h2` elements; `#contact` remains
-unresolved until the footer slice.
+and `#education` are the `id`s of the two section-opener `h2` elements; `#contact` is added
+by the footer slice.
 
 | File                            | Viewport | State                                      |
 | :------------------------------ | :------- | :----------------------------------------- |
@@ -39,7 +39,7 @@ unresolved until the footer slice.
 | Established Section primitives are reused    | `SectionOpener`, `Card`, and `Button` are reused; `SectionOpener` gains a `balanced` variant used only by the two new sections. `.section-grid` provides the masked section grid with per-section mask variables; `.shell-container`, the `.type-*` roles, and semantic tokens are reused.                                                                                                                         |
 | No horizontal overflow                       | `documentElement.scrollWidth === innerWidth` at 320, 360, 375, 390, 768, 1024, 1199, 1200, 1280, 1440, and 1920. Step cards, degree rows, and credential buttons report `scrollWidth === clientWidth` from 360px up.                                                                                                                                                                                               |
 | `verify` passes and screenshots are included | The verification block below is the output of `npm run verify`; the table above lists the captures.                                                                                                                                                                                                                                                                                                                |
-| No console errors or broken internal links   | Production preview console is empty. `#main`, `#projects`, `#experience`, and `#education` resolve; `#contact` is intentionally unresolved. All three credential links return HTTP 200 with `rel="noopener noreferrer"`.                                                                                                                                                                                           |
+| No console errors or broken internal links   | Production preview console is empty. `#main`, `#projects`, `#experience`, and `#education` resolve; `#contact` is added by the footer slice. All three credential links return HTTP 200 with `rel="noopener noreferrer"`.                                                                                                                                                                                          |
 
 ## Browser checks
 

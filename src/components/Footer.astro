@@ -1,0 +1,623 @@
+---
+import SectionOpener from "./SectionOpener.astro";
+import { footer } from "../data/footer";
+import { navigation } from "../data/navigation";
+import { site } from "../data/site";
+
+const footerNavigation = navigation.filter((item) => item.href !== "#contact");
+---
+
+<footer class="footer" aria-labelledby="contact">
+  <span class="section-seam footer-seam" aria-hidden="true"></span>
+  <span class="footer-glow" aria-hidden="true"></span>
+  <div class="section-grid footer-grid" aria-hidden="true"></div>
+
+  <div class="footer-content shell-container">
+    <div class="footer-main">
+      <div class="footer-contact">
+        <SectionOpener
+          id="contact"
+          index={footer.index}
+          label={footer.label}
+          title={footer.title}
+          variant="contact"
+        />
+
+        <p class="footer-description">{footer.description}</p>
+
+        <div class="footer-actions">
+          <a class="footer-email" href={`mailto:${footer.email}`}>
+            <span class="footer-email-label">{footer.email}</span>
+            <img
+              class="footer-email-icon"
+              src="/icons/footer/external-link.svg"
+              width="28"
+              height="28"
+              alt=""
+            />
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <nav class="footer-link-groups" aria-label="Footer">
+          <div class="footer-link-group">
+            <p class="footer-link-label type-code-caps-m" id="footer-navigate">
+              {footer.navigateLabel}
+            </p>
+            <ul class="footer-link-list" aria-labelledby="footer-navigate">
+              {footerNavigation.map((item) => (
+                <li>
+                  <a class="footer-link" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="footer-link-group">
+            <p class="footer-link-label type-code-caps-m" id="footer-elsewhere">
+              {footer.elsewhereLabel}
+            </p>
+            <ul class="footer-link-list" aria-labelledby="footer-elsewhere">
+              {site.socials.map((social) => (
+                <li>
+                  <a
+                    class="footer-link"
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
+        <div class="footer-availability-cv">
+          <p class="footer-availability type-code-caps-m">
+            <img
+              class="footer-availability-dot"
+              src="/icons/footer/availability-dot.svg"
+              width="7"
+              height="7"
+              alt=""
+            />
+            <span>{footer.availability}</span>
+          </p>
+
+          <a class="footer-cv" href={site.cv} download>
+            <img
+              class="footer-cv-icon"
+              src="/icons/footer/download.svg"
+              width="18"
+              height="18"
+              alt=""
+            />
+            <span>{footer.cvLabel}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <span class="footer-divider" aria-hidden="true"></span>
+
+    <div class="footer-bar-legal">
+      <div class="footer-bar">
+        <p class="footer-wordmark" aria-hidden="true">
+          {footer.wordmark}
+        </p>
+      </div>
+
+      <div class="footer-legal">
+        <p class="footer-handle">{footer.handle}</p>
+        <div class="footer-legal-meta">
+          <p class="footer-copyright">{footer.copyright}</p>
+          <p class="footer-date">{footer.date}</p>
+        </div>
+        <a class="footer-back-to-top" href="#top">
+          <span class="footer-back-label">{footer.backToTop}</span>
+          <span class="footer-back-arrow" aria-hidden="true">
+            ↑
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 1;
+    overflow: clip;
+    padding-block: 6rem;
+    background-image: linear-gradient(
+      180deg,
+      var(--color-surface-footer-start) 0%,
+      var(--color-surface-footer-end) 100%
+    );
+  }
+
+  .footer-seam {
+    inset-inline: 0;
+    opacity: 0.6;
+    box-shadow: none;
+  }
+
+  .footer-glow {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: 4.105rem;
+    inset-inline-start: -3.75rem;
+    inline-size: 40rem;
+    block-size: 28.75rem;
+    border-radius: 50%;
+    background-color: var(--color-glow-footer);
+    filter: blur(5rem);
+    pointer-events: none;
+  }
+
+  .footer-grid {
+    --grid-mask-x: 16.25rem;
+    --grid-mask-y: 18.48rem;
+    --grid-mask-width: 68.75rem;
+    --grid-mask-height: 51.25rem;
+
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  .footer-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  .footer-main {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 9.375rem;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    max-inline-size: 51.25rem;
+    gap: var(--space-28);
+  }
+
+  .footer-description {
+    color: var(--color-text-secondary);
+    font-size: var(--type-body-l-size);
+    line-height: 1.4375rem;
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block-start: var(--space-16);
+  }
+
+  .footer-email {
+    display: inline-flex;
+    max-inline-size: 100%;
+    align-items: center;
+    padding-block-end: 1.125rem;
+    border-block-end: 1px solid var(--color-border-footer-email);
+    color: var(--color-text-primary);
+    gap: var(--space-20);
+  }
+
+  .footer-email:hover {
+    border-block-end-color: var(--color-text-secondary);
+  }
+
+  .footer-email-label {
+    min-inline-size: 0;
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 96;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 3.3125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-email-icon {
+    flex-shrink: 0;
+  }
+
+  .footer-links {
+    display: flex;
+    flex: 0 0 14.375rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .footer-availability-cv {
+    display: contents;
+  }
+
+  .footer-link-groups {
+    display: flex;
+    order: 2;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+
+  .footer-link-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .footer-link-label {
+    color: var(--color-text-secondary);
+    opacity: 0.7;
+  }
+
+  .footer-link-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    gap: var(--space-16);
+    line-height: 1.375rem;
+    list-style: none;
+  }
+
+  .footer-link {
+    display: block;
+    color: var(--color-text-primary);
+    font-size: 1.0625rem;
+    font-weight: var(--weight-medium);
+    line-height: 1.375rem;
+  }
+
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer-availability {
+    display: flex;
+    order: 1;
+    inline-size: 14.1875rem;
+    block-size: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.9375rem;
+    border: 1px solid var(--color-border-footer-soft);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    gap: var(--space-10);
+    white-space: nowrap;
+  }
+
+  .footer-availability-dot {
+    flex-shrink: 0;
+  }
+
+  .footer-cv {
+    display: flex;
+    order: 3;
+    inline-size: 100%;
+    block-size: 4.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-footer-soft);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: var(--weight-medium);
+    line-height: 1.3125rem;
+    gap: var(--space-12);
+  }
+
+  .footer-cv:hover,
+  .footer-cv:focus-visible {
+    border-color: var(--color-border-strong);
+  }
+
+  .footer-cv-icon {
+    flex-shrink: 0;
+  }
+
+  .footer-divider {
+    block-size: 1px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-divider-footer-start) 0%,
+      var(--color-divider-footer-end) 100%
+    );
+  }
+
+  .footer-bar-legal {
+    display: contents;
+  }
+
+  .footer-bar {
+    display: flex;
+    block-size: 6.875rem;
+    align-items: center;
+    container-type: inline-size;
+  }
+
+  .footer-wordmark {
+    inline-size: 100%;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-size: 8.16cqw;
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @supports (-webkit-text-stroke: 1px) {
+    .footer-wordmark {
+      color: transparent;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-text-stroke: 1px var(--color-text-secondary);
+    }
+  }
+
+  .footer-legal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .footer-legal-meta {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 9.5vw, 9.0625rem);
+  }
+
+  .footer-handle,
+  .footer-copyright,
+  .footer-date {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: 1rem;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .footer-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    block-size: 1.0625rem;
+    font-size: 0.75rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.12em;
+    line-height: 1rem;
+    gap: var(--space-8);
+    white-space: nowrap;
+  }
+
+  .footer-back-label {
+    opacity: 0.85;
+  }
+
+  .footer-back-arrow {
+    color: var(--color-tier-data);
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+
+  @media (width < 1200px) {
+    .footer-main {
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .footer-contact {
+      max-inline-size: none;
+    }
+
+    .footer-actions {
+      inline-size: 100%;
+    }
+
+    .footer-links {
+      flex: none;
+    }
+
+    .footer-availability-cv {
+      display: flex;
+      order: 2;
+      flex-direction: column;
+      gap: var(--space-24);
+    }
+
+    .footer-link-groups {
+      order: 1;
+    }
+
+    .footer-availability {
+      inline-size: 100%;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .footer {
+      padding-block: 3.5rem;
+    }
+
+    .footer-glow {
+      inset-block-start: 16.034rem;
+      inset-inline-start: -7.5rem;
+      inline-size: 35rem;
+      block-size: 25rem;
+    }
+
+    .footer-grid {
+      --grid-mask-x: 10rem;
+      --grid-mask-y: 28.534rem;
+      --grid-mask-width: 56.25rem;
+      --grid-mask-height: 45rem;
+    }
+
+    .footer-content {
+      gap: var(--space-40);
+    }
+
+    .footer-email {
+      inline-size: 100%;
+    }
+
+    .footer-email-label {
+      flex: 1;
+    }
+
+    .footer-links {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-availability-cv {
+      inline-size: 15rem;
+    }
+
+    .footer-legal {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: var(--space-12) 4.3125rem;
+    }
+
+    .footer-legal-meta {
+      display: contents;
+    }
+
+    .footer-handle {
+      grid-area: 1 / 1;
+    }
+
+    .footer-copyright {
+      grid-area: 2 / 1;
+    }
+
+    .footer-date {
+      grid-area: 2 / 2;
+    }
+
+    .footer-back-to-top {
+      grid-area: 1 / 3 / span 2 / span 1;
+      align-self: end;
+    }
+
+    .footer-bar {
+      block-size: 3.4375rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .footer {
+      padding-block: 2.5rem;
+    }
+
+    .footer-glow {
+      inset-block-start: 20.371rem;
+      inset-inline-start: -10.625rem;
+      inline-size: 26.25rem;
+      block-size: 20rem;
+    }
+
+    .footer-grid {
+      --grid-mask-x: 2.5rem;
+      --grid-mask-y: 30.371rem;
+      --grid-mask-width: 37.5rem;
+      --grid-mask-height: 32.5rem;
+    }
+
+    .footer-email {
+      inline-size: auto;
+      max-inline-size: 100%;
+    }
+
+    .footer-email-label {
+      flex: 1;
+      font-size: 1.375rem;
+      line-height: 1.2;
+    }
+
+    .footer-links {
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .footer-availability-cv {
+      inline-size: 100%;
+    }
+
+    .footer-bar-legal {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .footer-bar {
+      block-size: 3.5rem;
+    }
+
+    .footer-legal {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 0;
+    }
+
+    .footer-legal-meta {
+      display: contents;
+    }
+
+    .footer-handle {
+      grid-column: 1 / -1;
+    }
+
+    .footer-copyright {
+      grid-column: 1 / -1;
+      margin-block-start: var(--space-8);
+      white-space: normal;
+    }
+
+    .footer-date {
+      grid-column: 1;
+      margin-block-start: var(--space-20);
+    }
+
+    .footer-back-to-top {
+      grid-column: 2;
+      justify-self: end;
+      margin-block-start: var(--space-20);
+    }
+
+    .footer-handle,
+    .footer-copyright,
+    .footer-date {
+      letter-spacing: 0.04em;
+    }
+  }
+</style>

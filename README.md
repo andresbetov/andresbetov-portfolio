@@ -2,11 +2,11 @@
 
 Static single-page portfolio built with Astro, with a static quality toolchain and CI/CD
 configured for Cloudflare Workers. The shell, Hero, Elara, Portfolio Construction Engine,
-S&P 500 Volatility Featured project, Professional Experience, and Education are implemented;
-the footer is next.
+S&P 500 Volatility Featured project, Professional Experience, Education, and Footer are
+implemented.
 
-Production promotion is intentionally deferred until the Figma-derived content is
-implemented; `portfolio-production` currently runs the Cloudflare placeholder.
+Production promotion is intentionally deferred until the Figma-derived content is reviewed;
+`portfolio-production` currently runs the Cloudflare placeholder.
 
 ## Requirements
 
@@ -95,8 +95,7 @@ subagents.
 
 `npm run verify` runs Prettier check, ESLint, Stylelint, Astro Check and the static build.
 The build only compiles the site; layout and responsive behavior are checked in a browser,
-and screenshots for implemented slices live in `docs/evidence/`. Full acceptance of the
-footer and the Contact anchor is deferred until they exist.
+and screenshots for implemented slices live in `docs/evidence/`.
 
 There is intentionally **no automated test suite** at this stage. Tests will be added only
 for concrete processes or flows where they provide real value — for example, content
@@ -116,8 +115,8 @@ A code change is ready for review when:
    screenshots.
 5. A fresh reviewer has checked it against the brief, or the change is trivial.
 
-`#projects`, `#experience`, and `#education` resolve to their section openers; the Contact
-anchor remains unresolved until the footer slice.
+`#projects` resolves to the Projects section; `#experience`, `#education`, and `#contact`
+resolve to their section-opener headings.
 
 ## Package compatibility notes
 
@@ -143,9 +142,9 @@ The repository follows GitFlow with two long-lived branches:
 - `develop` — integration branch. Feature work arrives through `feature/*` pull requests and
   deploys to the development Worker on every successful push.
 - `main` — production branch. Only `develop` is promoted into it, via a squash merge. The
-  production deployment is intentionally deferred until the portfolio content is finished;
-  `portfolio-production` currently runs the Cloudflare placeholder. Once promotion starts,
-  the push to `main` deploys the production Worker.
+  production deployment remains deferred; `portfolio-production` currently runs the
+  Cloudflare placeholder. Once promotion starts, the push to `main` deploys the production
+  Worker.
 
 Once bootstrapped, direct pushes to either branch are blocked by their rulesets and squash is
 the only allowed merge method. Urgent fixes use `hotfix/*` branches that merge into `develop`
@@ -204,8 +203,8 @@ Rollback is manual through Cloudflare Deployments or
 
 ## Deferred
 
-Production promotion, Figma-derived design values and sections, the favicon asset, the
-validated content model, manual accessibility evaluation, Lighthouse CI, and CSP/security
-headers beyond the development `noindex` rule are intentionally deferred. CSP will be added
-through Astro's `security.csp` (hashes) once client-side JavaScript or analytics exist; HSTS
-belongs in the Cloudflare dashboard once a custom domain is connected.
+Production promotion, the favicon asset, the validated content model, manual accessibility
+evaluation, Lighthouse CI, and CSP/security headers beyond the development `noindex` rule
+are intentionally deferred. CSP will be added through Astro's `security.csp` (hashes) once
+client-side JavaScript grows beyond the current same-page anchor enhancement, or analytics
+are introduced; HSTS belongs in the Cloudflare dashboard once a custom domain is connected.
