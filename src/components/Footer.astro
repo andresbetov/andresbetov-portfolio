@@ -115,8 +115,11 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
       <div class="footer-legal">
         <p class="footer-handle">{footer.handle}</p>
         <div class="footer-legal-meta">
-          <p class="footer-copyright">{footer.copyright}</p>
-          <time class="footer-date" datetime="2026-12-01">
+          <p class="footer-copyright">
+            © <span data-footer-year>{footer.copyrightYear}</span>{" "}
+            {footer.copyright}
+          </p>
+          <time class="footer-date" datetime={footer.dateTime} data-footer-date>
             {footer.date}
           </time>
         </div>
@@ -130,6 +133,81 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     </div>
   </div>
 </footer>
+
+<script>
+  const footer = document.querySelector<HTMLElement>("body > footer");
+  const dateElement =
+    footer?.querySelector<HTMLTimeElement>("[data-footer-date]");
+  const yearElement = footer?.querySelector<HTMLElement>("[data-footer-year]");
+
+  if (footer && dateElement && yearElement) {
+    let midnightTimer: number | undefined;
+
+    const isFooterVisible = () => {
+      const { top, bottom } = footer.getBoundingClientRect();
+      return top < window.innerHeight && bottom > 0;
+    };
+
+    const update = () => {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date());
+      const value = (type: string) =>
+        parts.find((part) => part.type === type)?.value ?? "";
+      const year = value("year");
+      const month = value("month");
+      const day = value("day");
+      const display = `${month}/${day}/${year}`;
+      const dateTime = `${year}-${month}-${day}`;
+
+      if (dateElement.textContent !== display) {
+        dateElement.textContent = display;
+      }
+
+      if (dateElement.dateTime !== dateTime) {
+        dateElement.dateTime = dateTime;
+      }
+
+      if (yearElement.textContent !== year) {
+        yearElement.textContent = year;
+      }
+    };
+
+    const updateIfVisible = () => {
+      if (document.visibilityState === "visible" && isFooterVisible()) {
+        update();
+      }
+    };
+
+    const scheduleMidnight = () => {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+
+      window.clearTimeout(midnightTimer);
+      midnightTimer = window.setTimeout(
+        () => {
+          updateIfVisible();
+          scheduleMidnight();
+        },
+        Math.max(1000, nextMidnight.getTime() - now.getTime()),
+      );
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        update();
+      }
+    });
+
+    observer.observe(footer);
+    document.addEventListener("visibilitychange", updateIfVisible);
+    updateIfVisible();
+    scheduleMidnight();
+  }
+</script>
 
 <style>
   .footer {

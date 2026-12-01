@@ -11,7 +11,9 @@ export const footer = {
   cvLabel: "Download CV",
   wordmark: "SOFTWARE ENGINEERING",
   handle: "@andresbetov · Across all platforms",
-  copyright: "© 2026 Andrés Bermúdez · Bogotá, Colombia (UTC−5)",
+  copyright: "Andrés Bermúdez · Bogotá, Colombia (UTC−5)",
+  copyrightYear: "2026",
   date: "12/01/2026",
+  dateTime: "2026-12-01",
   backToTop: "BACK TO TOP",
 } as const;
