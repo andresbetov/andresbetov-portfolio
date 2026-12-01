@@ -72,6 +72,7 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
   }
 
   .beyond-layer-near {
+    z-index: 1;
     inset-block-start: calc(100% - var(--beyond-layer-near-offset));
     inset-inline: var(--beyond-layer-near-inset);
     border-color: var(--color-border-beyond-stack);
@@ -86,7 +87,7 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
   }
 
   :global(.card.beyond-card) {
-    z-index: 1;
+    z-index: 2;
     display: flex;
     block-size: auto;
     flex-direction: column;

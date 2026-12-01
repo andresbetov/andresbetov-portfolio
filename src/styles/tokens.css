@@ -119,21 +119,13 @@
   /* Beyond the featured work */
   --color-surface-beyond-start: var(--color-navy-750);
   --color-surface-beyond-end: var(--color-navy-920);
-  --color-surface-beyond-stack: color-mix(
-    in srgb,
-    var(--color-surface-1) 80%,
-    transparent
-  );
+  --color-surface-beyond-stack: var(--color-surface-1);
   --color-surface-beyond-stack-soft: color-mix(
     in srgb,
     var(--color-surface-1) 45%,
     transparent
   );
-  --color-border-beyond-stack: color-mix(
-    in srgb,
-    var(--color-border-subtle) 80%,
-    transparent
-  );
+  --color-border-beyond-stack: var(--color-border-subtle);
   --color-border-beyond-stack-soft: color-mix(
     in srgb,
     var(--color-border-subtle) 45%,
