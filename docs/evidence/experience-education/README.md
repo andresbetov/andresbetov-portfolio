@@ -31,15 +31,15 @@ unresolved until the footer slice.
 
 ## Acceptance criteria
 
-| Criterion                                    | Evidence                                                                                                                                                                                                                                                                             |
-| :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Experience content and responsive behaviour  | `section-experience-1440/768/390.webp` against frames `326:229`, `521:1040`, `521:1158`. Section height is 910 at 1440, 1093 at 768, and 1271 at 390 (Figma 910, 1093, 1272). Identity and contributions stack below 1200; contribution cards keep the number and text side by side. |
-| Education content and responsive behaviour   | `section-education-1440/768/390.webp` against frames `271:208`, `521:778`, `521:909`. Section height is 1189 at 1440, 1572 at 768, and 1856 at 390 (Figma 1183, 1572, 1856). Degree rows stack at and below 1199 and the credential button remains 200px wide and centred.           |
-| `#experience` and `#education` resolve       | Both ids are on the section-opener `h2` elements. `nav-focus-*-390.webp` show the closed menu, the focused `h2`, and the heading at the top of the viewport.                                                                                                                         |
-| Established Section primitives are reused    | `SectionOpener`, `Card`, and `Button` are reused unchanged. `.section-grid` provides the masked section grid with per-section mask variables; `.shell-container`, the `.type-*` roles, and semantic tokens are reused.                                                               |
-| No horizontal overflow                       | `documentElement.scrollWidth === innerWidth` at 320, 360, 375, 390, 768, 1024, 1199, 1200, 1280, 1440, and 1920. Step cards, degree rows, and credential buttons report `scrollWidth === clientWidth` at every checked width.                                                        |
-| `verify` passes and screenshots are included | The verification block below is the output of `npm run verify`; the table above lists the captures.                                                                                                                                                                                  |
-| No console errors or broken internal links   | Production preview console is empty. `#main`, `#projects`, `#experience`, and `#education` resolve; `#contact` is intentionally unresolved. All three credential links return HTTP 200 with `rel="noopener noreferrer"`.                                                             |
+| Criterion                                    | Evidence                                                                                                                                                                                                                                                                                                                                                                                                           |
+| :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Experience content and responsive behaviour  | `section-experience-1440/768/390.webp` against frames `326:229`, `521:1040`, `521:1158`. Section height is 910 at 1440, 1093 at 768, and 1271 at 390 (Figma 910, 1093, 1272). Identity and contributions stack below 1200; contribution cards keep the number and text side by side.                                                                                                                               |
+| Education content and responsive behaviour   | `section-education-1440/768/390.webp` against frames `271:208`, `521:778`, `521:909`. Section height is 1189 at 1440, 1572 at 768, and 1856 at 390 (Figma 1183, 1572, 1856). Degree rows stack at and below 1199; the credential button keeps its 200px desktop measure and fills the row content width below 1200. The 6px difference at 1440 is each degree row rendering at 150px instead of the frame's 148px. |
+| `#experience` and `#education` resolve       | Both ids are on the section-opener `h2` elements. `nav-focus-*-390.webp` show the closed menu, the focused `h2`, and the heading at the top of the viewport.                                                                                                                                                                                                                                                       |
+| Established Section primitives are reused    | `SectionOpener`, `Card`, and `Button` are reused; `SectionOpener` gains a `balanced` variant used only by the two new sections. `.section-grid` provides the masked section grid with per-section mask variables; `.shell-container`, the `.type-*` roles, and semantic tokens are reused.                                                                                                                         |
+| No horizontal overflow                       | `documentElement.scrollWidth === innerWidth` at 320, 360, 375, 390, 768, 1024, 1199, 1200, 1280, 1440, and 1920. Step cards, degree rows, and credential buttons report `scrollWidth === clientWidth` from 360px up.                                                                                                                                                                                               |
+| `verify` passes and screenshots are included | The verification block below is the output of `npm run verify`; the table above lists the captures.                                                                                                                                                                                                                                                                                                                |
+| No console errors or broken internal links   | Production preview console is empty. `#main`, `#projects`, `#experience`, and `#education` resolve; `#contact` is intentionally unresolved. All three credential links return HTTP 200 with `rel="noopener noreferrer"`.                                                                                                                                                                                           |
 
 ## Browser checks
 
@@ -54,13 +54,20 @@ unresolved until the footer slice.
   the base and covering `14 × 10rem` around each corner. The card carries no internal line
   grid or dot texture; the orange bottom-right glow is 38×22rem at 12% with 64px blur above
   the vignette. The three steps use the same context border at 20% over their background.
-- **Education:** the institution cards and degree rows use the Figma gradients, borders,
-  diagonal hatch, and tier dots. At 768 and 390 the degree rows stack title, details, then
-  the credential button. The button remains 200×48 and centred inside a full-width action
-  row; this follows the 390 frame, which draws a 200px button, rather than the note's
-  "full width" wording. At 1440 the section is 6px taller than the frame because each degree
-  row renders at 150px instead of the frame's fixed 148px; the row content remains
-  unclipped.
+- **Education:** the institution cards use a flat `#0F1A38` surface, a 1px `#22305E`
+  border, and 28/20/20px radii, matching the last Volatility card. The diagonal hatch runs
+  at 0.7 opacity and, below 1200, tiles vertically to cover the full card height. All four
+  card edges carry a periwinkle glow: 40/35/25px on the outer edges and 20/17.5/12.5px on
+  the inner facing edges, with a 12/9.5/6/3/1% outer gradient and a 7/5.5/3.5/1.5/0.5% inner
+  gradient behind the content. The section glow is `#7B9BFF` at 26% with 80/70/55px blur,
+  above the masked grid; the grid is centered on that glow and follows the page-relative
+  shell. At 768 and 390 the degree rows stack title, details, then the credential button;
+  the button fills the row content width (572px at 768, 235px at 375). At 1440 the section
+  is 6px taller than the frame because each degree row renders at 150px instead of the
+  frame's fixed 148px; the row content remains unclipped.
+- **Header rhythm:** the section seam spans the card width. In both new sections the eyebrow
+  and title block are optically centered between the seam and the meta rule, compensating
+  for the title's descender space; the rule and the content below stay in place.
 - **Mobile names:** "Universidad El Bosque" is one line at 375 and 390. Below 375 it wraps
   inside the card rather than being clipped.
 - **Focus:** the credential link shows the shared 2px teal focus outline at a 2px offset and
@@ -70,8 +77,8 @@ unresolved until the footer slice.
 - **Reuse:** `Chip` and `FeatureRow` do not appear in either frame, so they are not used; the
   sections reuse the primitives the design actually needs. The two new primitives are
   limited to `ExperienceContribution` and `DegreeRow`. The shared 1px seam and top fade are
-  `.section-seam` and `.section-fade`; no visual rule is duplicated between the two new
-  sections.
+  `.section-seam` and `.section-fade`; the seam is constrained to the card width in these
+  sections, and no visual rule is duplicated between them.
 - **Anchors:** `#experience` and `#education` are the only anchors added. The additional
   `id`s (`experience-role`, `experience-contributions-label`, and the institution titles) are
   `aria-labelledby` references, not navigation targets.
@@ -80,8 +87,8 @@ unresolved until the footer slice.
   the program certificates linked from the design; the Google Drive link opens the Misión TIC
   credential.
 - **Earlier sections:** cropping each after capture to the before height and comparing with a
-  2% colour tolerance gives 0.067% changed pixels at 1440, 0.095% at 768, 0.115% at 390, and
-  0.108% at 375. The differences are anti-aliasing and WebP encoding at text edges; there is
+  2% colour tolerance gives 0.066% changed pixels at 1440, 0.099% at 768, 0.113% at 390, and
+  0.106% at 375. The differences are anti-aliasing and WebP encoding at text edges; there is
   no layout change above the new sections.
 
 ## Verification
@@ -109,6 +116,6 @@ generating static routes
   ├─ /index.html (+18ms)
 ✓ Completed in 27ms.
 
-1 page(s) built in 467ms.
+1 page(s) built in 381ms.
 Complete!
 ```
