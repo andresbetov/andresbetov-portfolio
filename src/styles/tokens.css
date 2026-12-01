@@ -142,6 +142,7 @@
     transparent
   );
   --color-beyond-dot: var(--color-amber-400);
+  --color-beyond-action-ink: var(--color-navy-700);
   --color-beyond-action-start: var(--color-amber-300);
   --color-beyond-action-end: var(--color-amber-500);
   --color-border-beyond-action: color-mix(

@@ -45,7 +45,7 @@ plus 320 and 374 for the sub-375 button-label guard. The before images are the
 - **Tablet title:** the 38px line measures 601px in the 590px content box, so the title block is allowed to use the card's 686px inner width. It stays centered and the extra 11px sits in the 48px side padding; the frame's 582px line is not reproducible with this font build without dropping below the frame's 38px.
 - **Card surface:** `#17254d` → `#0e1834` vertical gradient, `#22305e` 1px border, 28px radius, `0 18px 40px -12px` 35% shadow. The two ambient glows are 420×260 at `759,59` (amber 10%) and 520×300 at `-141,-161` (amber 6%), both blurred 60px and clipped by the card.
 - **Stack:** two 100px rounded layers behind the card, inset 24/48px desktop, 28/56px tablet, and 14/28px mobile, extending 18px and 36px below the card. They are anchored to the card bottom so the mobile card's extra height moves them together. The card is `z-index` 2, the near layer 1, and the far layer 0, and the near layer uses an opaque surface and border, so the farther layer cannot read through it. Figma's sibling order and 80%/45% alpha put the far layer over and through the near one; the owner asked for that to be corrected. The visible slivers and insets are unchanged.
-- **Button:** 316×66, left padding 32, right padding 8, block padding 8, 48px dark arrow badge, 22px gap, 17/22 Geist Medium label, `#ffd175` → `#ffa838` gradient, `rgba(255,235,191,0.7)` border, and a `0 8px 16px` 45% amber drop shadow.
+- **Button:** 316×66, left padding 32, right padding 8, block padding 8, 48px navy arrow badge, 22px gap, 17/22 Geist Medium label, `#ffd175` → `#ffa838` gradient, `rgba(255,235,191,0.7)` border, and a `0 8px 16px` 45% amber drop shadow. The label and badge use `--color-beyond-action-ink` (`navy/700`, `#22305e`) instead of the page black, at the owner's request; the contrast on the gold remains AA.
 - **Spacing:** the CTA's own margins are 24/56px desktop, 48/16px tablet, and 32/0px mobile. Combined with the unchanged S&P bottom padding (96/40/40) and Projects bottom padding (40), the Figma 120/88/72px and 96/56/40px gaps are reproduced without changing the S&P or Projects spacing.
 - **Earlier sections:** no layout or structure changed above the CTA. Cropping at the last S&P card bottom (5030/6816/9452/9572) and comparing at a 2% channel threshold changes 0.12%, 0.22%, 0.18%, and 0.22% of pixels; at 5% it changes 0.07%, 0.09%, 0.13%, and 0.14%. The differences are anti-aliasing and WebP encoding at text and diagram edges, with no structural or offset difference.
 - **Console:** empty at 1440, 768, and 390 after reload and full scroll.
@@ -75,8 +75,8 @@ All matched files use Prettier code style!
 > andresbetov-portfolio@0.0.0 check
 > astro check
 
-17:48:08 [types] Generated 52ms
-17:48:08 [check] Getting diagnostics for Astro files in /home/andres/Projects/andresbetov-portfolio...
+17:51:50 [types] Generated 40ms
+17:51:50 [check] Getting diagnostics for Astro files in /home/andres/Projects/andresbetov-portfolio...
 Result (51 files):
 - 0 errors
 - 0 warnings
@@ -86,22 +86,22 @@ Result (51 files):
 > andresbetov-portfolio@0.0.0 build
 > astro build
 
-17:48:11 [types] Generated 54ms
-17:48:11 [build] output: "static"
-17:48:11 [build] mode: "static"
-17:48:11 [build] directory: /home/andres/Projects/andresbetov-portfolio/dist/
-17:48:11 [build] Collecting build info...
-17:48:11 [build] ✓ Completed in 70ms.
-17:48:11 [build] Building static entrypoints...
-17:48:11 [vite] ✓ built in 264ms
-17:48:11 [vite] ✓ built in 25ms
-17:48:11 [build] Rearranging server assets...
+17:51:53 [types] Generated 49ms
+17:51:53 [build] output: "static"
+17:51:53 [build] mode: "static"
+17:51:53 [build] directory: /home/andres/Projects/andresbetov-portfolio/dist/
+17:51:53 [build] Collecting build info...
+17:51:53 [build] ✓ Completed in 63ms.
+17:51:53 [build] Building static entrypoints...
+17:51:53 [vite] ✓ built in 213ms
+17:51:53 [vite] ✓ built in 29ms
+17:51:53 [build] Rearranging server assets...
 
  generating static routes
-17:48:11   ├─ /index.html (+19ms)
-17:48:11 ✓ Completed in 27ms.
+17:51:53   ├─ /index.html (+22ms)
+17:51:53 ✓ Completed in 31ms.
 
-17:48:11 [build] ✓ Completed in 377ms.
-17:48:11 [build] 1 page(s) built in 453ms
-17:48:11 [build] Complete!
+17:51:53 [build] ✓ Completed in 331ms.
+17:51:53 [build] 1 page(s) built in 400ms
+17:51:53 [build] Complete!
 ```
