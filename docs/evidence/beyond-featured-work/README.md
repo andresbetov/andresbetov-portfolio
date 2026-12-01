@@ -53,7 +53,6 @@ plus 320 and 374 for the sub-375 button-label guard. The before images are the
 ## Verification
 
 ```text
-
 > andresbetov-portfolio@0.0.0 verify
 > npm run format:check && npm run lint && npm run stylelint && npm run check && npm run build
 
@@ -75,8 +74,8 @@ All matched files use Prettier code style!
 > andresbetov-portfolio@0.0.0 check
 > astro check
 
-17:24:27 [types] Generated 41ms
-17:24:27 [check] Getting diagnostics for Astro files in /home/andres/Projects/andresbetov-portfolio...
+17:33:37 [types] Generated 47ms
+17:33:37 [check] Getting diagnostics for Astro files in /home/andres/Projects/andresbetov-portfolio...
 Result (51 files):
 - 0 errors
 - 0 warnings
@@ -86,22 +85,22 @@ Result (51 files):
 > andresbetov-portfolio@0.0.0 build
 > astro build
 
-17:24:30 [types] Generated 50ms
-17:24:30 [build] output: "static"
-17:24:30 [build] mode: "static"
-17:24:30 [build] directory: /home/andres/Projects/andresbetov-portfolio/dist/
-17:24:30 [build] Collecting build info...
-17:24:30 [build] ✓ Completed in 66ms.
-17:24:30 [build] Building static entrypoints...
-17:24:30 [vite] ✓ built in 223ms
-17:24:30 [vite] ✓ built in 21ms
-17:24:30 [build] Rearranging server assets...
+17:33:40 [types] Generated 47ms
+17:33:40 [build] output: "static"
+17:33:40 [build] mode: "static"
+17:33:40 [build] directory: /home/andres/Projects/andresbetov-portfolio/dist/
+17:33:40 [build] Collecting build info...
+17:33:40 [build] ✓ Completed in 63ms.
+17:33:40 [build] Building static entrypoints...
+17:33:40 [vite] ✓ built in 230ms
+17:33:40 [vite] ✓ built in 21ms
+17:33:40 [build] Rearranging server assets...
 
  generating static routes
-17:24:30   ├─ /index.html (+17ms)
-17:24:30 ✓ Completed in 27ms.
+17:33:40   ├─ /index.html (+17ms)
+17:33:40 ✓ Completed in 25ms.
 
-17:24:30 [build] ✓ Completed in 329ms.
-17:24:30 [build] 1 page(s) built in 401ms
-17:24:30 [build] Complete!
+17:33:40 [build] ✓ Completed in 335ms.
+17:33:40 [build] 1 page(s) built in 405ms
+17:33:40 [build] Complete!
 ```

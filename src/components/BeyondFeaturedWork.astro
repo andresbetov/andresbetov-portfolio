@@ -52,6 +52,12 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
   }
 
   .beyond-stack {
+    --beyond-layer-height: 6.25rem;
+    --beyond-layer-near-offset: 7.625rem;
+    --beyond-layer-far-offset: 6.5rem;
+    --beyond-layer-near-inset: 1.5rem;
+    --beyond-layer-far-inset: 3rem;
+
     position: relative;
     padding-block-end: var(--space-40);
   }
@@ -59,24 +65,24 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
   .beyond-layer {
     position: absolute;
     z-index: 0;
-    block-size: 6.25rem;
+    block-size: var(--beyond-layer-height);
     border: 1px solid;
     border-radius: var(--radius-xl);
     pointer-events: none;
   }
 
   .beyond-layer-near {
-    inset-block-start: calc(100% - 7.625rem);
-    inset-inline: 1.5rem;
-    border-color: var(--color-border-cta-stack);
-    background-color: var(--color-surface-cta-stack);
+    inset-block-start: calc(100% - var(--beyond-layer-near-offset));
+    inset-inline: var(--beyond-layer-near-inset);
+    border-color: var(--color-border-beyond-stack);
+    background-color: var(--color-surface-beyond-stack);
   }
 
   .beyond-layer-far {
-    inset-block-start: calc(100% - 6.5rem);
-    inset-inline: 3rem;
-    border-color: var(--color-border-cta-stack-soft);
-    background-color: var(--color-surface-cta-stack-soft);
+    inset-block-start: calc(100% - var(--beyond-layer-far-offset));
+    inset-inline: var(--beyond-layer-far-inset);
+    border-color: var(--color-border-beyond-stack-soft);
+    background-color: var(--color-surface-beyond-stack-soft);
   }
 
   :global(.card.beyond-card) {
@@ -89,8 +95,8 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     border-radius: var(--radius-xl);
     background-image: linear-gradient(
       180deg,
-      var(--color-surface-cta-start) 0%,
-      var(--color-surface-cta-end) 100%
+      var(--color-surface-beyond-start) 0%,
+      var(--color-surface-beyond-end) 100%
     );
     box-shadow: var(--shadow-card);
   }
@@ -108,7 +114,7 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     inset-inline-start: -8.8125rem;
     inline-size: 32.5rem;
     block-size: 18.75rem;
-    background-color: var(--color-glow-cta-soft);
+    background-color: var(--color-glow-beyond-soft);
   }
 
   .beyond-glow-end {
@@ -116,7 +122,7 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     inset-inline-start: 47.4375rem;
     inline-size: 26.25rem;
     block-size: 16.25rem;
-    background-color: var(--color-glow-cta);
+    background-color: var(--color-glow-beyond);
   }
 
   .beyond-particles {
@@ -156,7 +162,7 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     block-size: 0.375rem;
     flex-shrink: 0;
     border-radius: 50%;
-    background-color: var(--color-cta-dot);
+    background-color: var(--color-beyond-dot);
   }
 
   .beyond-title {
@@ -164,23 +170,23 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     margin: 0;
     color: var(--color-text-primary);
     font-family: var(--font-display);
-    font-size: var(--type-cta-title-size);
+    font-size: var(--type-beyond-title-size);
     font-variation-settings:
       "opsz" 14,
       "wdth" 100;
     font-weight: var(--weight-semibold);
     inline-size: max-content;
-    letter-spacing: var(--type-cta-title-tracking);
-    line-height: var(--type-cta-title-line-height);
+    letter-spacing: var(--type-beyond-title-tracking);
+    line-height: var(--type-beyond-title-line-height);
   }
 
   .beyond-description {
     margin: 0;
     color: var(--color-text-secondary);
     font-family: var(--font-body);
-    font-size: var(--type-cta-body-size);
+    font-size: var(--type-beyond-body-size);
     font-weight: var(--weight-regular);
-    line-height: var(--type-cta-body-line-height);
+    line-height: var(--type-beyond-body-line-height);
   }
 
   .beyond-spacer {
@@ -193,15 +199,15 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     inline-size: 19.75rem;
     align-items: center;
     padding: var(--space-8) var(--space-8) var(--space-8) var(--space-32);
-    border: 1px solid var(--color-border-action-accent);
+    border: 1px solid var(--color-border-beyond-action);
     border-radius: var(--radius-full);
     background-image: linear-gradient(
       180deg,
-      var(--color-action-accent-start) 0%,
-      var(--color-action-accent-end) 100%
+      var(--color-beyond-action-start) 0%,
+      var(--color-beyond-action-end) 100%
     );
     color: var(--color-text-on-light);
-    filter: drop-shadow(0 0.5rem 1rem var(--color-glow-action-accent));
+    filter: drop-shadow(0 0.5rem 1rem var(--color-glow-beyond-action));
     gap: 1.375rem;
   }
 
@@ -209,9 +215,9 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     min-inline-size: 0;
     flex: 1;
     font-family: var(--font-body);
-    font-size: var(--type-cta-label-size);
+    font-size: var(--type-beyond-label-size);
     font-weight: var(--weight-medium);
-    line-height: var(--type-cta-label-line-height);
+    line-height: var(--type-beyond-label-line-height);
     text-align: start;
     white-space: nowrap;
   }
@@ -240,12 +246,9 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
       max-inline-size: calc(100% + var(--space-48) * 2);
     }
 
-    .beyond-layer-near {
-      inset-inline: 1.75rem;
-    }
-
-    .beyond-layer-far {
-      inset-inline: 3.5rem;
+    .beyond-stack {
+      --beyond-layer-near-inset: 1.75rem;
+      --beyond-layer-far-inset: 3.5rem;
     }
   }
 
@@ -265,12 +268,9 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
         "wdth" 96;
     }
 
-    .beyond-layer-near {
-      inset-inline: 0.875rem;
-    }
-
-    .beyond-layer-far {
-      inset-inline: 1.75rem;
+    .beyond-stack {
+      --beyond-layer-near-inset: 0.875rem;
+      --beyond-layer-far-inset: 1.75rem;
     }
 
     .beyond-action {

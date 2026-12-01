@@ -116,44 +116,48 @@
   --color-glow-stack-data: rgb(255 184 77 / 85%);
   --color-glow-stack-fault: rgb(255 123 142 / 85%);
 
-  /* Featured work CTA */
-  --color-surface-cta-start: var(--color-navy-750);
-  --color-surface-cta-end: var(--color-navy-920);
-  --color-surface-cta-stack: color-mix(
+  /* Beyond the featured work */
+  --color-surface-beyond-start: var(--color-navy-750);
+  --color-surface-beyond-end: var(--color-navy-920);
+  --color-surface-beyond-stack: color-mix(
     in srgb,
     var(--color-surface-1) 80%,
     transparent
   );
-  --color-surface-cta-stack-soft: color-mix(
+  --color-surface-beyond-stack-soft: color-mix(
     in srgb,
     var(--color-surface-1) 45%,
     transparent
   );
-  --color-border-cta-stack: color-mix(
+  --color-border-beyond-stack: color-mix(
     in srgb,
     var(--color-border-subtle) 80%,
     transparent
   );
-  --color-border-cta-stack-soft: color-mix(
+  --color-border-beyond-stack-soft: color-mix(
     in srgb,
     var(--color-border-subtle) 45%,
     transparent
   );
-  --color-glow-cta: color-mix(in srgb, var(--color-amber-400) 10%, transparent);
-  --color-glow-cta-soft: color-mix(
+  --color-glow-beyond: color-mix(
+    in srgb,
+    var(--color-amber-400) 10%,
+    transparent
+  );
+  --color-glow-beyond-soft: color-mix(
     in srgb,
     var(--color-amber-400) 6%,
     transparent
   );
-  --color-cta-dot: var(--color-amber-400);
-  --color-action-accent-start: var(--color-amber-300);
-  --color-action-accent-end: var(--color-amber-500);
-  --color-border-action-accent: color-mix(
+  --color-beyond-dot: var(--color-amber-400);
+  --color-beyond-action-start: var(--color-amber-300);
+  --color-beyond-action-end: var(--color-amber-500);
+  --color-border-beyond-action: color-mix(
     in srgb,
     var(--color-cream-100) 70%,
     transparent
   );
-  --color-glow-action-accent: color-mix(
+  --color-glow-beyond-action: color-mix(
     in srgb,
     var(--color-amber-400) 45%,
     transparent
@@ -235,9 +239,9 @@
   --type-display-m-size: 2.125rem;
   --type-display-m-line-height: 2.375rem;
   --type-display-m-tracking: -0.025em;
-  --type-cta-title-size: 2.5rem;
-  --type-cta-title-line-height: 3rem;
-  --type-cta-title-tracking: -0.02em;
+  --type-beyond-title-size: 2.5rem;
+  --type-beyond-title-line-height: 3rem;
+  --type-beyond-title-tracking: -0.02em;
   --type-heading-l-size: 1.5rem;
   --type-heading-l-line-height: 1.75rem;
   --type-heading-l-tracking: -0.02em;
@@ -254,8 +258,8 @@
   --type-body-caption-line-height: 1.0625rem;
   --type-body-s-size: 0.75rem;
   --type-body-s-line-height: 1rem;
-  --type-cta-body-size: 1rem;
-  --type-cta-body-line-height: 1.3125rem;
+  --type-beyond-body-size: 1rem;
+  --type-beyond-body-line-height: 1.3125rem;
 
   /* Label */
   --type-label-m-size: 0.875rem;
@@ -265,8 +269,8 @@
   --type-label-caps-tracking: 0.08em;
   --type-label-s-size: 0.75rem;
   --type-label-s-line-height: 1rem;
-  --type-cta-label-size: 1.0625rem;
-  --type-cta-label-line-height: 1.375rem;
+  --type-beyond-label-size: 1.0625rem;
+  --type-beyond-label-line-height: 1.375rem;
 
   /* Code */
   --type-code-m-size: 0.8125rem;
@@ -355,8 +359,8 @@
   :root {
     --type-section-size: 4rem;
     --type-section-line-height: 4rem;
-    --type-cta-title-size: 2.375rem;
-    --type-cta-title-line-height: 2.875rem;
+    --type-beyond-title-size: 2.375rem;
+    --type-beyond-title-line-height: 2.875rem;
   }
 }
 
