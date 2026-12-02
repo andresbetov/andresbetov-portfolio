@@ -31,7 +31,9 @@ import { projectsSection } from "../data/projects";
 
   /*
    * Figma Background "Glow – ambient". A blue light behind the masked grid at
-   * the right edge, below the grid lines, particles, and content.
+   * the right edge, below the grid lines, particles, and content. The radial
+   * falloff and blur match the S&P 500 section glow so both have the same
+   * visibility.
    */
   .projects-glow {
     position: absolute;
@@ -45,8 +47,12 @@ import { projectsSection } from "../data/projects";
     inline-size: 40rem;
     block-size: 28.75rem;
     border-radius: 50%;
-    background-color: var(--color-glow-ambient);
-    filter: blur(6rem);
+    background-image: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-tier-edge) 16%, transparent) 0%,
+      transparent 70%
+    );
+    filter: blur(4rem);
   }
 
   /*
