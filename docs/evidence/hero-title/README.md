@@ -8,10 +8,9 @@ and the footer contact title are unchanged.
 
 Captures use production builds served statically: the before build is
 `82bbcbf` (the mobile section-title fit, with the hero mobile title at its old
-72px clamp); the after build is the hero mobile fit. Widths are 320, 375, 390,
-430, 600, 767, 768, 1024, 1199, 1200, 1360, 1440, and 1920. The page was
-reloaded between captures. The dev server measurements match the production
-build.
+72px clamp); the after build is `5650f6c` (the hero mobile fit). Widths are
+320, 375, 390, 430, 600, 767, 768, 1024, 1199, 1200, 1280, 1360, 1440, and 1920. The page was reloaded between captures. The dev server measurements
+match the production build.
 
 This hero slice uses `docs/evidence/hero-title/`. The section-title slices
 remain in `docs/evidence/section-titles*/`; the footer-anchors README points to
@@ -124,8 +123,13 @@ applies below 768 and does not touch the orbit or the tablet/desktop sizes.
 - No token changes and no nowrap/display additions: the two spans are already
   block lines, and the fit keeps the widest one inside the shell.
 - The previous mobile size was a viewport clamp capped at 4.5rem; it underfilled
-  larger phones and clipped the widest glyph on narrow ones. The fit replaces
-  it only below 768.
+  larger phones and extended the widest glyph into the 20px side gutter on
+  narrow ones. The fit replaces it only below 768 and follows the same
+  content-shell limit as the section-title work, which is why 320/375/390 are
+  1-2px smaller than the old overflowing clamp.
+- The guard is 0.67-1.77px. Measurements are Chromium; the font is preloaded,
+  and `.hero { overflow: clip }` remains the viewport backstop if a fallback
+  font is briefly wider.
 
 ## Verification
 
