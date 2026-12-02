@@ -177,43 +177,13 @@ import { navigation } from "../data/navigation";
       }
     });
   }
-
-  if (header) {
-    let scrollFrame = 0;
-
-    const syncHeaderBackground = () => {
-      scrollFrame = 0;
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
-    };
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (scrollFrame) {
-          return;
-        }
-
-        scrollFrame = requestAnimationFrame(syncHeaderBackground);
-      },
-      { passive: true },
-    );
-
-    syncHeaderBackground();
-  }
 </script>
 
 <style>
   .site-header {
-    position: sticky;
+    position: relative;
     z-index: var(--z-header);
-    top: 0;
     padding-block-start: var(--header-top);
-    background-color: transparent;
-    transition: background-color 180ms ease;
-  }
-
-  .site-header.is-scrolled {
-    background-color: var(--color-bg-base);
   }
 
   .site-nav {
