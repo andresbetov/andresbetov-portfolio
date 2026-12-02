@@ -1,8 +1,8 @@
 ---
 // Decorative atmosphere shared by the shell. Glow positions and blur come from
 // the Hero Glows frame (desktop 394:232, tablet 515:3, mobile 515:271). The
-// glows stay on the 1440px composition; the particle field is full-bleed and
-// continues into the Featured area so there is no fixed-canvas edge.
+// glows stay on the 1440px composition; the particle field follows the same
+// composition width and tiles vertically into the Featured area.
 ---
 
 <div class="page-atmosphere" aria-hidden="true">
@@ -48,16 +48,18 @@
     transform: translateX(-50%);
   }
 
-  /* Full-bleed particle field. The 1440px image repeats on wider viewports,
-     so the field does not stop at the canvas edge. */
+  /* Particle field bounded to the 1440px page composition. It only repeats
+     vertically, so zooming out does not paint stars past the composition. */
   .page-atmosphere-particles {
     position: absolute;
     inset-block-start: 0;
     inset-inline: 0;
+    inline-size: min(90rem, 100%);
     block-size: var(--atmosphere-particles-height);
+    margin-inline: auto;
     background-image: url("/images/hero-particles.svg");
     background-position: top center;
-    background-repeat: repeat;
+    background-repeat: repeat-y;
     background-size: 90rem 56.25rem;
   }
 
