@@ -117,3 +117,10 @@ Result (49 files):
 16:39:19 [build] 1 page(s) built in 385ms
 16:39:19 [build] Complete!
 ```
+
+## Later evidence
+
+The desktop section-title sizing change on `feature/visual-adjustments` stores
+its captures and checks in
+[`docs/evidence/section-titles/`](../section-titles/README.md), so this folder's
+Footer and anchor captures remain the baseline for the earlier slice.
