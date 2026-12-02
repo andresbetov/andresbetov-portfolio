@@ -9,7 +9,7 @@ import { projectsSection } from "../data/projects";
 
 <section class="projects" id="projects" aria-labelledby="projects-title">
   <span class="projects-glow projects-glow-ambient" aria-hidden="true"></span>
-  <div class="section-grid" aria-hidden="true"></div>
+  <div class="section-grid projects-grid" aria-hidden="true"></div>
   <span class="projects-particles" aria-hidden="true"></span>
 
   <div class="projects-content shell-container">
@@ -53,6 +53,31 @@ import { projectsSection } from "../data/projects";
       transparent 70%
     );
     filter: blur(4rem);
+  }
+
+  /*
+   * Keep the grid mask centered on the glow and make the grid pattern track
+   * the page center when the viewport widens. The background is offset by
+   * half a cell so a cell center lands on the glow center.
+   */
+  @media (width >= 1200px) {
+    .projects-grid {
+      --grid-mask-x: calc(50% + 28.75rem);
+
+      background-position: calc(50% + 25.75rem) 40.75rem;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .projects-grid {
+      background-position: calc(100% - 13rem) 34.5rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .projects-grid {
+      background-position: calc(100% - 5rem) 28.75rem;
+    }
   }
 
   /*
