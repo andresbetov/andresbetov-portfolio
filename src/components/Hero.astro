@@ -35,14 +35,6 @@ import { hero } from "../data/hero";
   </div>
 
   <HeroOrbit />
-
-  <div class="hero-scroll shell-container">
-    <span class="hero-scroll-node" aria-hidden="true">
-      <img src="/icons/hero/scroll-node.svg" width="27" height="27" alt="" />
-    </span>
-    <span class="hero-scroll-rule" aria-hidden="true"></span>
-    <span class="hero-scroll-meta type-code-caps-m">{hero.scrollCue}</span>
-  </div>
 </section>
 
 <style>
@@ -150,45 +142,6 @@ import { hero } from "../data/hero";
     line-height: 1.75rem;
   }
 
-  .hero-scroll {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    margin-block-start: 2.5rem;
-    gap: var(--space-16);
-  }
-
-  .hero-scroll-node {
-    position: relative;
-    display: inline-flex;
-    inline-size: 0.4375rem;
-    block-size: 0.4375rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-scroll-node img {
-    max-inline-size: none;
-  }
-
-  .hero-scroll-rule {
-    flex: 1;
-    block-size: 1px;
-    background-image: linear-gradient(
-      90deg,
-      var(--color-line-amber) 0%,
-      var(--color-line-ink-mid) 35%,
-      var(--color-line-ink-end) 100%
-    );
-  }
-
-  .hero-scroll-meta {
-    color: var(--color-text-secondary);
-    white-space: pre;
-  }
-
   @media (width < 352px) {
     .hero-role {
       white-space: normal;
@@ -228,10 +181,6 @@ import { hero } from "../data/hero";
     .hero-statement {
       font-size: 1.125rem;
     }
-
-    .hero-scroll {
-      margin-block-start: 3.5rem;
-    }
   }
 
   @media (width >= 1200px) {
@@ -253,10 +202,6 @@ import { hero } from "../data/hero";
 
     .hero-statement {
       max-inline-size: 40rem;
-    }
-
-    .hero-scroll {
-      margin-block-start: 2.75rem;
     }
   }
 </style>

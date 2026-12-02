@@ -15,7 +15,6 @@ export const hero = {
   role: "Backend Software Engineer",
   statement:
     "I build backend systems and computational tools for complex problems, with a focus on clear architecture, explicit constraints, and rigorous validation.",
-  scrollCue: "SCROLL ↓  01 SELECTED WORK",
 } as const;
 
 export const orbit = {
