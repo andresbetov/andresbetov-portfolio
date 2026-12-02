@@ -130,14 +130,15 @@ const titleStart = titleParts.join(" ");
     margin-block-start: 1.5rem;
   }
 
-  @media (width >= 1200px) {
+  @media (width >= 768px) {
     .section-opener:not(.section-opener-contact) {
       container-type: inline-size;
     }
 
-    /* The widest title measures 9.9373em at wdth 88; 9.95 leaves about
-       1.5px at the 1200px shell so all three titles keep one line and the
-       widest ends at the content edge. The contact opener is excluded:
+    /* The widest title measures 9.9373em at wdth 88; 9.95 leaves a
+       1.0-1.5px guard across the 688-1200px content shells, so the same
+       rule covers tablet and desktop: all three titles keep one line and
+       the widest ends at the content edge. The contact opener is excluded:
        it keeps its own multi-line sizing. */
     .section-opener:not(.section-opener-contact) .section-opener-title {
       font-size: calc(100cqi / 9.95);
