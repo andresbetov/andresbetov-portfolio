@@ -39,9 +39,18 @@ import { hero } from "../data/hero";
 
 <style>
   .hero {
+    --hero-block-space: 5rem;
+    --hero-top-space: calc(
+      var(--hero-block-space) - var(--header-gap) - var(--header-rule-height)
+    );
+
     position: relative;
     overflow: clip;
-    padding-block: 5rem;
+
+    /* The header keeps a 12px gap plus its 1px rule below the nav row. Take
+       that out of the top padding so the nav row and the Projects seam sit
+       the same distance from the hero content. */
+    padding-block: var(--hero-top-space) var(--hero-block-space);
   }
 
   .hero-content {
@@ -165,7 +174,7 @@ import { hero } from "../data/hero";
 
   @media (width >= 768px) {
     .hero {
-      padding-block: 6rem;
+      --hero-block-space: 6rem;
     }
 
     .hero-content {
@@ -187,7 +196,7 @@ import { hero } from "../data/hero";
 
   @media (width >= 1200px) {
     .hero {
-      padding-block: 7.5rem;
+      --hero-block-space: 7.5rem;
     }
 
     .hero-name {
