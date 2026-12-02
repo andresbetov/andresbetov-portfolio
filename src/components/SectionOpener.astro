@@ -131,10 +131,16 @@ const titleStart = titleParts.join(" ");
   }
 
   @media (width >= 1200px) {
-    .section-opener-title {
-      /* The 1440px frame is 10.1em wide; keep the title on one line as the
-         viewport narrows before the 1200px desktop layout. */
-      font-size: min(var(--type-section-size), calc((100vw - 15rem) / 10.1));
+    .section-opener:not(.section-opener-contact) {
+      container-type: inline-size;
+    }
+
+    /* The widest title measures 9.9373em at wdth 88; 9.95 leaves about
+       1.5px at the 1200px shell so all three titles keep one line and the
+       widest ends at the content edge. The contact opener is excluded:
+       it keeps its own multi-line sizing. */
+    .section-opener:not(.section-opener-contact) .section-opener-title {
+      font-size: calc(100cqi / 9.95);
       line-height: 1;
     }
   }
