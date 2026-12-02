@@ -126,5 +126,6 @@ captures and checks in
 [`docs/evidence/section-titles-tablet/`](../section-titles-tablet/README.md)
 (tablet), and
 [`docs/evidence/section-titles-mobile/`](../section-titles-mobile/README.md)
-(mobile), so this folder's Footer and anchor captures remain the baseline for
-the earlier slice.
+(mobile). The mobile hero-title slice lives in
+[`docs/evidence/hero-title/`](../hero-title/README.md). This folder's Footer and
+anchor captures remain the baseline for the earlier slice.

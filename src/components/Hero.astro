@@ -196,8 +196,15 @@ import { hero } from "../data/hero";
   }
 
   @media (width <= 767.98px) {
-    /* Match the 353px mobile name block in node 515:402. */
+    .hero-content {
+      container-type: inline-size;
+    }
+
+    /* BERMÚDEZ is 4.9075em at wdth 93; 4.92 leaves a sub-pixel to ~2px
+       guard so the widest line fills the phone shell. The tablet/desktop
+       hero sizes above are unchanged. */
     .hero-name {
+      font-size: calc(100cqi / 4.92);
       font-variation-settings:
         "opsz" 14,
         "wdth" 93;
