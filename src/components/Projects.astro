@@ -10,7 +10,6 @@ import { projectsSection } from "../data/projects";
 <section class="projects" id="projects" aria-labelledby="projects-title">
   <span class="projects-glow projects-glow-ambient" aria-hidden="true"></span>
   <div class="section-grid projects-grid" aria-hidden="true"></div>
-  <span class="projects-particles" aria-hidden="true"></span>
 
   <div class="projects-content shell-container">
     <SectionOpener
@@ -84,30 +83,6 @@ import { projectsSection } from "../data/projects";
     }
   }
 
-  /*
-   * The Featured area continues the Hero's full-bleed particle field with the
-   * Figma continuation layers. They fade in from the top so the Hero field and
-   * the section field cross over without a hard horizontal edge.
-   */
-  .projects-particles {
-    position: absolute;
-    z-index: 2;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 18.75rem;
-    background-image: url("/images/projects-particles-1440.svg");
-    background-position: top center;
-    background-repeat: repeat-x;
-    background-size: 90rem 18.75rem;
-    mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      var(--color-mask) 30%,
-      var(--color-mask) 100%
-    );
-    pointer-events: none;
-  }
-
   .projects-content {
     position: relative;
     z-index: 3;
@@ -119,11 +94,6 @@ import { projectsSection } from "../data/projects";
       inset-inline-start: calc(100% - 27.5rem);
       inline-size: 35rem;
       block-size: 25rem;
-    }
-
-    .projects-particles {
-      background-image: url("/images/projects-particles-768.svg");
-      background-size: 48rem 18.75rem;
     }
   }
 
@@ -143,11 +113,6 @@ import { projectsSection } from "../data/projects";
       inset-inline-start: calc(100% - 15.625rem);
       inline-size: 26.25rem;
       block-size: 20rem;
-    }
-
-    .projects-particles {
-      background-image: url("/images/projects-particles-390.svg");
-      background-size: 24.375rem 18.75rem;
     }
   }
 </style>
