@@ -11,7 +11,12 @@ import { experience, experienceSection } from "../data/experience";
   <div class="section-grid experience-grid" aria-hidden="true"></div>
 
   <div class="experience-content shell-container">
-    <SectionOpener id="experience" {...experienceSection} balanced />
+    <SectionOpener
+      id="experience"
+      indicatorId="02-experience"
+      {...experienceSection}
+      balanced
+    />
 
     <Card class="experience-card" labelledby="experience-role">
       <span

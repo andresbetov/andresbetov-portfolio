@@ -115,8 +115,9 @@ A code change is ready for review when:
    screenshots.
 5. A fresh reviewer has checked it against the brief, or the change is trivial.
 
-`#projects` resolves to the Projects section; `#experience`, `#education`, and `#contact`
-resolve to their section-opener headings.
+`#01-projects`, `#02-experience`, `#03-education`, and `#04-contact` resolve to
+the section indicators. The section headings keep their own ids for
+`aria-labelledby`.
 
 ## Package compatibility notes
 

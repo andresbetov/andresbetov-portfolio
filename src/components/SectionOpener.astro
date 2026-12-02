@@ -1,6 +1,7 @@
 ---
 interface Props {
   id: string;
+  indicatorId: string;
   index: string;
   label: string;
   title: string;
@@ -11,6 +12,7 @@ interface Props {
 
 const {
   id,
+  indicatorId,
   index,
   label,
   title,
@@ -31,7 +33,11 @@ const titleStart = titleParts.join(" ");
     isContact && "section-opener-contact",
   ]}
 >
-  <p class="section-opener-eyebrow type-code-caps-m">
+  <p
+    class="section-opener-eyebrow type-code-caps-m"
+    id={indicatorId}
+    data-nav-focus-target
+  >
     <span class="section-opener-index">{index}</span>
     <span class="section-opener-dash" aria-hidden="true"></span>
     <span class="section-opener-label">{label}</span>

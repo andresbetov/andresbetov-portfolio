@@ -12,7 +12,12 @@ import { educationSection, institutions } from "../data/education";
   <span class="education-glow" aria-hidden="true"></span>
 
   <div class="education-content shell-container">
-    <SectionOpener id="education" {...educationSection} balanced />
+    <SectionOpener
+      id="education"
+      indicatorId="03-education"
+      {...educationSection}
+      balanced
+    />
 
     <div class="education-cards">
       {institutions.map((institution) => (

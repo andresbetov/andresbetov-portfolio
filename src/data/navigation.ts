@@ -5,8 +5,8 @@ export type NavItem = {
 };
 
 export const navigation: readonly NavItem[] = [
-  { index: "01", label: "Projects", href: "#projects" },
-  { index: "02", label: "Experience", href: "#experience" },
-  { index: "03", label: "Education", href: "#education" },
-  { index: "04", label: "Contact", href: "#contact" },
+  { index: "01", label: "Projects", href: "#01-projects" },
+  { index: "02", label: "Experience", href: "#02-experience" },
+  { index: "03", label: "Education", href: "#03-education" },
+  { index: "04", label: "Contact", href: "#04-contact" },
 ];
