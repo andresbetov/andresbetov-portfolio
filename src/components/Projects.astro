@@ -8,6 +8,7 @@ import { projectsSection } from "../data/projects";
 ---
 
 <section class="projects" id="projects" aria-labelledby="projects-title">
+  <span class="section-seam" aria-hidden="true"></span>
   <span class="projects-glow projects-glow-ambient" aria-hidden="true"></span>
   <div class="section-grid projects-grid" aria-hidden="true"></div>
 
@@ -29,7 +30,7 @@ import { projectsSection } from "../data/projects";
   .projects {
     position: relative;
     overflow: clip;
-    padding-block: 5rem 2.5rem;
+    padding-block: 3.4375rem 2.5rem;
   }
 
   /*
@@ -97,15 +98,15 @@ import { projectsSection } from "../data/projects";
     }
   }
 
-  @media (width >= 768px) and (width < 1280px) {
+  @media (width >= 768px) and (width < 1200px) {
     .projects {
-      padding-block-start: 3.5rem;
+      padding-block-start: 2.5938rem;
     }
   }
 
   @media (width <= 767.98px) {
     .projects {
-      padding-block-start: 2.5rem;
+      padding-block-start: 2.0625rem;
     }
 
     .projects-glow-ambient {
