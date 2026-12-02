@@ -122,7 +122,9 @@ Result (49 files):
 
 The section-title sizing changes on `feature/visual-adjustments` store their
 captures and checks in
-[`docs/evidence/section-titles/`](../section-titles/README.md) (desktop) and
+[`docs/evidence/section-titles/`](../section-titles/README.md) (desktop),
 [`docs/evidence/section-titles-tablet/`](../section-titles-tablet/README.md)
-(tablet), so this folder's Footer and anchor captures remain the baseline for
+(tablet), and
+[`docs/evidence/section-titles-mobile/`](../section-titles-mobile/README.md)
+(mobile), so this folder's Footer and anchor captures remain the baseline for
 the earlier slice.

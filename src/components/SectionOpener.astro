@@ -236,5 +236,18 @@ const titleStart = titleParts.join(" ");
     .section-opener-contact .section-opener-title {
       font-size: 2.75rem;
     }
+
+    .section-opener:not(.section-opener-contact) {
+      container-type: inline-size;
+    }
+
+    /* The widest mobile word (ENGINEERING) measures 5.6595em at wdth 88;
+       5.68 leaves about 1px at the 350px phone shell, so the first word fills
+       the line and the second word wraps to its own line. The contact opener
+       is excluded: it keeps its own multi-line sizing. */
+    .section-opener:not(.section-opener-contact) .section-opener-title {
+      font-size: calc(100cqi / 5.68);
+      line-height: 1;
+    }
   }
 </style>
