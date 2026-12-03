@@ -85,10 +85,11 @@ repository.
   `projects-particles-*.svg` assets should not be restored without a new
   decision.
 - The “Beyond the featured work” card particles are an inline SVG
-  (`src/assets/beyond-featured-work-particles.svg`) so each particle drifts on
-  its own timeline. The motion is decorative and clipped by the card; the
-  page-wide particle field stays static, and the global reduced-motion
-  override neutralizes the card drift.
+  (`src/assets/beyond-featured-work-particles.svg`). Each particle gets a
+  random path, duration, phase and direction at runtime so the field does not
+  move in groups. The motion is decorative, clipped by the card, and paused
+  while the card is off screen; the page-wide particle field stays static, and
+  the global reduced-motion override neutralizes the card drift.
 - Layer order: atmosphere `0`, main `1`, header `20`, skip link `100`.
   Decorative atmosphere and seams are `aria-hidden`.
 
