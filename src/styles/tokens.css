@@ -82,6 +82,11 @@
   --color-text-contribution-index: var(--color-teal-300);
   --color-text-contribution-label: var(--color-teal-500);
   --color-action-inverse: var(--color-ink-50);
+  --color-action-inverse-hover: color-mix(
+    in srgb,
+    var(--color-action-inverse) 90%,
+    var(--color-ink-250)
+  );
   --color-name-end: var(--color-periwinkle-300);
 
   /* Decorative material */

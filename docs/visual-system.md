@@ -74,7 +74,12 @@ repository.
 - Hero name sizes: `11.9375rem` desktop, `8.75rem` tablet, and
   `calc(100cqi / 4.92)` with `wdth 93` on mobile. The mobile fluid size is the
   only responsive title fit.
-- The orbit canvas is 1440 × 900px and is only shown at `≥ 1360px`.
+- The orbit canvas is 1440 × 900px, shown at `≥ 1360px`, and nudged 5px from
+  the header offset so its ring center aligns with the hero title center.
+- Hero actions hover: the inverse “View CV” button shifts to a cooler off-white
+  and moves its arrow 2px up-right; Contact and social buttons reuse the dark
+  link edge tint, faint surface fill and icon brightening. Footer actions are
+  unchanged.
 
 ## Section titles
 
