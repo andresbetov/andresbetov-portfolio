@@ -11,7 +11,7 @@ const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
 const yLabels = [...ticks].reverse();
 
 // The baseline rises first; the rows then illuminate in B → A → C order.
-const revealDelays: Record<string, number> = { B: 950, A: 1200, C: 1450 };
+const revealDelays: Record<string, number> = { B: 1300, A: 1700, C: 2100 };
 const revealSeries = series.map((item) => ({
   ...item,
   delay: revealDelays[item.key] ?? 0,
@@ -120,14 +120,14 @@ const revealSeries = series.map((item) => ({
     } else {
       const observer = new IntersectionObserver(
         ([entry]) => {
-          if (!entry?.isIntersecting || entry.intersectionRatio < 0.35) {
+          if (!entry?.isIntersecting || entry.intersectionRatio < 0.99) {
             return;
           }
 
           observer.disconnect();
           reveal();
         },
-        { threshold: 0.35 },
+        { threshold: 0.99 },
       );
 
       observer.observe(walk);
@@ -137,7 +137,7 @@ const revealSeries = series.map((item) => ({
 
 <style>
   .walk {
-    --baseline-duration: 0.65s;
+    --baseline-duration: 0.9s;
 
     display: flex;
     block-size: 100%;
@@ -254,7 +254,7 @@ const revealSeries = series.map((item) => ({
   }
 
   .walk.is-revealed .walk-delta {
-    animation: walk-delta-in 0.28s ease-out var(--baseline-duration) both;
+    animation: walk-delta-in 0.36s ease-out var(--baseline-duration) both;
   }
 
   @keyframes walk-delta-in {
@@ -287,7 +287,7 @@ const revealSeries = series.map((item) => ({
   }
 
   .walk.is-revealed .walk-bar {
-    animation: walk-bar-highlight 0.6s ease-out var(--reveal-delay, 0ms) both;
+    animation: walk-bar-highlight 0.75s ease-out var(--reveal-delay, 0ms) both;
   }
 
   .walk-bar::before {
@@ -391,7 +391,7 @@ const revealSeries = series.map((item) => ({
   }
 
   .walk.is-revealed .walk-legend-row {
-    animation: walk-row-reveal 0.6s ease-out var(--reveal-delay, 0ms) both;
+    animation: walk-row-reveal 0.75s ease-out var(--reveal-delay, 0ms) both;
   }
 
   .walk-row-blue {

@@ -146,9 +146,9 @@ repository.
 
 ## Portfolio evaluation reveal
 
-- The “Out-of-sample evaluation” chart plays once when it is at least 35%
-  visible. The bars, values, labels and note are already present; the chart is
-  never rebuilt.
+- The “Out-of-sample evaluation” chart plays once when the whole figure is
+  visible (99%), not as soon as it enters the viewport. The bars, values, labels
+  and note are already present; the chart is never rebuilt.
 - The dashed baseline starts at the plot floor and slides up to its value. When
   it arrives, the `Δ +0.046` label fades in.
 - The legend rows then illuminate in the order B → A → C. Each row's background
