@@ -139,6 +139,8 @@ repository.
 - Dark secondary link buttons (project resources and credential links) hover
   with a soft edge tint, a faint surface fill, a brighter leading icon and a
   2px up-right arrow shift. Footer actions remain unchanged.
+- The “Beyond the featured work” CTA lifts 2px on hover, strengthens its amber
+  glow, brightens its border and shifts the badge arrow 2px up-right.
 
 ## Portfolio evaluation reveal
 
