@@ -19,7 +19,7 @@ This is a static Astro portfolio. The shell, Hero, Elara, Portfolio Construction
 - CI deploys the verified artifact: development on `develop`, production on `main`. Deployment belongs to CI; use local deploy commands only for documented recovery.
 - Treat `dist/`, `.astro/`, `node_modules/`, and `.wrangler/` as generated. Edit their sources.
 - Shared agent instructions live in `AGENTS.md` and `docs/agents/`. `.opencode/` is personal and gitignored; put shared project configuration in a committed file.
-- Do not commit ad-hoc screenshots or `verify` logs. Attach them to the PR or CI artifact. `docs/evidence/` is a historical archive; durable visual decisions live in `docs/visual-system.md`.
+- Do not commit ad-hoc screenshots or `verify` logs. Attach them to the PR or CI artifact. Durable visual decisions live in `docs/visual-system.md`.
 
 ## Definition of done
 
@@ -73,4 +73,3 @@ Single-context: root `GLOSSARY.md`; ADRs live in `docs/adr/` when present. See `
 - `.github/workflows/ci-cd.yml` — CI/CD.
 - `docs/agents/` — issue tracker, domain docs, triage labels.
 - `docs/visual-system.md` — durable layout, spacing, anchor, atmosphere, and breakpoint decisions.
-- `docs/evidence/` — historical archive of earlier visual QA; do not add new files.

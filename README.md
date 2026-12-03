@@ -54,7 +54,6 @@ src/
 docs/
   visual-system.md      Durable visual decisions and responsive invariants
   agents/               Issue tracker, domain, and triage configuration
-  evidence/             Historical visual QA archive (read-only)
 ```
 
 Empty placeholder directories are intentionally not committed. `public/` contains the
@@ -100,8 +99,7 @@ subagents.
 `npm run verify` runs Prettier check, ESLint, Stylelint, Astro Check and the static build.
 The build only compiles the site; layout and responsive behavior are checked in a browser.
 Before/after screenshots and `verify` logs belong in the PR or CI artifact, not in the
-repository. Durable layout and responsive decisions live in `docs/visual-system.md`;
-`docs/evidence/` is a historical archive from earlier visual QA slices.
+repository. Durable layout and responsive decisions live in `docs/visual-system.md`.
 
 There is intentionally **no automated test suite** at this stage. Tests will be added only
 for concrete processes or flows where they provide real value — for example, content

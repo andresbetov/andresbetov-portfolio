@@ -1,8 +1,8 @@
 # Visual system
 
 Durable source of truth for layout, spacing, anchors, atmosphere, and
-responsive behavior. Measurements in `docs/evidence/` are historical snapshots;
-this file records the decisions that should survive future slices.
+responsive behavior. This file records the decisions that should survive future
+slices; historical screenshot archives are not versioned.
 
 Review screenshots and `verify` logs belong in the PR or CI artifact, not in the
 repository.
@@ -135,5 +135,4 @@ repository.
   every internal anchor target, the `mailto:` address, and the mobile menu.
 - Respect `prefers-reduced-motion`; the global override is intentional.
 - Attach before/after screenshots and `verify` logs to the PR or CI artifact.
-  Do not commit new files under `docs/evidence/`; that directory is a
-  historical archive. Record durable decisions here instead.
+  Do not commit them. Record durable decisions here instead.
