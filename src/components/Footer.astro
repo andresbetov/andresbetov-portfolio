@@ -519,7 +519,7 @@ const footerNavigation = navigation.filter(
       inset: 0;
       color: transparent;
       content: attr(data-text);
-      mask-position: -25% 50%;
+      mask-position: -70% 50%;
       mask-repeat: no-repeat;
       pointer-events: none;
       animation: footer-wordmark-sweep 8s linear infinite;
@@ -528,10 +528,10 @@ const footerNavigation = navigation.filter(
 
     .footer-wordmark::before {
       filter: blur(0.08em);
-      opacity: 0.8;
+      opacity: 0.65;
       /* stylelint-disable-next-line property-no-vendor-prefix */
       -webkit-text-stroke: 0.12em
-        color-mix(in srgb, var(--color-lilac-400) 35%, transparent);
+        color-mix(in srgb, var(--color-lilac-400) 30%, transparent);
       mask-image: radial-gradient(
         circle closest-side at center,
         white 0%,
@@ -543,8 +543,8 @@ const footerNavigation = navigation.filter(
 
     .footer-wordmark::after {
       filter: drop-shadow(
-        0 0 0.04em
-          color-mix(in srgb, var(--color-text-primary) 50%, transparent)
+        0 0 0.03em
+          color-mix(in srgb, var(--color-text-primary) 35%, transparent)
       );
       /* stylelint-disable-next-line property-no-vendor-prefix */
       -webkit-text-stroke: 1.2px
@@ -570,15 +570,15 @@ const footerNavigation = navigation.filter(
 
   @keyframes footer-wordmark-sweep {
     0% {
-      mask-position: -25% 50%;
+      mask-position: -70% 50%;
     }
 
     30% {
-      mask-position: 125% 50%;
+      mask-position: 170% 50%;
     }
 
     100% {
-      mask-position: 125% 50%;
+      mask-position: 170% 50%;
     }
   }
 
