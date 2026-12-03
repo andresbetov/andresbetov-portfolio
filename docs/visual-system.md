@@ -239,14 +239,13 @@ repository.
   blurred lilac stroke sits behind it as an outward halo. The fill is never
   shown.
 - The light is a radial spotlight, not a vertical band: the core uses a `3.6em`
-  mask and the halo a `4.8em` mask, both moving from `-70%` to `170%`. The
-  spotlight crosses the wordmark during the 2.4s travel, then rests fully
-  offscreen for 5.6s. The edge stays subtle while the halo blooms around the
-  contour.
-- The sweep starts once the wordmark is at least half visible and pauses when it
-  leaves the viewport. Without JavaScript the class is never added, so the
-  static outline remains. Reduced motion removes the animation; without mask
-  support the static outline remains.
+  mask and the halo a `4.8em` mask, both moving from `-70%` to `170%` in a
+  single 2.4s pass. It does not repeat or return. The edge stays subtle while
+  the halo blooms around the contour.
+- The sweep runs once when the whole wordmark is visible (99%), then the
+  observer disconnects and the effect never replays. Without JavaScript the
+  class is never added, so the static outline remains. Reduced motion removes
+  the animation; without mask support the static outline remains.
 
 ## QA and evidence policy
 
