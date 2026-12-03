@@ -98,6 +98,9 @@ const { variant = "hero" } = Astro.props;
     font-size: var(--type-label-m-size);
     font-weight: var(--weight-medium);
     line-height: var(--type-label-m-line-height);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
   }
 
   .action-button-primary {
@@ -120,6 +123,115 @@ const { variant = "hero" } = Astro.props;
     flex-shrink: 0;
   }
 
+  .action-button-icon {
+    transition: filter 160ms ease;
+  }
+
+  .action-button-arrow {
+    transition:
+      filter 160ms ease,
+      transform 160ms ease;
+  }
+
+  .social-button {
+    display: flex;
+    inline-size: 3rem;
+    block-size: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .social-button img {
+    transition: filter 160ms ease;
+  }
+
+  /* Hero actions share the dark-link hover language; the inverse button uses
+     a light surface shift instead of an edge tint. */
+  @media (hover: hover) {
+    .action-button-primary:hover {
+      background-color: var(--color-action-inverse-hover);
+    }
+
+    .action-button-primary:hover .action-button-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .action-button-secondary:hover {
+      border-color: var(--color-border-edge-soft);
+      background-color: color-mix(
+        in srgb,
+        var(--color-surface-2) 55%,
+        transparent
+      );
+    }
+
+    .action-button-secondary:hover .action-button-icon {
+      filter: brightness(1.15);
+    }
+
+    .action-button-secondary:hover .action-button-arrow {
+      filter: brightness(1.25);
+      transform: translate(2px, -2px);
+    }
+
+    .social-button:hover {
+      border-color: var(--color-border-edge-soft);
+      background-color: color-mix(
+        in srgb,
+        var(--color-surface-2) 55%,
+        transparent
+      );
+    }
+
+    .social-button:hover img {
+      filter: brightness(1.15);
+    }
+  }
+
+  .action-button-primary:focus-visible {
+    background-color: var(--color-action-inverse-hover);
+  }
+
+  .action-button-primary:focus-visible .action-button-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .action-button-secondary:focus-visible {
+    border-color: var(--color-border-edge-soft);
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface-2) 55%,
+      transparent
+    );
+  }
+
+  .action-button-secondary:focus-visible .action-button-icon {
+    filter: brightness(1.15);
+  }
+
+  .action-button-secondary:focus-visible .action-button-arrow {
+    filter: brightness(1.25);
+    transform: translate(2px, -2px);
+  }
+
+  .social-button:focus-visible {
+    border-color: var(--color-border-edge-soft);
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface-2) 55%,
+      transparent
+    );
+  }
+
+  .social-button:focus-visible img {
+    filter: brightness(1.15);
+  }
+
   .action-divider {
     inline-size: 1px;
     block-size: 1.75rem;
@@ -133,16 +245,6 @@ const { variant = "hero" } = Astro.props;
     margin: 0;
     gap: var(--space-8);
     list-style: none;
-  }
-
-  .social-button {
-    display: flex;
-    inline-size: 3rem;
-    block-size: 3rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-full);
   }
 
   .site-actions-menu {
