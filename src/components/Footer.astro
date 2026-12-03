@@ -225,9 +225,15 @@ const footerNavigation = navigation.filter(
   if (wordmark && "IntersectionObserver" in window) {
     const wordmarkObserver = new IntersectionObserver(
       ([entry]) => {
-        wordmark.classList.toggle("is-visible", entry?.isIntersecting ?? false);
+        const ratio = entry?.intersectionRatio ?? 0;
+
+        if (ratio >= 0.5) {
+          wordmark.classList.add("is-visible");
+        } else if (!entry?.isIntersecting) {
+          wordmark.classList.remove("is-visible");
+        }
       },
-      { threshold: 0.5 },
+      { threshold: [0, 0.5] },
     );
 
     wordmarkObserver.observe(wordmark);
@@ -507,44 +513,56 @@ const footerNavigation = navigation.filter(
     (-webkit-text-stroke: 1px) and
       (mask-image: linear-gradient(black, transparent))
   ) {
+    .footer-wordmark::before,
     .footer-wordmark::after {
       position: absolute;
       inset: 0;
       color: transparent;
       content: attr(data-text);
-      filter: drop-shadow(
-          0 0 0.02em
-            color-mix(in srgb, var(--color-text-primary) 70%, transparent)
-        )
-        drop-shadow(
-          0 0 0.08em color-mix(in srgb, var(--color-lilac-400) 65%, transparent)
-        )
-        drop-shadow(
-          0 0 0.18em color-mix(in srgb, var(--color-lilac-400) 35%, transparent)
-        );
-      /* stylelint-disable-next-line property-no-vendor-prefix */
-      -webkit-text-stroke: 2px
-        color-mix(
-          in srgb,
-          var(--color-text-primary) 84%,
-          var(--color-lilac-400)
-        );
-      mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        transparent 48.75%,
-        white 50%,
-        transparent 51.25%,
-        transparent 100%
-      );
-      mask-position: 100% 0;
+      mask-position: -25% 50%;
       mask-repeat: no-repeat;
-      mask-size: 300% 100%;
       pointer-events: none;
       animation: footer-wordmark-sweep 8s linear infinite;
       animation-play-state: paused;
     }
 
+    .footer-wordmark::before {
+      filter: blur(0.08em);
+      opacity: 0.8;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-text-stroke: 0.12em
+        color-mix(in srgb, var(--color-lilac-400) 35%, transparent);
+      mask-image: radial-gradient(
+        circle closest-side at center,
+        white 0%,
+        white 35%,
+        transparent 75%
+      );
+      mask-size: 4.8em 4.8em;
+    }
+
+    .footer-wordmark::after {
+      filter: drop-shadow(
+        0 0 0.04em
+          color-mix(in srgb, var(--color-text-primary) 50%, transparent)
+      );
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-text-stroke: 1.2px
+        color-mix(
+          in srgb,
+          var(--color-text-primary) 60%,
+          var(--color-lilac-400)
+        );
+      mask-image: radial-gradient(
+        circle closest-side at center,
+        white 0%,
+        white 30%,
+        transparent 70%
+      );
+      mask-size: 3.6em 3.6em;
+    }
+
+    .footer-wordmark.is-visible::before,
     .footer-wordmark.is-visible::after {
       animation-play-state: running;
     }
@@ -552,19 +570,20 @@ const footerNavigation = navigation.filter(
 
   @keyframes footer-wordmark-sweep {
     0% {
-      mask-position: 100% 0;
+      mask-position: -25% 50%;
     }
 
     30% {
-      mask-position: 0% 0;
+      mask-position: 125% 50%;
     }
 
     100% {
-      mask-position: 0% 0;
+      mask-position: 125% 50%;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .footer-wordmark::before,
     .footer-wordmark::after {
       animation: none;
     }

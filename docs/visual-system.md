@@ -235,15 +235,17 @@ repository.
 ## Footer wordmark
 
 - The wordmark is outline-only when `-webkit-text-stroke` is supported. A
-  duplicate pseudo-element carries a near-white/lilac 2px stroke, clipped by a
-  narrow mask band that travels across the wordmark; the fill is never shown.
-- The mask image is 300% of the wordmark width and moves from 100% to 0%, so the
-  band crosses the letters once every 8 seconds (2.4s sweep, 5.6s rest). The
-  blend is a soft 7.5%-wide band; layered near-white/lilac drop-shadows bloom
-  outward from the contour while the fill stays transparent.
-- The sweep runs only while the wordmark is at least half visible and pauses off
-  screen. Reduced motion removes the animation; without mask support the static
-  outline remains.
+  duplicate 1.2px near-white/lilac stroke stays deliberately tenue; a wider
+  blurred lilac stroke sits behind it as an outward halo. The fill is never
+  shown.
+- The light is a radial spotlight, not a vertical band: the core uses a `3.6em`
+  mask and the halo a `4.8em` mask, both moving from `-25%` to `125%`. The
+  spotlight passes over the wordmark for most of the 2.4s travel and then rests
+  for 5.6s. The edge stays subtle while the halo blooms around the contour.
+- The sweep starts once the wordmark is at least half visible and pauses when it
+  leaves the viewport. Without JavaScript the class is never added, so the
+  static outline remains. Reduced motion removes the animation; without mask
+  support the static outline remains.
 
 ## QA and evidence policy
 
