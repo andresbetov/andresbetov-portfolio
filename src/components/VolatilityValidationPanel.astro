@@ -256,10 +256,10 @@ const legendItems = [
         const startX = axis ? Number(axis.getAttribute("x1")) : 61;
         const lastRow = rows[rows.length - 1];
         // Stop in the gap before FUTURE (x=255) and the lock tile (x=264).
-        const sealX = lastRow.testEnd + 15;
+        const sealX = Math.min(lastRow.testEnd + 15, 240);
         const unitsPerMs = 0.11;
         const purgeHold = 70;
-        const easeOutCubic = (value: number) => 1 - (1 - value) ** 3;
+        const easeOutQuad = (value: number) => 1 - (1 - value) ** 2;
 
         type Step = { x: number; ms: number; ease?: (value: number) => number };
 
@@ -292,7 +292,7 @@ const legendItems = [
           x: lastRow.testEnd,
           ms: (lastRow.testEnd - cursorX) / unitsPerMs,
         });
-        steps.push({ x: sealX, ms: 320, ease: easeOutCubic });
+        steps.push({ x: sealX, ms: 280, ease: easeOutQuad });
 
         const hitRows = rows.map(() => ({
           train: false,
@@ -367,7 +367,7 @@ const legendItems = [
 
         const observer = new IntersectionObserver(
           ([entry]) => {
-            if (!entry?.isIntersecting) {
+            if (!entry?.isIntersecting || entry.intersectionRatio < 0.35) {
               return;
             }
 
