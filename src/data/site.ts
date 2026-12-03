@@ -12,7 +12,7 @@ export const site = {
     "Portfolio of Andrés Bermúdez, a backend software engineer building systems and computational tools.",
   // Keep aligned with --color-bg-base for the browser chrome.
   themeColor: "#0a1128",
-  email: "contact@andresbetov.com",
+  email: "andres@andresbetov.com",
   cv: "/cv/andres-bermudez-cv.pdf",
   socials: [
     {

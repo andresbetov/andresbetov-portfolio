@@ -228,7 +228,7 @@ repository.
   back and forward still restore each anchor. The skip link and direct hash
   navigation keep their native instant behaviour, and navigation still works
   without JavaScript.
-- The public contact address is `contact@andresbetov.com`. `site.email` feeds
+- The public contact address is `andres@andresbetov.com`. `site.email` feeds
   the Hero/menu action and `footer.email` feeds the Footer; keep both aligned
   until they are consolidated into one source.
 

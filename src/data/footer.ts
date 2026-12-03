@@ -4,7 +4,7 @@ export const footer = {
   title: "Let's build something reliable.",
   description:
     "I want to build systems and algorithms where the stakes justify the rigor.",
-  email: "contact@andresbetov.com",
+  email: "andres@andresbetov.com",
   availability: "OPEN TO OPPORTUNITIES",
   navigateLabel: "NAVIGATE",
   elsewhereLabel: "ELSEWHERE",
