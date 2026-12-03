@@ -92,6 +92,13 @@ repository.
   the dark link edge tint, faint surface fill and icon brightening. Footer
   actions are unchanged.
 
+## Education hatch
+
+- The two academic card hatch backgrounds drift horizontally by one 28px line
+  period over 18s in a linear loop. Because the diagonal pattern is periodic,
+  the loop closes without a jump. The motion uses `background-position` only,
+  is clipped by the card, and stops under reduced motion.
+
 ## Section titles
 
 - Section openers own the fluid fit: `calc(100cqi / 9.95)` at `≥ 768px` and

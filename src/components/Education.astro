@@ -203,6 +203,7 @@ import { educationSection, institutions } from "../data/education";
     background-size: 100% 100%;
     opacity: 0.7;
     pointer-events: none;
+    animation: education-hatch-drift 18s linear infinite;
   }
 
   .education-hatch-ecci {
@@ -217,6 +218,22 @@ import { educationSection, institutions } from "../data/education";
     inline-size: 110.919rem;
     block-size: 18.169rem;
     background-image: url("/images/education/bosque-hatch.svg");
+  }
+
+  @keyframes education-hatch-drift {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: 1.75rem 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .education-hatch {
+      animation: none;
+    }
   }
 
   @media (width < 1200px) {
