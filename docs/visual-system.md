@@ -138,7 +138,9 @@ repository.
   lavender-tinted background and a 2px up-right arrow shift.
 - Dark secondary link buttons (project resources and credential links) hover
   with a soft edge tint, a faint surface fill, a brighter leading icon and a
-  2px up-right arrow shift. Footer actions remain unchanged.
+  2px up-right arrow shift. Other footer actions remain unchanged.
+- The Footer “View CV” button darkens with a translucent footer-end fill and
+  brightens its arrow without moving it.
 - The “Beyond the featured work” CTA lifts 2px on hover, strengthens its amber
   glow, brightens its border and shifts the badge arrow 2px up-right.
 

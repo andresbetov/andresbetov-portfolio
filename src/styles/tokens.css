@@ -64,6 +64,11 @@
   );
   --color-surface-footer-start: var(--color-navy-975);
   --color-surface-footer-end: var(--color-navy-1000);
+  --color-surface-footer-action-hover: color-mix(
+    in srgb,
+    var(--color-surface-footer-end) 65%,
+    transparent
+  );
 
   /* Borders */
   --color-border-subtle: var(--color-navy-700);

@@ -420,15 +420,30 @@ const footerNavigation = navigation.filter(
     font-weight: var(--weight-medium);
     line-height: 1.3125rem;
     gap: var(--space-12);
-  }
-
-  .footer-cv:hover,
-  .footer-cv:focus-visible {
-    border-color: var(--color-border-strong);
+    transition: background-color 160ms ease;
   }
 
   .footer-cv-icon {
     flex-shrink: 0;
+    transition: filter 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .footer-cv:hover {
+      background-color: var(--color-surface-footer-action-hover);
+    }
+
+    .footer-cv:hover .footer-cv-icon {
+      filter: brightness(1.25);
+    }
+  }
+
+  .footer-cv:focus-visible {
+    background-color: var(--color-surface-footer-action-hover);
+  }
+
+  .footer-cv:focus-visible .footer-cv-icon {
+    filter: brightness(1.25);
   }
 
   .footer-divider {
