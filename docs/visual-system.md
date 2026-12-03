@@ -129,6 +129,10 @@ repository.
   at that width. Revisit this band if the three projects should match exactly.
 - The mobile stacks are two-column grids; S&P’s first cell spans both columns
   and Portfolio’s last cell does the same.
+- Dark secondary link buttons (project resources and credential links) hover
+  with a soft edge tint, a faint surface fill, a brighter leading icon and a
+  2px up-right arrow shift. Primary buttons, hero actions, and footer actions
+  do not change.
 
 ## Portfolio evaluation reveal
 
