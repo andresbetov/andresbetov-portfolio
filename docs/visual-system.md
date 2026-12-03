@@ -239,7 +239,8 @@ repository.
   narrow mask band that travels across the wordmark; the fill is never shown.
 - The mask image is 300% of the wordmark width and moves from 100% to 0%, so the
   band crosses the letters once every 8 seconds (2.4s sweep, 5.6s rest). The
-  blend is a soft 7.5%-wide band with a lilac drop-shadow.
+  blend is a soft 7.5%-wide band; layered near-white/lilac drop-shadows bloom
+  outward from the contour while the fill stays transparent.
 - The sweep runs only while the wordmark is at least half visible and pauses off
   screen. Reduced motion removes the animation; without mask support the static
   outline remains.
