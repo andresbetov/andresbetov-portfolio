@@ -80,6 +80,7 @@ body.menu-open {
 .page-main {
   position: relative;
   z-index: 1;
+  scroll-margin-block-start: var(--header-offset);
 }
 
 [data-nav-focus-target]:focus {

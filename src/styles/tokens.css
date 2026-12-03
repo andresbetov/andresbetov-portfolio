@@ -318,6 +318,13 @@
     var(--header-top) + var(--header-nav-height) + var(--header-gap) +
       var(--header-rule-height)
   );
+  --header-top-condensed: var(--space-12);
+  --header-nav-height-condensed: var(--space-48);
+  --header-gap-condensed: var(--space-8);
+  --header-offset-condensed: calc(
+    var(--header-top-condensed) + var(--header-nav-height-condensed) +
+      var(--header-gap-condensed) + var(--header-rule-height)
+  );
 
   /* Section grid */
   --grid-cell: 6rem;
