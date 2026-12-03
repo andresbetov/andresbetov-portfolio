@@ -9,15 +9,20 @@ const { variant = "hero" } = Astro.props;
 ---
 
 <div class:list={["site-actions", `site-actions-${variant}`]}>
-  <a class="action-button action-button-primary" href={site.cv} download>
+  <a
+    class="action-button action-button-primary"
+    href={site.cv}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
     <img
       class="action-button-icon"
-      src="/icons/hero/download.svg"
+      src="/icons/hero/cv.svg"
       width="16"
       height="16"
       alt=""
     />
-    <span class="action-button-label">Download CV</span>
+    <span class="action-button-label">View CV</span>
     <img
       class="action-button-arrow"
       src="/icons/hero/arrow-primary.svg"
