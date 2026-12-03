@@ -19,10 +19,13 @@ repository.
 - The content shell is `min(100% - 2 × gutter, 75rem)`.
 - Breakpoints are written as `(width >= 768px)`, `(width >= 1200px)`, etc., so
   the tablet range ends before the desktop gutter change.
-- The header is in normal flow and scrolls away. `--header-offset` is 93px on
-  mobile/tablet and 97px on desktop (top padding, nav height, 12px gap, 1px
-  rule). If the header becomes fixed or sticky, every anchor offset must add
-  `--header-offset`; see “Navigation and anchors”.
+- The header is sticky at the viewport top. The masked gradient backdrop and
+  the nav-rule fade start with the first scroll pixel; the height condenses
+  after 12px. The backdrop fades into the content below, so the transition has
+  no hard edge. `--header-offset` is 93px on mobile/tablet and 97px on desktop
+  (top padding, nav height, 12px gap, 1px rule); the condensed offset is 69px.
+  Anchors use the condensed offset; the skip link uses the full offset. See
+  “Navigation and anchors”.
 
 ## Vertical rhythm
 
@@ -150,12 +153,12 @@ repository.
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
   filtering `#04-contact`.
-- The indicator carries `data-nav-focus-target` and `scroll-margin-block-start:
-48px`. The click enhancement adds `tabindex="-1"` and focuses it without
-  scrolling; direct hash navigation still works without JavaScript.
-- Because the header scrolls away, 48px is measured from the viewport top. A
-  future fixed/sticky header must use
-  `calc(var(--header-offset) + 48px)` instead.
+- The indicator carries `data-nav-focus-target` and
+  `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
+  it clears the condensed sticky header. The click enhancement adds
+  `tabindex="-1"` and focuses it without scrolling; direct hash navigation
+  still works without JavaScript. `#main` uses the full `--header-offset` for
+  the skip link.
 - Clicked in-page links (header, footer, and back-to-top) animate through the
   `BaseLayout.astro` click enhancement: `scrollIntoView` with smooth behavior.
   The indicator's scroll margin still positions the destination, focus moves
