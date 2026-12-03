@@ -19,13 +19,24 @@ repository.
 - The content shell is `min(100% - 2 × gutter, 75rem)`.
 - Breakpoints are written as `(width >= 768px)`, `(width >= 1200px)`, etc., so
   the tablet range ends before the desktop gutter change.
-- The header is sticky at the viewport top. The masked gradient backdrop and
-  the nav-rule fade start with the first scroll pixel; the height condenses
-  after 12px. The backdrop fades into the content below, so the transition has
-  no hard edge. `--header-offset` is 93px on mobile/tablet and 97px on desktop
-  (top padding, nav height, 12px gap, 1px rule); the condensed offset is 69px.
-  Anchors use the condensed offset; the skip link uses the full offset. See
-  “Navigation and anchors”.
+- The header is fixed above a spacer that preserves the expanded offset, so
+  the content never reflows when the header condenses. The masked gradient
+  backdrop and the nav-rule fade start with the first scroll pixel; the height
+  condenses after 12px. The backdrop fades into the content below, so the
+  transition has no hard edge. `--header-offset` is 93px on mobile/tablet and
+  97px on desktop (top padding, nav height, 12px gap, 1px rule); the condensed
+  offset is 69px. Anchors use the condensed offset; the skip link uses the full
+  offset. See “Navigation and anchors”.
+
+### Mobile menu
+
+- The menu is a fixed full-screen overlay inside the header. Opening it locks
+  body scroll and makes `main` and the Footer `inert` plus `aria-hidden`.
+- Opening focuses the active section link, or the first link when no section is
+  active. Escape, a link click, or a breakpoint change closes it and restores
+  focus to the toggle.
+- The overlay uses the current header offset for its top padding: 93px/97px
+  expanded and 69px condensed.
 
 ## Vertical rhythm
 
@@ -95,8 +106,9 @@ repository.
   JS-driven and decorative, clipped by the card, and paused while the card is
   off screen; without JavaScript or with reduced motion the particles stay
   static. The page-wide particle field stays static.
-- Layer order: atmosphere `0`, main `1`, header `20`, skip link `100`.
-  Decorative atmosphere and seams are `aria-hidden`.
+- Layer order: atmosphere `0`, main `1`, header `20` (menu `1` and menu controls
+  `2` inside the header stacking context), skip link `100`. Decorative
+  atmosphere and seams are `aria-hidden`.
 
 ## Featured project stacks
 
@@ -155,10 +167,15 @@ repository.
   filtering `#04-contact`.
 - The indicator carries `data-nav-focus-target` and
   `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
-  it clears the condensed sticky header. The click enhancement adds
+  it lands 48px below the condensed fixed header. The click enhancement adds
   `tabindex="-1"` and focuses it without scrolling; direct hash navigation
   still works without JavaScript. `#main` uses the full `--header-offset` for
   the skip link.
+- The header marks the current section with `.is-active` and
+  `aria-current="location"`. Desktop uses a 2px amber underline under the
+  label; mobile uses an amber left bar and a faint row tint. The brand carries
+  a small amber mark, and the top rule is a horizontal gradient that fades at
+  the edges.
 - Clicked in-page links (header, footer, and back-to-top) animate through the
   `BaseLayout.astro` click enhancement: `scrollIntoView` with smooth behavior.
   The indicator's scroll margin still positions the destination, focus moves

@@ -91,7 +91,11 @@ import "../styles/global.css";
           return;
         }
 
-        if (!focusTarget.hasAttribute("tabindex")) {
+        const isNativelyFocusable = focusTarget.matches(
+          "a[href], button, input, select, textarea, [contenteditable]",
+        );
+
+        if (!isNativelyFocusable && !focusTarget.hasAttribute("tabindex")) {
           focusTarget.setAttribute("tabindex", "-1");
         }
 
