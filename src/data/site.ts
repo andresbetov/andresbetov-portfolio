@@ -15,6 +15,7 @@ export const site = {
   email: "andres@andresbetov.com",
   // TODO: replace with the final external CV URL when available.
   cv: "https://andresbetov.com/cv",
+  cvLabel: "View CV",
   socials: [
     {
       id: "linkedin",

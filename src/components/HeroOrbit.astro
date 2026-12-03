@@ -68,8 +68,9 @@ import { orbit } from "../data/hero";
     z-index: 0;
 
     /* Ring center starts on the two-line title center; the composition was 5px
-       high. Lower it by 15% of the title block (3.5812rem) below the name
-       center, then follow the hero's top-space reduction. */
+       high. Lower it by 15% of the 2 × 11.9375rem title block
+       (0.15 × 23.875rem = 3.5812rem) below the name center, then follow the
+       hero's top-space reduction via --hero-space-shift, which Hero owns. */
     top: calc(
       var(--header-offset) * -1 + 0.3125rem + 3.5812rem -
         var(--hero-space-shift, 0rem)

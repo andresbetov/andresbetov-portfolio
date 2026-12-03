@@ -49,10 +49,10 @@ import { hero } from "../data/hero";
     position: relative;
     overflow: clip;
 
-    /* The header keeps a 12px gap plus its 1px rule below the nav row. Take
-       that out of the top padding so the nav row and the Projects seam sit
-       the same distance from the hero content. Move 16px from the top gap to
-       the bottom gap, keeping the section height unchanged. */
+    /* The header keeps a 12px gap plus its 1px rule below the nav row; both
+       are subtracted from the top padding so the hero content starts where
+       the header ends. The 16px shift moves space from the top gap to the
+       bottom gap, keeping the section height unchanged. */
     padding-block: var(--hero-top-space)
       calc(var(--hero-block-space) + var(--hero-space-shift));
   }

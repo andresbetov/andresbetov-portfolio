@@ -4,11 +4,9 @@ export const footer = {
   title: "Let's build something reliable.",
   description:
     "I want to build systems and algorithms where the stakes justify the rigor.",
-  email: "andres@andresbetov.com",
   availability: "OPEN TO OPPORTUNITIES",
   navigateLabel: "NAVIGATE",
   elsewhereLabel: "ELSEWHERE",
-  cvLabel: "View CV",
   wordmark: "SOFTWARE ENGINEERING",
   handle: "@andresbetov · Across all platforms",
   copyright: "Andrés Bermúdez · Bogotá, Colombia (UTC−5)",

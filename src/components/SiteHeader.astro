@@ -55,7 +55,9 @@ import { navigation } from "../data/navigation";
   const footer = document.querySelector<HTMLElement>("body > footer");
 
   if (header && menu && toggle && toggleLabel) {
-    const desktopQuery = window.matchMedia("(width >= 768px)");
+    const desktopQuery = window.matchMedia("(width > 767.98px)");
+
+    menu.inert = !desktopQuery.matches;
 
     const getMenuLinks = () =>
       Array.from(menu.querySelectorAll<HTMLAnchorElement>("a[href]"));
@@ -101,6 +103,9 @@ import { navigation } from "../data/navigation";
       }
 
       if (open) {
+        // The menu clips open over 320ms; ~21 frames at 60fps covers it
+        // before the focus attempt gives up.
+        const firstLink = getMenuLinks()[0];
         let focusAttempts = 0;
 
         const focusFirstLink = () => {
@@ -109,7 +114,6 @@ import { navigation } from "../data/navigation";
           }
 
           focusAttempts += 1;
-          const firstLink = getMenuLinks()[0];
 
           if (!firstLink) {
             return;
@@ -200,6 +204,7 @@ import { navigation } from "../data/navigation";
 
     desktopQuery.addEventListener("change", (event) => {
       if (!event.matches) {
+        menu.inert = !isOpen();
         return;
       }
 

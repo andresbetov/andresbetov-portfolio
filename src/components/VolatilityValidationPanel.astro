@@ -255,10 +255,25 @@ const legendItems = [
       if (!prefersReducedMotion && "IntersectionObserver" in window) {
         const startX = axis ? Number(axis.getAttribute("x1")) : 61;
         const lastRow = rows[rows.length - 1];
-        // Stop in the gap before FUTURE (x=255) and the lock tile (x=264).
-        const sealX = Math.min(lastRow.testEnd + 15, 240);
-        const unitsPerMs = 0.11;
-        const purgeHold = 70;
+
+        // Stop in the gap before the FUTURE label and the lock tile. The
+        // holdout x comes from the SVG so the seal tracks that label.
+        const SEAL_MARGIN = 15;
+        const FUTURE_FALLBACK_X = 255;
+        const SCAN_UNITS_PER_MS = 0.11;
+        const PURGE_HOLD_MS = 70;
+        const SEAL_DECEL_MS = 280;
+        const SEAL_FADE_DELAY_MS = 650;
+        const rawFutureX = Number(
+          chart.querySelector(".panel-caps-holdout")?.getAttribute("x"),
+        );
+        const futureX = Number.isFinite(rawFutureX)
+          ? rawFutureX
+          : FUTURE_FALLBACK_X;
+        const sealX = Math.min(
+          lastRow.testEnd + SEAL_MARGIN,
+          futureX - SEAL_MARGIN,
+        );
         const easeOutQuad = (value: number) => 1 - (1 - value) ** 2;
 
         type Step = { x: number; ms: number; ease?: (value: number) => number };
@@ -269,21 +284,21 @@ const legendItems = [
         for (const row of rows) {
           steps.push({
             x: row.trainEnd,
-            ms: (row.trainEnd - cursorX) / unitsPerMs,
+            ms: (row.trainEnd - cursorX) / SCAN_UNITS_PER_MS,
           });
           cursorX = row.trainEnd;
 
           steps.push({
             x: row.purgeStart,
-            ms: (row.purgeStart - cursorX) / unitsPerMs,
+            ms: (row.purgeStart - cursorX) / SCAN_UNITS_PER_MS,
           });
           cursorX = row.purgeStart;
 
-          steps.push({ x: cursorX, ms: purgeHold });
+          steps.push({ x: cursorX, ms: PURGE_HOLD_MS });
 
           steps.push({
             x: row.testStart,
-            ms: (row.testStart - cursorX) / unitsPerMs,
+            ms: (row.testStart - cursorX) / SCAN_UNITS_PER_MS,
           });
           cursorX = row.testStart;
         }
@@ -293,13 +308,13 @@ const legendItems = [
         if (finalTestEnd > cursorX) {
           steps.push({
             x: finalTestEnd,
-            ms: (finalTestEnd - cursorX) / unitsPerMs,
+            ms: (finalTestEnd - cursorX) / SCAN_UNITS_PER_MS,
           });
           cursorX = finalTestEnd;
         }
 
         if (sealX > cursorX) {
-          steps.push({ x: sealX, ms: 280, ease: easeOutQuad });
+          steps.push({ x: sealX, ms: SEAL_DECEL_MS, ease: easeOutQuad });
         }
 
         const hitRows = rows.map(() => ({
@@ -349,7 +364,7 @@ const legendItems = [
               chart.classList.add("is-sealed");
               window.setTimeout(() => {
                 scan.style.opacity = "0";
-              }, 650);
+              }, SEAL_FADE_DELAY_MS);
               return;
             }
 

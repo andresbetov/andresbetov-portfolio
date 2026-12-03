@@ -41,5 +41,5 @@ The circular diagram in the Hero with the capability badges around its center la
 _Avoid_: orbit graphic, rings
 
 **CV**:
-The downloadable PDF linked from the Hero and Footer.
-_Avoid_: resume
+The external CV link used by the Hero, mobile menu, and Footer. The final URL is pending and `site.cv` is the only source.
+_Avoid_: resume, CV PDF

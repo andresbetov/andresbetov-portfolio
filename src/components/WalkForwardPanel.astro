@@ -11,7 +11,16 @@ const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
 const yLabels = [...ticks].reverse();
 
 // The baseline rises first; the rows then illuminate in B → A → C order.
-const revealDelays: Record<string, number> = { B: 1300, A: 1700, C: 2100 };
+const baselineMs = 900;
+const deltaMs = 360;
+const rowGapMs = 40;
+const rowStepMs = 400;
+const firstRowMs = baselineMs + deltaMs + rowGapMs;
+const revealDelays: Record<string, number> = {
+  B: firstRowMs,
+  A: firstRowMs + rowStepMs,
+  C: firstRowMs + rowStepMs * 2,
+};
 const revealSeries = series.map((item) => ({
   ...item,
   delay: revealDelays[item.key] ?? 0,
@@ -19,7 +28,11 @@ const revealSeries = series.map((item) => ({
 ---
 
 <EvidencePanel description={description}>
-  <div class="walk" data-walk-reveal>
+  <div
+    class="walk"
+    data-walk-reveal
+    style={`--baseline-duration: ${baselineMs}ms; --delta-duration: ${deltaMs}ms;`}
+  >
     <p class="walk-label">{label}</p>
 
     <div class="walk-chart" style={`--series-count: ${series.length};`}>
@@ -110,35 +123,68 @@ const revealSeries = series.map((item) => ({
 
     setBaselineDrop();
 
+    const isNearlyFullyVisible = () => {
+      const rect = walk.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const visibleHeight =
+        Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+      return visibleHeight >= Math.min(rect.height, viewportHeight) * 0.99;
+    };
+
+    let revealed = false;
+    let frame = 0;
+
     const reveal = () => {
+      if (revealed) {
+        return;
+      }
+
+      revealed = true;
+
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      window.removeEventListener("pageshow", schedule);
       setBaselineDrop();
       walk.classList.add("is-revealed");
     };
 
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    const check = () => {
+      frame = 0;
+
+      if (isNearlyFullyVisible()) {
+        reveal();
+      }
+    };
+
+    const schedule = () => {
+      if (frame || revealed) {
+        return;
+      }
+
+      frame = requestAnimationFrame(check);
+    };
+
+    if (prefersReducedMotion || typeof requestAnimationFrame !== "function") {
       reveal();
     } else {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry?.isIntersecting || entry.intersectionRatio < 0.99) {
-            return;
-          }
-
-          observer.disconnect();
-          reveal();
-        },
-        { threshold: 0.99 },
-      );
-
-      observer.observe(walk);
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("load", schedule, { once: true });
+      window.addEventListener("pageshow", schedule);
+      document.fonts?.ready.then(schedule);
+      schedule();
     }
   }
 </script>
 
 <style>
   .walk {
-    --baseline-duration: 0.9s;
-
     display: flex;
     block-size: 100%;
     aspect-ratio: 350 / 422;
@@ -254,7 +300,8 @@ const revealSeries = series.map((item) => ({
   }
 
   .walk.is-revealed .walk-delta {
-    animation: walk-delta-in 0.36s ease-out var(--baseline-duration) both;
+    animation: walk-delta-in var(--delta-duration) ease-out
+      var(--baseline-duration) both;
   }
 
   @keyframes walk-delta-in {

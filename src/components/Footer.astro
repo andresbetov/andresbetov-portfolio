@@ -29,8 +29,8 @@ const footerNavigation = navigation.filter(
         <p class="footer-description">{footer.description}</p>
 
         <div class="footer-actions">
-          <a class="footer-email" href={`mailto:${footer.email}`}>
-            <span class="footer-email-label">{footer.email}</span>
+          <a class="footer-email" href={`mailto:${site.email}`}>
+            <span class="footer-email-label">{site.email}</span>
             <img
               class="footer-email-icon"
               src="/icons/footer/external-link.svg"
@@ -98,7 +98,7 @@ const footerNavigation = navigation.filter(
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>{footer.cvLabel}</span>
+            <span>{site.cvLabel}</span>
             <img
               class="footer-cv-icon"
               src="/icons/hero/arrow-secondary.svg"
@@ -500,6 +500,10 @@ const footerNavigation = navigation.filter(
     white-space: nowrap;
   }
 
+  /* With text-stroke support the wordmark is drawn hollow. The layer rules
+     below paint the halo and core by duplicating the visible text through
+     ::before/::after with content: attr(data-text). Keep the data-text
+     attribute in the markup or both layers lose their copy. */
   @supports (-webkit-text-stroke: 1px) {
     .footer-wordmark {
       color: transparent;
