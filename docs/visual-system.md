@@ -192,6 +192,18 @@ repository.
   it when it leaves the viewport. The reduced-motion override neutralizes the
   animation.
 
+## Mobile menu
+
+- Under 768px the menu is a fixed, opaque overlay. It opens with a top-down
+  `clip-path` reveal (320ms) and closes with the same edge retracting (240ms).
+  The links are revealed in order by the edge; there is no opacity crossfade, so
+  the page content never shows through the panel.
+- Focus moves to the first link once the menu is visible and returns to the
+  toggle on close. The menu is removed from the tab and accessibility order when
+  closed via `visibility` and a delayed transition.
+- The reduced-motion override zeroes the transition delays, so the menu switches
+  instantly between the open and closed states.
+
 ## Navigation and anchors
 
 | Link             | Target element                 | Heading for aria-labelledby |
