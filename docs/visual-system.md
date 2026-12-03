@@ -34,9 +34,8 @@ repository.
 
 - The menu is a fixed full-screen overlay inside the header. Opening it locks
   body scroll and makes `main` and the Footer `inert` plus `aria-hidden`.
-- Opening focuses the active section link, or the first link when no section is
-  active. Escape, a link click, or a breakpoint change closes it and restores
-  focus to the toggle.
+- Opening focuses the first link. Escape, a link click, or a breakpoint change
+  closes it and restores focus to the toggle.
 - The overlay uses the current header offset for its top padding: 93px/97px
   expanded and 69px condensed.
 
@@ -173,11 +172,8 @@ repository.
   `tabindex="-1"` and focuses it without scrolling; direct hash navigation
   still works without JavaScript. `#main` uses the full `--header-offset` for
   the skip link.
-- The header marks the current section with `.is-active` and
-  `aria-current="location"`. Desktop uses a 2px amber underline under the
-  label; mobile uses an amber left bar and a faint row tint. The brand carries
-  a small amber mark, and the top rule is a horizontal gradient that fades at
-  the edges.
+- The brand carries a small amber mark, and the top rule is a horizontal
+  gradient that fades at the edges.
 - Clicked in-page links (header, footer, and back-to-top) animate through the
   `BaseLayout.astro` click enhancement: `scrollIntoView` with smooth behavior.
   The indicator's scroll margin still positions the destination, focus moves
