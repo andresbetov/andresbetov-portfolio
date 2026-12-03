@@ -11,7 +11,7 @@ const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
 const yLabels = [...ticks].reverse();
 
 // The baseline rises first; the rows then illuminate in B → A → C order.
-const revealDelays: Record<string, number> = { B: 800, A: 1050, C: 1300 };
+const revealDelays: Record<string, number> = { B: 950, A: 1200, C: 1450 };
 const revealSeries = series.map((item) => ({
   ...item,
   delay: revealDelays[item.key] ?? 0,

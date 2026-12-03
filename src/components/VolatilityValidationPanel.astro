@@ -288,11 +288,19 @@ const legendItems = [
           cursorX = row.testStart;
         }
 
-        steps.push({
-          x: lastRow.testEnd,
-          ms: (lastRow.testEnd - cursorX) / unitsPerMs,
-        });
-        steps.push({ x: sealX, ms: 280, ease: easeOutQuad });
+        const finalTestEnd = Math.min(lastRow.testEnd, sealX);
+
+        if (finalTestEnd > cursorX) {
+          steps.push({
+            x: finalTestEnd,
+            ms: (finalTestEnd - cursorX) / unitsPerMs,
+          });
+          cursorX = finalTestEnd;
+        }
+
+        if (sealX > cursorX) {
+          steps.push({ x: sealX, ms: 280, ease: easeOutQuad });
+        }
 
         const hitRows = rows.map(() => ({
           train: false,
