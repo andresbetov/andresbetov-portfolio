@@ -155,6 +155,24 @@ repository.
 - Without JavaScript the final chart is visible. The reduced-motion override
   zeroes the reveal delays and the script skips the count-up.
 
+## Validation scan
+
+- The “Validation” chart plays once when at least 35% of the figure is visible.
+  A single scan line crosses the fold lanes from left to right while the chart
+  stays fully visible; no bars are hidden or rebuilt.
+- Each fold reacts to the same cursor. The train block brightens when the scan
+  reaches its right edge, the purge stripes blink and the cursor holds for 70ms,
+  and the test block flares once as the cursor enters it. Because the windows
+  step right, the test flares cascade diagonally.
+- The scan decelerates after the last test and stops in the gap before `FUTURE`
+  and the lock tile. It never enters the holdout. The holdout tile border, lock
+  and a single seal ring pulse once, then the scan line fades.
+- The effect uses one `requestAnimationFrame` loop and changes only the scan
+  transform, element classes, opacity and stroke/fill properties. It does not
+  count values up, grow bars or loop.
+- Without JavaScript the overlay stays hidden and the static chart is
+  unchanged. Reduced motion skips the script and removes the overlay.
+
 ## Elara request pulse
 
 - The “Journey of a request” card lights the solid request path in sequence:

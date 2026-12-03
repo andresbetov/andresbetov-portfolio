@@ -45,6 +45,7 @@ const legendItems = [
     viewBox="0 0 336 296"
     role="presentation"
     focusable="false"
+    data-validation-scan
   >
     <defs>
       <linearGradient id="sp500-holdout-zone" x1="0" y1="0" x2="1" y2="0">
@@ -112,7 +113,7 @@ const legendItems = [
     <line class="axis" x1="61" y1="37" x2="317" y2="37" />
 
     {foldRows.map((row) => (
-      <g>
+      <g data-fold-row>
         <text class="fold-label" x="15" y={row.labelY}>
           {row.label}
         </text>
@@ -143,6 +144,12 @@ const legendItems = [
       </g>
     ))}
 
+    <g class="scan" aria-hidden="true" transform="translate(61 0)">
+      <line class="scan-glow" x1="0" y1="37" x2="0" y2="247" />
+      <line class="scan-line" x1="0" y1="37" x2="0" y2="247" />
+      <circle class="scan-head" cx="0" cy="37" r="2.4" />
+    </g>
+
     <text class="panel-caps panel-caps-edge" x="61" y="26">
       {foldsLabel}
     </text>
@@ -151,8 +158,16 @@ const legendItems = [
     </text>
     <path class="future-arrow" d="M306 21.5H315M312 18.5L315 21.5L312 24.5" />
 
+    <circle class="seal-ring" cx="283" cy="98" r="23" />
     <rect class="holdout-tile" x="264" y="79" width="38" height="38" rx="13" />
-    <image href="/icons/sp500/lock.svg" x="272" y="87" width="20" height="20" />
+    <image
+      class="holdout-lock"
+      href="/icons/sp500/lock.svg"
+      x="272"
+      y="87"
+      width="20"
+      height="20"
+    />
     <text class="holdout-value" x="283" y="156" text-anchor="middle">
       {holdout.value}
     </text>
@@ -191,11 +206,218 @@ const legendItems = [
   </svg>
 </VolatilityPanel>
 
+<script>
+  const chart = document.querySelector<SVGSVGElement>("[data-validation-scan]");
+
+  if (chart) {
+    const scan = chart.querySelector<SVGGElement>(".scan");
+    const axis = chart.querySelector<SVGLineElement>(".axis");
+    const rows: Array<{
+      train: SVGRectElement;
+      purge: SVGRectElement;
+      test: SVGRectElement;
+      trainEnd: number;
+      purgeStart: number;
+      testStart: number;
+      testEnd: number;
+    }> = [];
+
+    for (const row of chart.querySelectorAll<SVGGElement>("[data-fold-row]")) {
+      const train = row.querySelector<SVGRectElement>(".train");
+      const purge = row.querySelector<SVGRectElement>(".purge");
+      const test = row.querySelector<SVGRectElement>(".test");
+
+      if (!train || !purge || !test) {
+        continue;
+      }
+
+      const trainX = Number(train.getAttribute("x"));
+      const trainWidth = Number(train.getAttribute("width"));
+      const testX = Number(test.getAttribute("x"));
+      const testWidth = Number(test.getAttribute("width"));
+
+      rows.push({
+        train,
+        purge,
+        test,
+        trainEnd: trainX + trainWidth,
+        purgeStart: Number(purge.getAttribute("x")),
+        testStart: testX,
+        testEnd: testX + testWidth,
+      });
+    }
+
+    if (scan && rows.length > 0) {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        const startX = axis ? Number(axis.getAttribute("x1")) : 61;
+        const lastRow = rows[rows.length - 1];
+        // Stop in the gap before FUTURE (x=255) and the lock tile (x=264).
+        const sealX = lastRow.testEnd + 15;
+        const unitsPerMs = 0.11;
+        const purgeHold = 70;
+        const easeOutCubic = (value: number) => 1 - (1 - value) ** 3;
+
+        type Step = { x: number; ms: number; ease?: (value: number) => number };
+
+        const steps: Step[] = [];
+        let cursorX = startX;
+
+        for (const row of rows) {
+          steps.push({
+            x: row.trainEnd,
+            ms: (row.trainEnd - cursorX) / unitsPerMs,
+          });
+          cursorX = row.trainEnd;
+
+          steps.push({
+            x: row.purgeStart,
+            ms: (row.purgeStart - cursorX) / unitsPerMs,
+          });
+          cursorX = row.purgeStart;
+
+          steps.push({ x: cursorX, ms: purgeHold });
+
+          steps.push({
+            x: row.testStart,
+            ms: (row.testStart - cursorX) / unitsPerMs,
+          });
+          cursorX = row.testStart;
+        }
+
+        steps.push({
+          x: lastRow.testEnd,
+          ms: (lastRow.testEnd - cursorX) / unitsPerMs,
+        });
+        steps.push({ x: sealX, ms: 320, ease: easeOutCubic });
+
+        const hitRows = rows.map(() => ({
+          train: false,
+          purge: false,
+          test: false,
+        }));
+
+        const apply = (x: number) => {
+          scan.setAttribute("transform", `translate(${x.toFixed(2)} 0)`);
+
+          rows.forEach((row, index) => {
+            const hit = hitRows[index];
+
+            if (!hit) {
+              return;
+            }
+
+            if (!hit.train && x >= row.trainEnd) {
+              hit.train = true;
+              row.train.classList.add("is-train-hit");
+            }
+
+            if (!hit.purge && x >= row.purgeStart) {
+              hit.purge = true;
+              row.purge.classList.add("is-purge-hit");
+            }
+
+            if (!hit.test && x >= row.testStart) {
+              hit.test = true;
+              row.test.classList.add("is-test-hit");
+            }
+          });
+        };
+
+        const run = () => {
+          scan.style.opacity = "1";
+
+          let stepIndex = 0;
+          let currentX = startX;
+          let stepStartedAt = performance.now();
+
+          const tick = (now: number) => {
+            const step = steps[stepIndex];
+
+            if (!step) {
+              chart.classList.add("is-sealed");
+              window.setTimeout(() => {
+                scan.style.opacity = "0";
+              }, 650);
+              return;
+            }
+
+            const progress = Math.min(
+              1,
+              (now - stepStartedAt) / Math.max(1, step.ms),
+            );
+            const eased = step.ease ? step.ease(progress) : progress;
+
+            apply(currentX + (step.x - currentX) * eased);
+
+            if (progress >= 1) {
+              currentX = step.x;
+              stepIndex += 1;
+              stepStartedAt = now;
+            }
+
+            requestAnimationFrame(tick);
+          };
+
+          requestAnimationFrame(tick);
+        };
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry?.isIntersecting) {
+              return;
+            }
+
+            observer.disconnect();
+            run();
+          },
+          { threshold: 0.35 },
+        );
+
+        observer.observe(chart);
+      }
+    }
+  }
+</script>
+
 <style>
   .validation-chart {
     display: block;
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  .scan {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease-out;
+  }
+
+  .scan-glow {
+    stroke: var(--color-chart-holdout);
+    stroke-linecap: round;
+    stroke-opacity: 0.16;
+    stroke-width: 7;
+  }
+
+  .scan-line {
+    stroke: color-mix(
+      in srgb,
+      var(--color-chart-holdout) 55%,
+      var(--color-text-primary)
+    );
+    stroke-linecap: round;
+    stroke-opacity: 0.9;
+    stroke-width: 1.2;
+  }
+
+  .scan-head {
+    fill: var(--color-text-primary);
+    stroke: var(--color-chart-holdout);
+    stroke-width: 1;
   }
 
   .lane {
@@ -305,5 +527,153 @@ const legendItems = [
     fill: var(--color-chart-value-soft);
     font-size: 12px;
     font-weight: var(--weight-medium);
+  }
+
+  .holdout-lock,
+  .seal-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .seal-ring {
+    fill: none;
+    stroke: var(--color-chart-holdout);
+    stroke-width: 1;
+    opacity: 0;
+  }
+
+  .train.is-train-hit {
+    animation: validation-train-hit 0.42s ease-out;
+  }
+
+  .purge.is-purge-hit {
+    animation: validation-purge-hit 0.3s ease-out;
+  }
+
+  .test.is-test-hit {
+    animation: validation-test-hit 0.62s ease-out;
+  }
+
+  .validation-chart.is-sealed .holdout-tile {
+    animation: validation-holdout-tile 0.55s ease-out;
+  }
+
+  .validation-chart.is-sealed .holdout-lock {
+    animation: validation-lock-seal 0.55s ease-out;
+  }
+
+  .validation-chart.is-sealed .seal-ring {
+    animation: validation-seal-ring 0.6s ease-out;
+  }
+
+  .validation-chart.is-sealed .scan-line {
+    animation: validation-scan-seal 0.5s ease-out;
+  }
+
+  @keyframes validation-train-hit {
+    0%,
+    100% {
+      fill-opacity: 0.22;
+      stroke-opacity: 0.85;
+    }
+
+    35% {
+      fill-opacity: 0.3;
+      stroke-opacity: 1;
+    }
+  }
+
+  @keyframes validation-purge-hit {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+      stroke-opacity: 0.85;
+    }
+
+    35% {
+      filter: drop-shadow(
+        0 0 3px color-mix(in srgb, var(--color-tier-data) 65%, transparent)
+      );
+      stroke-opacity: 1;
+    }
+  }
+
+  @keyframes validation-test-hit {
+    0%,
+    100% {
+      fill-opacity: 0.22;
+      stroke-opacity: 0.85;
+    }
+
+    20% {
+      fill-opacity: 0.42;
+      stroke-opacity: 1;
+    }
+
+    55% {
+      fill-opacity: 0.32;
+      stroke-opacity: 0.95;
+    }
+  }
+
+  @keyframes validation-holdout-tile {
+    0%,
+    100% {
+      stroke-opacity: 0.55;
+      stroke-width: 1;
+    }
+
+    35% {
+      stroke-opacity: 1;
+      stroke-width: 1.3;
+    }
+  }
+
+  @keyframes validation-lock-seal {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+      transform: scale(1);
+    }
+
+    35% {
+      filter: drop-shadow(0 0 4px var(--color-chart-holdout));
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes validation-seal-ring {
+    0% {
+      opacity: 0;
+      transform: scale(1);
+    }
+
+    25% {
+      opacity: 0.55;
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+
+  @keyframes validation-scan-seal {
+    0%,
+    100% {
+      stroke-opacity: 0.9;
+      stroke-width: 1.2;
+    }
+
+    30% {
+      stroke-opacity: 1;
+      stroke-width: 1.8;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scan {
+      display: none;
+    }
   }
 </style>
