@@ -147,13 +147,18 @@ repository.
 ## Portfolio evaluation reveal
 
 - The “Out-of-sample evaluation” chart plays once when it is at least 35%
-  visible. The dashed baseline draws first, then bars and legend rows reveal in
-  the order B → A → C; values count from 0.000 to their exact three-decimal
-  result, and the Δ label and note fade in after them.
-- The reveal only uses transform, opacity, clip-path, and the numeric count-up;
-  bars never overshoot their value. It does not loop.
+  visible. The bars, values, labels and note are already present; the chart is
+  never rebuilt.
+- The dashed baseline starts at the plot floor and slides up to its value. When
+  it arrives, the `Δ +0.046` label fades in.
+- The legend rows then illuminate in the order B → A → C. Each row's background
+  tint and its related bar's brightness/glow run on the same delay, so the bar
+  and its information light together.
+- The effect only uses transform, opacity, background-color, box-shadow and
+  filter; it does not change bar height or count values up, and it does not
+  loop.
 - Without JavaScript the final chart is visible. The reduced-motion override
-  zeroes the reveal delays and the script skips the count-up.
+  zeroes the animation delays and the transition to the final state is instant.
 
 ## Validation scan
 
