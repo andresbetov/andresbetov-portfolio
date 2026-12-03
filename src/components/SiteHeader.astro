@@ -223,16 +223,16 @@ import { navigation } from "../data/navigation";
     inset: 0 0 -2rem;
     background-image: linear-gradient(
       180deg,
-      var(--color-bg-base) 0%,
-      var(--color-bg-base) 65%,
+      color-mix(in srgb, var(--color-bg-base) 74%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-base) 58%, transparent) 55%,
       transparent 100%
     );
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(26px) saturate(1.05);
     content: "";
     mask-image: linear-gradient(
       180deg,
       var(--color-mask) 0%,
-      var(--color-mask) 65%,
+      var(--color-mask) 60%,
       transparent 100%
     );
     opacity: 0;
