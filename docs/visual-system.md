@@ -142,6 +142,14 @@ repository.
 - Because the header scrolls away, 48px is measured from the viewport top. A
   future fixed/sticky header must use
   `calc(var(--header-offset) + 48px)` instead.
+- Clicked in-page links (header, footer, and back-to-top) animate through the
+  `BaseLayout.astro` click enhancement: `scrollIntoView` with smooth behavior.
+  The indicator's scroll margin still positions the destination, focus moves
+  without scrolling, and the reduced-motion preference falls back to an
+  instant jump. The enhancement records the hash with `pushState`, so browser
+  back and forward still restore each anchor. The skip link and direct hash
+  navigation keep their native instant behaviour, and navigation still works
+  without JavaScript.
 - The public contact address is `contact@andresbetov.com`. `site.email` feeds
   the Hero/menu action and `footer.email` feeds the Footer; keep both aligned
   until they are consolidated into one source.

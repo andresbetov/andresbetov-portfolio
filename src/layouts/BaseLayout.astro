@@ -33,6 +33,24 @@ import "../styles/global.css";
     <slot />
 
     <script>
+      // `scrollIntoView` behavior ignores CSS, so reduced motion is checked
+      // here. Only clicked links call this; skip links and hash loads stay
+      // native.
+      const navigateToInPageTarget = (target: HTMLElement, href: string) => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? "instant" : "smooth",
+          block: "start",
+        });
+
+        if (window.location.hash !== href) {
+          window.history.pushState(null, "", href);
+        }
+      };
+
       document.addEventListener("click", (event) => {
         if (
           event.defaultPrevented ||
@@ -81,9 +99,9 @@ import "../styles/global.css";
           focusTarget.setAttribute("data-nav-focus-target", "");
         }
 
-        requestAnimationFrame(() => {
-          focusTarget.focus({ preventScroll: true });
-        });
+        event.preventDefault();
+        focusTarget.focus({ preventScroll: true });
+        navigateToInPageTarget(target, href);
       });
     </script>
   </body>
