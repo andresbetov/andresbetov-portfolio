@@ -235,11 +235,12 @@ repository.
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
   filtering `#04-contact`.
-- The indicator carries `data-nav-focus-target` and
+- With JavaScript, the indicator carries `data-nav-focus-target` and
   `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
-  it lands 48px below the condensed fixed header. The click enhancement adds
+  it lands 48px below the condensed fixed header. Without JavaScript the header
+  is in flow, so the scroll offsets are not applied. The click enhancement adds
   `tabindex="-1"` and focuses it without scrolling; direct hash navigation
-  still works without JavaScript. `#main` uses the full `--header-offset` for
+  still works. `#main` uses the full `--header-offset` for
   the skip link.
 - The brand carries a small amber mark, and the top rule is a horizontal
   gradient that fades at the edges.

@@ -215,6 +215,6 @@ Rollback is manual through Cloudflare Deployments or
 Production promotion, the final external CV URL, the favicon asset, the validated content
 model, manual accessibility evaluation, Lighthouse CI, and CSP/security headers beyond the
 development `noindex` rule are intentionally deferred. CSP will be added through Astro's
-`security.csp` (hashes) once client-side JavaScript grows beyond the current same-page
-anchor enhancement, or analytics are introduced; HSTS belongs in the Cloudflare dashboard
-once a custom domain is connected.
+`security.csp` (hashes) once the client-side script surface is consolidated, or analytics
+are introduced; HSTS belongs in the Cloudflare dashboard once a custom domain is
+connected.

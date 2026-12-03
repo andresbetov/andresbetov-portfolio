@@ -85,10 +85,13 @@ const titleStart = titleParts.join(" ");
     display: flex;
     align-items: center;
     margin: 0;
+    gap: var(--space-14);
+  }
+
+  :global(.js) .section-opener-eyebrow {
     scroll-margin-block-start: calc(
       var(--header-offset-condensed) + var(--space-48)
     );
-    gap: var(--space-14);
   }
 
   .section-opener-index {

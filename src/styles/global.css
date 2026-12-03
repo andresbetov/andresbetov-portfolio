@@ -80,6 +80,9 @@ body.menu-open {
 .page-main {
   position: relative;
   z-index: 1;
+}
+
+.js .page-main {
   scroll-margin-block-start: var(--header-offset);
 }
 
