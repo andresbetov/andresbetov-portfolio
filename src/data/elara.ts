@@ -8,6 +8,7 @@ export type JourneyNode = {
   mobileSubtitle?: string;
   icon: string;
   focus?: boolean;
+  inRequestPath?: boolean;
 };
 
 export type JourneyBand = {
@@ -56,6 +57,7 @@ const client: JourneyNode = {
   title: "client",
   subtitle: "HTTP",
   icon: "monitor",
+  inRequestPath: true,
 };
 
 const apiGateway: JourneyNode = {
@@ -64,6 +66,7 @@ const apiGateway: JourneyNode = {
   title: "api-gateway",
   subtitle: "WebFlux",
   icon: "swap",
+  inRequestPath: true,
 };
 
 const configService: JourneyNode = {
@@ -88,6 +91,7 @@ const inventoryService: JourneyNode = {
   title: "inventory-service",
   subtitle: "inventory domain",
   icon: "package",
+  inRequestPath: true,
 };
 
 const unitOfMeasureService: JourneyNode = {
@@ -97,6 +101,7 @@ const unitOfMeasureService: JourneyNode = {
   subtitle: "reference data",
   icon: "ruler",
   focus: true,
+  inRequestPath: true,
 };
 
 const inventoryDatabase: JourneyNode = {
@@ -122,6 +127,7 @@ const unitDatabase: JourneyNode = {
   title: "PostgreSQL",
   subtitle: "unit_of_measure_db",
   icon: "database",
+  inRequestPath: true,
 };
 
 export const elara = {

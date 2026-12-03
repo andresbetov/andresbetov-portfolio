@@ -106,6 +106,20 @@ repository.
 - The mobile stacks are two-column grids; S&P’s first cell spans both columns
   and Portfolio’s last cell does the same.
 
+## Elara request pulse
+
+- The “Journey of a request” card lights the solid request path in sequence:
+  client → api-gateway → inventory-service → unit-of-measure-service → unit
+  database. The dashed platform-support paths stay static.
+- Connectors pulse through brightness and drop-shadow. Desktop uses the
+  individual connector images; mobile uses the band links and the right-hand
+  data arrow that reaches the unit database. At tablet the combined connector
+  image cannot isolate individual paths, so the two middle hops are carried by
+  their node glows.
+- An IntersectionObserver runs the pulse while the figure is visible and pauses
+  it when it leaves the viewport. The reduced-motion override neutralizes the
+  animation.
+
 ## Navigation and anchors
 
 | Link             | Target element                 | Heading for aria-labelledby |
