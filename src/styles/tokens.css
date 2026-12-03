@@ -84,7 +84,7 @@
   --color-action-inverse: var(--color-ink-50);
   --color-action-inverse-hover: color-mix(
     in srgb,
-    var(--color-action-inverse) 82%,
+    var(--color-action-inverse) 65%,
     var(--color-violet-300)
   );
   --color-name-end: var(--color-periwinkle-300);
