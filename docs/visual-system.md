@@ -111,6 +111,17 @@ repository.
 - The mobile stacks are two-column grids; S&P’s first cell spans both columns
   and Portfolio’s last cell does the same.
 
+## Portfolio evaluation reveal
+
+- The “Out-of-sample evaluation” chart plays once when it is at least 35%
+  visible. The dashed baseline draws first, then bars and legend rows reveal in
+  the order B → A → C; values count from 0.000 to their exact three-decimal
+  result, and the Δ label and note fade in after them.
+- The reveal only uses transform, opacity, clip-path, and the numeric count-up;
+  bars never overshoot their value. It does not loop.
+- Without JavaScript the final chart is visible. The reduced-motion override
+  zeroes the reveal delays and the script skips the count-up.
+
 ## Elara request pulse
 
 - The “Journey of a request” card lights the solid request path in sequence:
