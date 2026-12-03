@@ -65,8 +65,8 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     ).matches;
 
     if (!prefersReducedMotion) {
-      const randomizeParticle = (particle: SVGElement) => {
-        const duration = 8 + Math.random() * 8;
+      const configureParticle = (particle: SVGElement) => {
+        const duration = 12 + Math.random() * 10;
         const rotation = Math.random() * Math.PI * 2;
         const radiusX = 7 + Math.random() * 10;
         const radiusY = 6 + Math.random() * 10;
@@ -77,11 +77,11 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
           Math.random() < 0.5 ? "reverse" : "normal",
         );
 
-        // Four waypoints match the 20/45/70/90% keyframe stops.
-        for (let index = 0; index < 4; index += 1) {
+        // Six waypoints match the 12/26/42/58/74/90% keyframe stops.
+        for (let index = 0; index < 6; index += 1) {
           const angle =
-            rotation + (index * Math.PI) / 2 + (Math.random() - 0.5) * 0.4;
-          const scale = 0.75 + Math.random() * 0.25;
+            rotation + (index * Math.PI * 2) / 6 + (Math.random() - 0.5) * 0.4;
+          const scale = 0.65 + Math.random() * 0.35;
 
           particle.style.setProperty(
             `--drift-x${index + 1}`,
@@ -97,24 +97,13 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
       };
 
       for (const particle of particles) {
-        const duration = randomizeParticle(particle);
+        const duration = configureParticle(particle);
 
         particle.style.setProperty(
           "--drift-delay",
           `${-Math.random() * duration}s`,
         );
       }
-
-      container.addEventListener("animationiteration", (event) => {
-        const particle = event.target;
-
-        if (
-          particle instanceof SVGElement &&
-          particle.parentElement?.classList.contains("particles")
-        ) {
-          randomizeParticle(particle);
-        }
-      });
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(([entry]) => {
@@ -251,20 +240,28 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
       transform: translate(0, 0);
     }
 
-    20% {
+    12% {
       transform: translate(var(--drift-x1, 8px), var(--drift-y1, -10px));
     }
 
-    45% {
+    26% {
       transform: translate(var(--drift-x2, 12px), var(--drift-y2, 2px));
     }
 
-    70% {
+    42% {
       transform: translate(var(--drift-x3, 5px), var(--drift-y3, 9px));
     }
 
-    90% {
+    58% {
       transform: translate(var(--drift-x4, -6px), var(--drift-y4, 4px));
+    }
+
+    74% {
+      transform: translate(var(--drift-x5, -10px), var(--drift-y5, -4px));
+    }
+
+    90% {
+      transform: translate(var(--drift-x6, 3px), var(--drift-y6, -8px));
     }
   }
 
