@@ -17,6 +17,7 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
       <span class="beyond-glow beyond-glow-end" aria-hidden="true"></span>
       <span
         class="beyond-particles"
+        data-beyond-particles
         aria-hidden="true"
         set:html={particlesSvg}
       />
@@ -52,10 +53,11 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
 </div>
 
 <script>
-  const container = document.querySelector<HTMLElement>(".beyond-particles");
-  const particles = document.querySelectorAll<SVGElement>(
-    ".beyond-particles .particles > *",
+  const container = document.querySelector<HTMLElement>(
+    "[data-beyond-particles]",
   );
+  const particles =
+    container?.querySelectorAll<SVGElement>(".particles > *") ?? [];
 
   if (container && particles.length > 0) {
     const prefersReducedMotion = window.matchMedia(
@@ -63,50 +65,66 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     ).matches;
 
     if (!prefersReducedMotion) {
-      const easings = [
-        "ease-in-out",
-        "cubic-bezier(0.37, 0, 0.63, 1)",
-        "cubic-bezier(0.42, 0, 0.58, 1)",
-      ];
-
-      for (const particle of particles) {
-        const duration = 10 + Math.random() * 10;
-        const reach = 7 + Math.random() * 11;
-
-        for (let index = 0; index < 4; index += 1) {
-          const angle = Math.random() * Math.PI * 2;
-          const radius = reach * (0.35 + Math.random() * 0.65);
-
-          particle.style.setProperty(
-            `--drift-x${index + 1}`,
-            `${(Math.cos(angle) * radius).toFixed(1)}px`,
-          );
-          particle.style.setProperty(
-            `--drift-y${index + 1}`,
-            `${(Math.sin(angle) * radius).toFixed(1)}px`,
-          );
-        }
+      const randomizeParticle = (particle: SVGElement) => {
+        const duration = 8 + Math.random() * 8;
+        const rotation = Math.random() * Math.PI * 2;
+        const radiusX = 7 + Math.random() * 10;
+        const radiusY = 6 + Math.random() * 10;
 
         particle.style.setProperty("--drift-duration", `${duration}s`);
-        particle.style.setProperty(
-          "--drift-delay",
-          `${-Math.random() * duration}s`,
-        );
         particle.style.setProperty(
           "--drift-direction",
           Math.random() < 0.5 ? "reverse" : "normal",
         );
+
+        // Four waypoints match the 20/45/70/90% keyframe stops.
+        for (let index = 0; index < 4; index += 1) {
+          const angle =
+            rotation + (index * Math.PI) / 2 + (Math.random() - 0.5) * 0.4;
+          const scale = 0.75 + Math.random() * 0.25;
+
+          particle.style.setProperty(
+            `--drift-x${index + 1}`,
+            `${(Math.cos(angle) * radiusX * scale).toFixed(1)}px`,
+          );
+          particle.style.setProperty(
+            `--drift-y${index + 1}`,
+            `${(Math.sin(angle) * radiusY * scale).toFixed(1)}px`,
+          );
+        }
+
+        return duration;
+      };
+
+      for (const particle of particles) {
+        const duration = randomizeParticle(particle);
+
         particle.style.setProperty(
-          "--drift-easing",
-          easings[Math.floor(Math.random() * easings.length)] ?? "ease-in-out",
+          "--drift-delay",
+          `${-Math.random() * duration}s`,
         );
       }
 
-      const observer = new IntersectionObserver(([entry]) => {
-        container.classList.toggle("is-floating", entry.isIntersecting);
+      container.addEventListener("animationiteration", (event) => {
+        const particle = event.target;
+
+        if (
+          particle instanceof SVGElement &&
+          particle.parentElement?.classList.contains("particles")
+        ) {
+          randomizeParticle(particle);
+        }
       });
 
-      observer.observe(container);
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          container.classList.toggle("is-floating", entry.isIntersecting);
+        });
+
+        observer.observe(container);
+      } else {
+        container.classList.add("is-floating");
+      }
     }
   }
 </script>

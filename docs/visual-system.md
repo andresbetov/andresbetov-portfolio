@@ -86,10 +86,11 @@ repository.
   decision.
 - The “Beyond the featured work” card particles are an inline SVG
   (`src/assets/beyond-featured-work-particles.svg`). Each particle gets a
-  random path, duration, phase and direction at runtime so the field does not
-  move in groups. The motion is decorative, clipped by the card, and paused
-  while the card is off screen; the page-wide particle field stays static, and
-  the global reduced-motion override neutralizes the card drift.
+  random smooth path, duration, phase and direction at runtime, and its path is
+  refreshed after every cycle so the field never settles into groups. The
+  motion is JS-driven and decorative, clipped by the card, and paused while the
+  card is off screen; without JavaScript or with reduced motion the particles
+  stay static. The page-wide particle field stays static.
 - Layer order: atmosphere `0`, main `1`, header `20`, skip link `100`.
   Decorative atmosphere and seams are `aria-hidden`.
 
