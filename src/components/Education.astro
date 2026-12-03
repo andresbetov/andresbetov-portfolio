@@ -77,6 +77,11 @@ import { educationSection, institutions } from "../data/education";
     --education-glow-center: calc(
       var(--education-glow-left) + var(--education-glow-width) / 2
     );
+    --education-hatch-duration: 3.5s;
+
+    /* The hatch pattern repeats horizontally every 28px (1.75rem); drifting
+       by exactly one pattern period makes the loop seamless. */
+    --education-hatch-period: 1.75rem;
 
     position: relative;
     overflow: clip;
@@ -203,7 +208,8 @@ import { educationSection, institutions } from "../data/education";
     background-size: 100% 100%;
     opacity: 0.7;
     pointer-events: none;
-    animation: education-hatch-drift 18s linear infinite;
+    animation: education-hatch-drift var(--education-hatch-duration) linear
+      infinite;
   }
 
   .education-hatch-ecci {
@@ -226,7 +232,7 @@ import { educationSection, institutions } from "../data/education";
     }
 
     to {
-      background-position: 1.75rem 0;
+      background-position: var(--education-hatch-period) 0;
     }
   }
 
