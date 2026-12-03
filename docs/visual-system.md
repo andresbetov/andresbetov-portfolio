@@ -1,0 +1,139 @@
+# Visual system
+
+Durable source of truth for layout, spacing, anchors, atmosphere, and
+responsive behavior. Measurements in `docs/evidence/` are historical snapshots;
+this file records the decisions that should survive future slices.
+
+Review screenshots and `verify` logs belong in the PR or CI artifact, not in the
+repository.
+
+## Breakpoints and shell
+
+| Range        | Name    | Notes                               |
+| :----------- | :------ | :---------------------------------- |
+| `< 768px`    | Mobile  | 20px layout gutter; 80px grid cell  |
+| `768–1199px` | Tablet  | 40px layout gutter; 96px grid cell  |
+| `≥ 1200px`   | Desktop | 120px layout gutter; 96px grid cell |
+| `≥ 1360px`   | Desktop | Hero orbit becomes visible          |
+
+- The content shell is `min(100% - 2 × gutter, 75rem)`.
+- Breakpoints are written as `(width >= 768px)`, `(width >= 1200px)`, etc., so
+  the tablet range ends before the desktop gutter change.
+- The header is in normal flow and scrolls away. `--header-offset` is 93px on
+  mobile/tablet and 97px on desktop (top padding, nav height, 12px gap, 1px
+  rule). If the header becomes fixed or sticky, every anchor offset must add
+  `--header-offset`; see “Navigation and anchors”.
+
+## Vertical rhythm
+
+| Measurement                       | Mobile | Tablet | Desktop |
+| :-------------------------------- | -----: | -----: | ------: |
+| Section boundary gap              |   80px |   96px |   120px |
+| Seam → section indicator          |   33px | 41.5px |    55px |
+| Hero nav row → hero content       |   80px |   96px |   120px |
+| Hero actions → Projects seam      |   80px |   96px |   120px |
+| Opener → card / featured project  | 4.5rem | 5.5rem |    7rem |
+| Last card → next section boundary |   5rem |   6rem |  7.5rem |
+
+- `.section-seam` marks the top of Experience, Education, Projects, and the
+  Footer. It is a 1px amber gradient inset to the content shell; the Footer
+  seam is full-bleed.
+- Experience and Education use `3.4375rem` desktop, `2.5938rem` tablet, and
+  `2.0625rem` mobile top padding so the seam sits 55/41.5/33px above the
+  indicator.
+- Projects uses the same three top-padding values so its new seam matches the
+  other sections. Its bottom padding stays `2.5rem`.
+- The “Beyond the featured work” block is tuned so the visual gap above and
+  below is 120/96/80px, measured from the bottom of the last perceptible
+  stacked layer.
+
+## Hero
+
+- The hero content is vertically centered between the bottom of the nav row and
+  the Projects seam. The section uses equal 80/96/120px spacing above and below
+  the content.
+- The top padding subtracts the header’s 12px gap and 1px rule: the measured
+  gap starts at the nav row, not at the header border.
+- The “SCROLL ↓ 01 SELECTED WORK” cue was removed deliberately. Do not
+  reintroduce it without a design decision; the Projects seam is the separator.
+- Hero name sizes: `11.9375rem` desktop, `8.75rem` tablet, and
+  `calc(100cqi / 4.92)` with `wdth 93` on mobile. The mobile fluid size is the
+  only responsive title fit.
+- The orbit canvas is 1440 × 900px and is only shown at `≥ 1360px`.
+
+## Section titles
+
+- Section openers own the fluid fit: `calc(100cqi / 9.95)` at `≥ 768px` and
+  `calc(100cqi / 5.68)` on mobile.
+- The contact opener is excluded from the fluid rule and keeps its own
+  multi-line sizing.
+- Each section title keeps its stable H2 id for `aria-labelledby`; navigation
+  targets the indicator instead (see below).
+- Comments beside the magic divisors record the measured em widths. Keep those
+  comments if the typeface or width axis changes.
+
+## Atmosphere
+
+- The Hero glows live on a 1440px composition and fade by `75rem` desktop,
+  `69.5625rem` tablet, and `69.0625rem` mobile. The mask is on a full-width
+  layer so glow blur can bleed past the composition.
+- The particle field is 270rem wide (three 90rem tiles), centred on the page,
+  and tiles across that width and down the page. It runs behind every main
+  section and stops visually at the Footer because the Footer paints an opaque
+  gradient over it.
+- There is no section-local Projects particle layer; the removed
+  `projects-particles-*.svg` assets should not be restored without a new
+  decision.
+- Layer order: atmosphere `0`, main `1`, header `20`, skip link `100`.
+  Decorative atmosphere and seams are `aria-hidden`.
+
+## Featured project stacks
+
+| Project            | 768–1199px                  | 1200–1439px         | ≥ 1440px / mobile         |
+| :----------------- | :-------------------------- | :------------------ | :------------------------ |
+| Elara              | Compact cells, left-aligned | Compact desktop row | Compact / two-column grid |
+| Portfolio Engine   | Compact, 10px cell padding  | Distributed cells   | Compact / two-column grid |
+| S&P 500 Volatility | Compact, default padding    | Distributed cells   | Compact / two-column grid |
+
+- In the compact tablet state the pill fills the row, cells keep their natural
+  width, and the remaining pill width stays empty.
+- Portfolio uses 10px horizontal cell padding at 768–1199px because its five
+  labels need 647px naturally and the pill is 630px at the 768px boundary. S&P
+  500 totals 515px and uses the default 14px padding.
+- The 1200–1439px distribution is retained only for S&P 500 and Portfolio,
+  where the explore area becomes a column. Elara is already in its desktop row
+  at that width. Revisit this band if the three projects should match exactly.
+- The mobile stacks are two-column grids; S&P’s first cell spans both columns
+  and Portfolio’s last cell does the same.
+
+## Navigation and anchors
+
+| Link             | Target element                 | Heading for aria-labelledby |
+| :--------------- | :----------------------------- | :-------------------------- |
+| `#01-projects`   | Projects indicator `<p>`       | `#projects-title`           |
+| `#02-experience` | Experience indicator `<p>`     | `#experience`               |
+| `#03-education`  | Education indicator `<p>`      | `#education`                |
+| `#04-contact`    | Footer contact indicator `<p>` | `#contact`                  |
+
+- `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
+  filtering `#04-contact`.
+- The indicator carries `data-nav-focus-target` and `scroll-margin-block-start:
+48px`. The click enhancement adds `tabindex="-1"` and focuses it without
+  scrolling; direct hash navigation still works without JavaScript.
+- Because the header scrolls away, 48px is measured from the viewport top. A
+  future fixed/sticky header must use
+  `calc(var(--header-offset) + 48px)` instead.
+- The public contact address is `contact@andresbetov.com`. `site.email` feeds
+  the Hero/menu action and `footer.email` feeds the Footer; keep both aligned
+  until they are consolidated into one source.
+
+## QA and evidence policy
+
+- Minimum browser matrix: 375px and 1440px, plus the affected breakpoint
+  (768, 1024, 1200, 1360, or 1440) for responsive changes.
+- Check `document.documentElement.scrollWidth === innerWidth`, console errors,
+  every internal anchor target, the `mailto:` address, and the mobile menu.
+- Respect `prefers-reduced-motion`; the global override is intentional.
+- Attach before/after screenshots and `verify` logs to the PR or CI artifact.
+  Do not commit new files under `docs/evidence/`; that directory is a
+  historical archive. Record durable decisions here instead.

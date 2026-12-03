@@ -19,13 +19,14 @@ This is a static Astro portfolio. The shell, Hero, Elara, Portfolio Construction
 - CI deploys the verified artifact: development on `develop`, production on `main`. Deployment belongs to CI; use local deploy commands only for documented recovery.
 - Treat `dist/`, `.astro/`, `node_modules/`, and `.wrangler/` as generated. Edit their sources.
 - Shared agent instructions live in `AGENTS.md` and `docs/agents/`. `.opencode/` is personal and gitignored; put shared project configuration in a committed file.
+- Do not commit ad-hoc screenshots or `verify` logs. Attach them to the PR or CI artifact. `docs/evidence/` is a historical archive; durable visual decisions live in `docs/visual-system.md`.
 
 ## Definition of done
 
 1. `npm run verify` passes.
-2. For UI changes, run `npm run dev` and check the page at 375px and 1440px with the `browse` MCP; check console errors, links, and internal anchors.
+2. For UI changes, run `npm run dev` and check the page at 375px and 1440px with the `browse` MCP; check console errors, links, and internal anchors. For a breakpoint-specific change, also check that breakpoint.
 3. The diff matches the agreed slice and excludes unrequested scope.
-4. The PR includes evidence: the `verify` result and, for UI changes, before/after screenshots. Use `@pr`.
+4. The PR description includes evidence: the `verify` result and, for UI changes, before/after screenshots (attached to the PR or CI artifact, not committed). Use `@pr`.
 5. A fresh reviewer has checked it, or the change is trivial.
 
 ## Working style
@@ -71,4 +72,5 @@ Single-context: root `GLOSSARY.md`; ADRs live in `docs/adr/` when present. See `
 - `package.json` — scripts.
 - `.github/workflows/ci-cd.yml` — CI/CD.
 - `docs/agents/` — issue tracker, domain docs, triage labels.
-- `docs/evidence/` — browser screenshots for implemented slices.
+- `docs/visual-system.md` — durable layout, spacing, anchor, atmosphere, and breakpoint decisions.
+- `docs/evidence/` — historical archive of earlier visual QA; do not add new files.
