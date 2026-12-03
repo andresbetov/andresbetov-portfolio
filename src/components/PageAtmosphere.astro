@@ -1,16 +1,18 @@
 ---
 // Decorative atmosphere shared by the shell. Glow positions and blur come from
 // the Hero Glows frame (desktop 394:232, tablet 515:3, mobile 515:271). The
-// glows stay on the 1440px composition; the particle field is full-bleed and
-// continues into the Featured area so there is no fixed-canvas edge.
+// glows fade out below the Hero; the particle field runs the full page and
+// sits behind every section until the opaque Footer covers it.
 ---
 
 <div class="page-atmosphere" aria-hidden="true">
-  <div class="page-atmosphere-canvas">
-    <span class="page-atmosphere-glow page-atmosphere-glow-hub"></span>
-    <span class="page-atmosphere-glow page-atmosphere-glow-name"></span>
-    <span class="page-atmosphere-glow page-atmosphere-glow-orbit"></span>
-    <span class="page-atmosphere-glow page-atmosphere-glow-bridge"></span>
+  <div class="page-atmosphere-glows">
+    <div class="page-atmosphere-canvas">
+      <span class="page-atmosphere-glow page-atmosphere-glow-hub"></span>
+      <span class="page-atmosphere-glow page-atmosphere-glow-name"></span>
+      <span class="page-atmosphere-glow page-atmosphere-glow-orbit"></span>
+      <span class="page-atmosphere-glow page-atmosphere-glow-bridge"></span>
+    </div>
   </div>
   <div class="page-atmosphere-particles"></div>
 </div>
@@ -19,7 +21,6 @@
   .page-atmosphere {
     --atmosphere-fade-start: 53.75rem;
     --atmosphere-fade-end: 75rem;
-    --atmosphere-particles-height: 75rem;
 
     position: absolute;
     z-index: var(--z-atmosphere);
@@ -27,10 +28,16 @@
     inset-inline: 0;
     overflow: hidden;
     pointer-events: none;
+  }
 
-    /* Fade the whole atmosphere near the Hero bottom and into the Featured
-       seam. The mask is on the full-width layer, not the 1440px canvas, so the
-       glows can still paint beyond the composition at wider viewports. */
+  /* Only the Hero glows fade out; the particle field below is separate so it
+     can continue past the Featured seam. The mask is on a full-width layer,
+     not the 1440px canvas, so the glows still bleed past the composition. */
+  .page-atmosphere-glows {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--atmosphere-fade-end);
     mask-image: linear-gradient(
       180deg,
       var(--color-mask) 0%,
@@ -48,24 +55,25 @@
     transform: translateX(-50%);
   }
 
-  /* Full-bleed particle field. The 1440px image repeats on wider viewports,
-     so the field does not stop at the canvas edge. */
+  /* Full-page particle field, one composition width past each side of the page
+     (1440px + 100% + 100%). It runs behind every section; the Footer's opaque
+     background covers it, so stars stop at the contact area. */
   .page-atmosphere-particles {
     position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: var(--atmosphere-particles-height);
+    inset-block: 0;
+    left: 50%;
+    inline-size: 270rem;
     background-image: url("/images/hero-particles.svg");
     background-position: top center;
     background-repeat: repeat;
     background-size: 90rem 56.25rem;
+    transform: translateX(-50%);
   }
 
   @media (width >= 768px) and (width < 1200px) {
     .page-atmosphere {
       --atmosphere-fade-start: 48.3125rem;
       --atmosphere-fade-end: 69.5625rem;
-      --atmosphere-particles-height: 69.5625rem;
     }
   }
 
@@ -73,7 +81,6 @@
     .page-atmosphere {
       --atmosphere-fade-start: 47.8125rem;
       --atmosphere-fade-end: 69.0625rem;
-      --atmosphere-particles-height: 69.0625rem;
     }
   }
 

@@ -35,21 +35,22 @@ import { hero } from "../data/hero";
   </div>
 
   <HeroOrbit />
-
-  <div class="hero-scroll shell-container">
-    <span class="hero-scroll-node" aria-hidden="true">
-      <img src="/icons/hero/scroll-node.svg" width="27" height="27" alt="" />
-    </span>
-    <span class="hero-scroll-rule" aria-hidden="true"></span>
-    <span class="hero-scroll-meta type-code-caps-m">{hero.scrollCue}</span>
-  </div>
 </section>
 
 <style>
   .hero {
+    --hero-block-space: 5rem;
+    --hero-top-space: calc(
+      var(--hero-block-space) - var(--header-gap) - var(--header-rule-height)
+    );
+
     position: relative;
     overflow: clip;
-    padding-block-end: 2.5rem;
+
+    /* The header keeps a 12px gap plus its 1px rule below the nav row. Take
+       that out of the top padding so the nav row and the Projects seam sit
+       the same distance from the hero content. */
+    padding-block: var(--hero-top-space) var(--hero-block-space);
   }
 
   .hero-content {
@@ -58,7 +59,6 @@ import { hero } from "../data/hero";
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding-block-start: 2.5rem;
     gap: 1.25rem;
   }
 
@@ -150,45 +150,6 @@ import { hero } from "../data/hero";
     line-height: 1.75rem;
   }
 
-  .hero-scroll {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    margin-block-start: 2.5rem;
-    gap: var(--space-16);
-  }
-
-  .hero-scroll-node {
-    position: relative;
-    display: inline-flex;
-    inline-size: 0.4375rem;
-    block-size: 0.4375rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-scroll-node img {
-    max-inline-size: none;
-  }
-
-  .hero-scroll-rule {
-    flex: 1;
-    block-size: 1px;
-    background-image: linear-gradient(
-      90deg,
-      var(--color-line-amber) 0%,
-      var(--color-line-ink-mid) 35%,
-      var(--color-line-ink-end) 100%
-    );
-  }
-
-  .hero-scroll-meta {
-    color: var(--color-text-secondary);
-    white-space: pre;
-  }
-
   @media (width < 352px) {
     .hero-role {
       white-space: normal;
@@ -196,8 +157,15 @@ import { hero } from "../data/hero";
   }
 
   @media (width <= 767.98px) {
-    /* Match the 353px mobile name block in node 515:402. */
+    .hero-content {
+      container-type: inline-size;
+    }
+
+    /* BERMÚDEZ is 4.9075em at wdth 93; 4.92 leaves a sub-pixel to ~2px
+       guard so the widest line fills the phone shell. The tablet/desktop
+       hero sizes above are unchanged. */
     .hero-name {
+      font-size: calc(100cqi / 4.92);
       font-variation-settings:
         "opsz" 14,
         "wdth" 93;
@@ -205,8 +173,11 @@ import { hero } from "../data/hero";
   }
 
   @media (width >= 768px) {
+    .hero {
+      --hero-block-space: 6rem;
+    }
+
     .hero-content {
-      padding-block-start: 3.5rem;
       gap: var(--space-24);
     }
 
@@ -221,19 +192,11 @@ import { hero } from "../data/hero";
     .hero-statement {
       font-size: 1.125rem;
     }
-
-    .hero-scroll {
-      margin-block-start: 3.5rem;
-    }
   }
 
   @media (width >= 1200px) {
     .hero {
-      padding-block-end: 2.8125rem;
-    }
-
-    .hero-content {
-      padding-block-start: 2.75rem;
+      --hero-block-space: 7.5rem;
     }
 
     .hero-name {
@@ -246,10 +209,6 @@ import { hero } from "../data/hero";
 
     .hero-statement {
       max-inline-size: 40rem;
-    }
-
-    .hero-scroll {
-      margin-block-start: 2.75rem;
     }
   }
 </style>

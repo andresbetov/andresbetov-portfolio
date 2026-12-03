@@ -4,7 +4,9 @@ import { footer } from "../data/footer";
 import { navigation } from "../data/navigation";
 import { site } from "../data/site";
 
-const footerNavigation = navigation.filter((item) => item.href !== "#contact");
+const footerNavigation = navigation.filter(
+  (item) => item.href !== "#04-contact",
+);
 ---
 
 <footer class="footer" aria-labelledby="contact">
@@ -17,6 +19,7 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
       <div class="footer-contact">
         <SectionOpener
           id="contact"
+          indicatorId="04-contact"
           index={footer.index}
           label={footer.label}
           title={footer.title}
@@ -627,6 +630,10 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
       padding-block: 2.5rem;
     }
 
+    .footer-actions {
+      container-type: inline-size;
+    }
+
     .footer-glow {
       inset-block-start: 20.371rem;
       inset-inline-start: calc(var(--footer-shell-left) - 11.875rem);
@@ -644,14 +651,15 @@ const footerNavigation = navigation.filter((item) => item.href !== "#contact");
     }
 
     .footer-email {
-      inline-size: auto;
+      inline-size: 100%;
       max-inline-size: 100%;
       gap: var(--space-8);
     }
 
     .footer-email-label {
       flex: 1;
-      font-size: clamp(1.3125rem, 6.7vw, 1.625rem);
+      font-size: clamp(1.3125rem, 6.7vw, 1.75rem);
+      font-size: clamp(1.3125rem, calc((100cqi - 2rem) / 11.4), 1.75rem);
       font-variation-settings:
         "opsz" 14,
         "wdth" 90;

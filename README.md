@@ -51,6 +51,9 @@ src/
   layouts/              Page layouts
   pages/                Static routes
   styles/               Design tokens, self-hosted fonts, and global styles
+docs/
+  visual-system.md      Durable visual decisions and responsive invariants
+  agents/               Issue tracker, domain, and triage configuration
 ```
 
 Empty placeholder directories are intentionally not committed. `public/` contains the
@@ -94,8 +97,9 @@ subagents.
 ## Quality checks
 
 `npm run verify` runs Prettier check, ESLint, Stylelint, Astro Check and the static build.
-The build only compiles the site; layout and responsive behavior are checked in a browser,
-and screenshots for implemented slices live in `docs/evidence/`.
+The build only compiles the site; layout and responsive behavior are checked in a browser.
+Before/after screenshots and `verify` logs belong in the PR or CI artifact, not in the
+repository. Durable layout and responsive decisions live in `docs/visual-system.md`.
 
 There is intentionally **no automated test suite** at this stage. Tests will be added only
 for concrete processes or flows where they provide real value — for example, content
@@ -108,15 +112,18 @@ exist.
 A code change is ready for review when:
 
 1. `npm run verify` passes.
-2. UI changes have been checked at 375px and 1440px in a browser, including console errors
-   and link behavior.
+2. UI changes have been checked at 375px and 1440px in a browser, plus the affected
+   breakpoint for breakpoint-specific work, including console errors and link behavior.
 3. The diff matches the agreed slice and contains no unrequested scope.
-4. The PR includes evidence: the `verify` result and, for UI changes, before/after
-   screenshots.
+4. The PR description includes evidence: the `verify` result and, for UI changes,
+   before/after screenshots attached to the PR or CI artifact. Screenshots and logs are not
+   committed to the repository.
 5. A fresh reviewer has checked it against the brief, or the change is trivial.
 
-`#projects` resolves to the Projects section; `#experience`, `#education`, and `#contact`
-resolve to their section-opener headings.
+`#01-projects`, `#02-experience`, `#03-education`, and `#04-contact` resolve to
+the section indicators. The section headings keep their own ids for
+`aria-labelledby`. Layout, spacing, atmosphere, and breakpoint invariants are recorded in
+[`docs/visual-system.md`](docs/visual-system.md).
 
 ## Package compatibility notes
 

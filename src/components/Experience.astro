@@ -11,7 +11,12 @@ import { experience, experienceSection } from "../data/experience";
   <div class="section-grid experience-grid" aria-hidden="true"></div>
 
   <div class="experience-content shell-container">
-    <SectionOpener id="experience" {...experienceSection} balanced />
+    <SectionOpener
+      id="experience"
+      indicatorId="02-experience"
+      {...experienceSection}
+      balanced
+    />
 
     <Card class="experience-card" labelledby="experience-role">
       <span
@@ -78,7 +83,7 @@ import { experience, experienceSection } from "../data/experience";
 
     position: relative;
     overflow: clip;
-    padding-block: 3.4375rem 4.25rem;
+    padding-block: 3.4375rem 7.5rem;
   }
 
   .experience-glow {
@@ -106,7 +111,7 @@ import { experience, experienceSection } from "../data/experience";
     z-index: 2;
     display: flex;
     flex-direction: column;
-    gap: 4.6875rem;
+    gap: 7rem;
   }
 
   .experience-card-border {
@@ -285,7 +290,7 @@ import { experience, experienceSection } from "../data/experience";
       --experience-glow-offset: 10rem;
       --experience-glow-width: 35rem;
 
-      padding-block: 2.5938rem var(--space-56);
+      padding-block: 2.5938rem 6rem;
     }
 
     .experience-glow {
@@ -301,7 +306,7 @@ import { experience, experienceSection } from "../data/experience";
     }
 
     .experience-content {
-      gap: 2.5rem;
+      gap: 5.5rem;
     }
 
     :global(.card.experience-card) {
@@ -325,7 +330,7 @@ import { experience, experienceSection } from "../data/experience";
       --experience-glow-offset: 11.875rem;
       --experience-glow-width: 26.25rem;
 
-      padding-block: 2.0625rem var(--space-40);
+      padding-block: 2.0625rem 5rem;
     }
 
     .experience-glow {
@@ -341,7 +346,7 @@ import { experience, experienceSection } from "../data/experience";
     }
 
     .experience-content {
-      gap: 2rem;
+      gap: 4.5rem;
     }
 
     :global(.card.experience-card) {

@@ -119,10 +119,14 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
 <style>
   .portfolio-engine {
     --glow-offset: 11.25rem;
+    --portfolio-shell-left: max(
+      var(--layout-gutter),
+      (100% - var(--layout-max-width)) / 2
+    );
 
     position: relative;
     overflow: clip;
-    padding-block: 5rem var(--space-40);
+    padding-block: 5rem 0;
     margin-block-start: var(--space-40);
   }
 
@@ -130,10 +134,7 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
     position: absolute;
     z-index: 0;
     inset-block-start: 12rem;
-    inset-inline-start: calc(
-      max(var(--layout-gutter), (100% - var(--layout-max-width)) / 2) -
-        var(--glow-offset)
-    );
+    inset-inline-start: calc(var(--portfolio-shell-left) - var(--glow-offset));
     inline-size: 40rem;
     block-size: 28.75rem;
     border-radius: 50%;
@@ -146,11 +147,17 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
     pointer-events: none;
   }
 
+  /*
+   * The mask center is the glow center; the background is offset by half a
+   * cell so a cell center lands on the glow. Both track the centered shell.
+   */
   .portfolio-engine-grid {
-    --grid-mask-x: 16.25rem;
-    --grid-mask-y: 32.655rem;
+    --grid-mask-x: calc(var(--portfolio-shell-left) + 8.75rem);
+    --grid-mask-y: 26.375rem;
     --grid-mask-width: 34.375rem;
     --grid-mask-height: 25.625rem;
+
+    background-position: calc(var(--portfolio-shell-left) + 5.75rem) 23.375rem;
   }
 
   .portfolio-engine-content {
@@ -349,10 +356,12 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
     }
 
     .portfolio-engine-grid {
-      --grid-mask-x: 10rem;
-      --grid-mask-y: 37.5rem;
+      --grid-mask-x: calc(var(--portfolio-shell-left) + 7.5rem);
+      --grid-mask-y: 31.5rem;
       --grid-mask-width: 28.125rem;
       --grid-mask-height: 22.5rem;
+
+      background-position: calc(var(--portfolio-shell-left) + 4.5rem) 28.5rem;
     }
 
     .portfolio-engine-meta {
@@ -380,12 +389,6 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
       inline-size: 100%;
     }
 
-    .portfolio-engine-stack-cell {
-      min-inline-size: 0;
-      flex: 1 1 auto;
-      padding-inline: var(--space-12);
-    }
-
     .portfolio-engine-explore {
       flex-direction: column;
       align-items: stretch;
@@ -399,6 +402,20 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
     .portfolio-engine-link {
       inline-size: auto;
       min-inline-size: 0;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .portfolio-engine-stack-cell {
+      padding-inline: var(--space-10);
+    }
+  }
+
+  @media (width >= 1200px) and (width < 1440px) {
+    .portfolio-engine-stack-cell {
+      min-inline-size: 0;
+      flex: 1 1 auto;
+      padding-inline: var(--space-12);
     }
   }
 
@@ -416,10 +433,12 @@ const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
     }
 
     .portfolio-engine-grid {
-      --grid-mask-x: 2.5rem;
-      --grid-mask-y: 31.25rem;
+      --grid-mask-x: calc(var(--portfolio-shell-left) + 1.25rem);
+      --grid-mask-y: 26rem;
       --grid-mask-width: 18.75rem;
       --grid-mask-height: 16.25rem;
+
+      background-position: calc(var(--portfolio-shell-left) - 1.25rem) 23.5rem;
     }
 
     .portfolio-engine-meta {

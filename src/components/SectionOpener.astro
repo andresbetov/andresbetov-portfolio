@@ -1,6 +1,7 @@
 ---
 interface Props {
   id: string;
+  indicatorId: string;
   index: string;
   label: string;
   title: string;
@@ -11,6 +12,7 @@ interface Props {
 
 const {
   id,
+  indicatorId,
   index,
   label,
   title,
@@ -31,7 +33,11 @@ const titleStart = titleParts.join(" ");
     isContact && "section-opener-contact",
   ]}
 >
-  <p class="section-opener-eyebrow type-code-caps-m">
+  <p
+    class="section-opener-eyebrow type-code-caps-m"
+    id={indicatorId}
+    data-nav-focus-target
+  >
     <span class="section-opener-index">{index}</span>
     <span class="section-opener-dash" aria-hidden="true"></span>
     <span class="section-opener-label">{label}</span>
@@ -79,6 +85,7 @@ const titleStart = titleParts.join(" ");
     display: flex;
     align-items: center;
     margin: 0;
+    scroll-margin-block-start: var(--space-48);
     gap: var(--space-14);
   }
 
@@ -130,11 +137,18 @@ const titleStart = titleParts.join(" ");
     margin-block-start: 1.5rem;
   }
 
-  @media (width >= 1200px) {
-    .section-opener-title {
-      /* The 1440px frame is 10.1em wide; keep the title on one line as the
-         viewport narrows before the 1200px desktop layout. */
-      font-size: min(var(--type-section-size), calc((100vw - 15rem) / 10.1));
+  @media (width >= 768px) {
+    .section-opener:not(.section-opener-contact) {
+      container-type: inline-size;
+    }
+
+    /* The widest title measures 9.9373em at wdth 88; 9.95 leaves a
+       1.0-1.5px guard across the 688-1200px content shells, so the same
+       rule covers tablet and desktop: all three titles keep one line and
+       the widest ends at the content edge. The contact opener is excluded:
+       it keeps its own multi-line sizing. */
+    .section-opener:not(.section-opener-contact) .section-opener-title {
+      font-size: calc(100cqi / 9.95);
       line-height: 1;
     }
   }
@@ -228,6 +242,19 @@ const titleStart = titleParts.join(" ");
 
     .section-opener-contact .section-opener-title {
       font-size: 2.75rem;
+    }
+
+    .section-opener:not(.section-opener-contact) {
+      container-type: inline-size;
+    }
+
+    /* The widest mobile word (ENGINEERING) measures 5.6595em at wdth 88;
+       5.68 leaves about 1px at the 350px phone shell, so the first word fills
+       the line and the second word wraps to its own line. The contact opener
+       is excluded: it keeps its own multi-line sizing. */
+    .section-opener:not(.section-opener-contact) .section-opener-title {
+      font-size: calc(100cqi / 5.68);
+      line-height: 1;
     }
   }
 </style>
