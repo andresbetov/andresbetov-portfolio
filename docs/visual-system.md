@@ -232,6 +232,18 @@ repository.
   the Hero/menu action and `footer.email` feeds the Footer; keep both aligned
   until they are consolidated into one source.
 
+## Footer wordmark
+
+- The wordmark is outline-only when `-webkit-text-stroke` is supported. A
+  duplicate pseudo-element carries a near-white/lilac 2px stroke, clipped by a
+  narrow mask band that travels across the wordmark; the fill is never shown.
+- The mask image is 300% of the wordmark width and moves from 100% to 0%, so the
+  band crosses the letters once every 8 seconds (2.4s sweep, 5.6s rest). The
+  blend is a soft 7.5%-wide band with a lilac drop-shadow.
+- The sweep runs only while the wordmark is at least half visible and pauses off
+  screen. Reduced motion removes the animation; without mask support the static
+  outline remains.
+
 ## QA and evidence policy
 
 - Minimum browser matrix: 375px and 1440px, plus the affected breakpoint
