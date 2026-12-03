@@ -46,6 +46,7 @@ npm run dev
 
 ```text
 src/
+  assets/               Build-time SVG sources inlined into components
   components/           Shell, Hero, Section, and reusable UI components
   data/                 Site metadata, navigation, section, and Featured project content
   layouts/              Page layouts
@@ -57,8 +58,9 @@ docs/
 ```
 
 Empty placeholder directories are intentionally not committed. `public/` contains the
-self-hosted fonts, Hero icons and particles, the CV, and the Workers `_headers` rule.
-`src/content/` and `src/lib/` are deferred until their first real files need them.
+self-hosted fonts, Hero icons and the page particle field, the CV, and the Workers
+`_headers` rule. `src/assets/` holds SVG sources inlined at build time. `src/content/` and
+`src/lib/` are deferred until their first real files need them.
 
 ## Agent configuration
 

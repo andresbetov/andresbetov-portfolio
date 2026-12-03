@@ -1,5 +1,7 @@
 ---
 import Card from "./Card.astro";
+// Inlined so each card particle can drift on its own timeline.
+import particlesSvg from "../assets/beyond-featured-work-particles.svg?raw";
 import { beyondFeaturedWork } from "../data/beyond-featured-work";
 
 const { action, description, eyebrow, title } = beyondFeaturedWork;
@@ -13,7 +15,11 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     <Card class="beyond-card" labelledby="beyond-featured-work-title">
       <span class="beyond-glow beyond-glow-start" aria-hidden="true"></span>
       <span class="beyond-glow beyond-glow-end" aria-hidden="true"></span>
-      <span class="beyond-particles" aria-hidden="true"></span>
+      <span
+        class="beyond-particles"
+        aria-hidden="true"
+        set:html={particlesSvg}
+      />
 
       <div class="beyond-copy">
         <p class="beyond-eyebrow type-code-caps-m">
@@ -133,10 +139,61 @@ const { action, description, eyebrow, title } = beyondFeaturedWork;
     inset-inline-start: 0;
     inline-size: 75rem;
     block-size: 18.125rem;
-    background-image: url("/images/beyond-featured-work-particles.svg");
-    background-repeat: no-repeat;
-    background-size: 75rem 18.125rem;
     pointer-events: none;
+  }
+
+  .beyond-particles :global(svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Stagger the drift so the field never moves as one block. */
+  .beyond-particles :global(.particles > *) {
+    animation: beyond-particle-drift 8s ease-in-out infinite;
+  }
+
+  .beyond-particles :global(.particles > :nth-child(4n)) {
+    animation-duration: 10s;
+    animation-delay: -5s;
+  }
+
+  .beyond-particles :global(.particles > :nth-child(4n + 1)) {
+    animation-duration: 7s;
+    animation-delay: -3s;
+  }
+
+  .beyond-particles :global(.particles > :nth-child(4n + 2)) {
+    animation-duration: 9s;
+    animation-delay: -7s;
+  }
+
+  /* Reverse half the field so the drift does not read as one wave. */
+  .beyond-particles :global(.particles > :nth-child(2n)) {
+    animation-direction: reverse;
+  }
+
+  @keyframes beyond-particle-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    20% {
+      transform: translate(10px, -15px);
+    }
+
+    45% {
+      transform: translate(18px, -2px);
+    }
+
+    70% {
+      transform: translate(6px, 13px);
+    }
+
+    90% {
+      transform: translate(-8px, 6px);
+    }
   }
 
   .beyond-copy {
