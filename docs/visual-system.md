@@ -54,8 +54,8 @@ repository.
 | :-------------------------------- | -----: | -----: | ------: |
 | Section boundary gap              |   80px |   96px |   120px |
 | Seam → section indicator          |   33px | 41.5px |    55px |
-| Hero nav row → hero content       |   80px |   96px |   120px |
-| Hero actions → Projects seam      |   80px |   96px |   120px |
+| Hero nav row → hero content       |   64px |   80px |   104px |
+| Hero actions → Projects seam      |   96px |  112px |   136px |
 | Opener → card / featured project  | 4.5rem | 5.5rem |    7rem |
 | Last card → next section boundary |   5rem |   6rem |  7.5rem |
 
@@ -73,9 +73,10 @@ repository.
 
 ## Hero
 
-- The hero content is vertically centered between the bottom of the nav row and
-  the Projects seam. The section uses equal 80/96/120px spacing above and below
-  the content.
+- The hero content sits 16px above the vertical center. The nav row → content
+  gap is 64/80/104px and the actions → Projects seam gap is 96/112/136px; the
+  section height is unchanged because the space was moved from the top to the
+  bottom.
 - The top padding subtracts the header’s 12px gap and 1px rule: the measured
   gap starts at the nav row, not at the header border.
 - The “SCROLL ↓ 01 SELECTED WORK” cue was removed deliberately. Do not
@@ -83,8 +84,9 @@ repository.
 - Hero name sizes: `11.9375rem` desktop, `8.75rem` tablet, and
   `calc(100cqi / 4.92)` with `wdth 93` on mobile. The mobile fluid size is the
   only responsive title fit.
-- The orbit canvas is 1440 × 900px, shown at `≥ 1360px`, and nudged 5px from
-  the header offset so its ring center aligns with the hero title center.
+- The orbit canvas is 1440 × 900px, shown at `≥ 1360px`. Its ring center starts
+  5px from the header offset, sits 15% of the two-line title block below the
+  name center, and follows the hero’s 16px top-space reduction.
 - Hero actions hover: the inverse “View CV” button shifts to a lavender-tinted
   off-white and moves its arrow 2px up-right; Contact and social buttons reuse
   the dark link edge tint, faint surface fill and icon brightening. Footer
