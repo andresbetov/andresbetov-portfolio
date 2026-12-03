@@ -76,10 +76,10 @@ repository.
   only responsive title fit.
 - The orbit canvas is 1440 × 900px, shown at `≥ 1360px`, and nudged 5px from
   the header offset so its ring center aligns with the hero title center.
-- Hero actions hover: the inverse “View CV” button shifts to a cooler off-white
-  and moves its arrow 2px up-right; Contact and social buttons reuse the dark
-  link edge tint, faint surface fill and icon brightening. Footer actions are
-  unchanged.
+- Hero actions hover: the inverse “View CV” button shifts to a lavender-tinted
+  off-white and moves its arrow 2px up-right; Contact and social buttons reuse
+  the dark link edge tint, faint surface fill and icon brightening. Footer
+  actions are unchanged.
 
 ## Section titles
 
