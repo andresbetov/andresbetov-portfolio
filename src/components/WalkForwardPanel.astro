@@ -9,10 +9,17 @@ const maxTick = Number(ticks[ticks.length - 1]);
 const baselineRatio = baseline / maxTick;
 const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
 const yLabels = [...ticks].reverse();
+
+// B anchors the baseline; A (this engine) and C follow.
+const revealDelays: Record<string, number> = { B: 380, A: 630, C: 880 };
+const revealSeries = series.map((item) => ({
+  ...item,
+  delay: revealDelays[item.key] ?? 0,
+}));
 ---
 
 <EvidencePanel description={description}>
-  <div class="walk">
+  <div class="walk" data-walk-reveal>
     <p class="walk-label">{label}</p>
 
     <div class="walk-chart" style={`--series-count: ${series.length};`}>
@@ -35,25 +42,33 @@ const yLabels = [...ticks].reverse();
         <span class="walk-delta">Δ +{delta}</span>
 
         <div class="walk-bars">
-          {series.map((item) => (
+          {revealSeries.map((item) => (
             <div
               class:list={["walk-bar", `walk-bar-${item.color}`]}
-              style={`--bar-ratio: ${item.value / maxTick};`}
+              style={`--bar-ratio: ${item.value / maxTick}; --reveal-delay: ${item.delay}ms;`}
             ></div>
           ))}
         </div>
       </div>
 
       <div class="walk-x-labels" aria-hidden="true">
-        {series.map((item) => (
-          <span class:list={[`walk-text-${item.color}`]}>{item.key}</span>
+        {revealSeries.map((item) => (
+          <span
+            class:list={[`walk-text-${item.color}`, "walk-x-label"]}
+            style={`--reveal-delay: ${item.delay}ms;`}
+          >
+            {item.key}
+          </span>
         ))}
       </div>
     </div>
 
     <ul class="walk-legend">
-      {series.map((item) => (
-        <li class="walk-legend-row">
+      {revealSeries.map((item) => (
+        <li
+          class:list={["walk-legend-row", `walk-row-${item.color}`]}
+          style={`--reveal-delay: ${item.delay}ms;`}
+        >
           <span class:list={["walk-key", `walk-text-${item.color}`]}>
             {item.key}
           </span>
@@ -71,6 +86,95 @@ const yLabels = [...ticks].reverse();
     <p class="walk-note">{note}</p>
   </div>
 </EvidencePanel>
+
+<script>
+  const walk = document.querySelector<HTMLElement>("[data-walk-reveal]");
+
+  if (walk) {
+    const values = Array.from(
+      walk.querySelectorAll<HTMLElement>(".walk-legend-row"),
+    ).flatMap((row) => {
+      const element = row.querySelector<HTMLElement>(".walk-value");
+      const target = Number(element?.textContent?.trim());
+
+      if (!element || !Number.isFinite(target)) {
+        return [];
+      }
+
+      return [
+        {
+          element,
+          target,
+          delay: Number.parseFloat(
+            row.style.getPropertyValue("--reveal-delay"),
+          ),
+        },
+      ];
+    });
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const reveal = () => {
+      walk.classList.add("is-revealed");
+
+      if (prefersReducedMotion) {
+        return;
+      }
+
+      for (const value of values) {
+        value.element.textContent = "0.000";
+      }
+
+      const startedAt = performance.now();
+      const duration = 600;
+      const countOffset = 220;
+
+      const tick = (now: number) => {
+        let running = false;
+
+        for (const value of values) {
+          const progress = Math.min(
+            1,
+            Math.max(
+              0,
+              (now - startedAt - value.delay - countOffset) / duration,
+            ),
+          );
+          const eased = 1 - (1 - progress) ** 3;
+
+          value.element.textContent = (value.target * eased).toFixed(3);
+          running ||= progress < 1;
+        }
+
+        if (running) {
+          requestAnimationFrame(tick);
+        }
+      };
+
+      requestAnimationFrame(tick);
+    };
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      reveal();
+    } else {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          observer.disconnect();
+          reveal();
+        },
+        { threshold: 0.35 },
+      );
+
+      observer.observe(walk);
+    }
+  }
+</script>
 
 <style>
   .walk {
@@ -152,6 +256,15 @@ const yLabels = [...ticks].reverse();
     border-block-start: 1px dashed var(--color-chart-muted);
   }
 
+  :global(.js) .walk-baseline {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.35s ease-out;
+  }
+
+  :global(.js) .walk.is-revealed .walk-baseline {
+    clip-path: inset(0 0 0 0);
+  }
+
   .walk-delta {
     position: absolute;
     inset-block-end: calc(var(--baseline-ratio) * 100% + 0.25rem);
@@ -162,6 +275,17 @@ const yLabels = [...ticks].reverse();
     font-weight: var(--weight-medium);
     line-height: var(--type-chart-label-line-height);
     white-space: nowrap;
+  }
+
+  .walk.is-revealed .walk-delta {
+    transition:
+      opacity 0.35s ease-out 1.38s,
+      transform 0.35s ease-out 1.38s;
+  }
+
+  :global(.js) .walk:not(.is-revealed) .walk-delta {
+    opacity: 0;
+    transform: translateY(4px);
   }
 
   .walk-bars {
@@ -179,6 +303,13 @@ const yLabels = [...ticks].reverse();
     justify-self: center;
     block-size: calc(var(--bar-ratio) * 100%);
     border-radius: 2px 2px 0 0;
+    transform-origin: bottom;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  :global(.js) .walk:not(.is-revealed) .walk-bar {
+    transform: scaleY(0);
   }
 
   .walk-bar::before {
@@ -246,6 +377,15 @@ const yLabels = [...ticks].reverse();
     color: var(--color-chart-amber);
   }
 
+  .walk-x-label {
+    transition: opacity 0.35s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  :global(.js) .walk:not(.is-revealed) .walk-x-label {
+    opacity: 0;
+  }
+
   .walk-legend {
     display: flex;
     flex-direction: column;
@@ -262,6 +402,54 @@ const yLabels = [...ticks].reverse();
     border-block-start: 1px solid var(--color-border-subtle);
     grid-template-columns: 1rem minmax(0, 1fr) auto;
     gap: var(--space-10);
+  }
+
+  .walk.is-revealed .walk-legend-row {
+    animation: walk-row-reveal 0.6s ease-out var(--reveal-delay, 0ms) both;
+  }
+
+  :global(.js) .walk:not(.is-revealed) .walk-legend-row {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .walk-row-blue {
+    --row-tint: color-mix(in srgb, var(--color-chart-blue) 8%, transparent);
+  }
+
+  .walk-row-slate {
+    --row-tint: color-mix(in srgb, var(--color-chart-muted) 8%, transparent);
+  }
+
+  .walk-row-amber {
+    --row-tint: color-mix(in srgb, var(--color-chart-amber) 8%, transparent);
+  }
+
+  @keyframes walk-row-reveal {
+    0% {
+      opacity: 0;
+      background-color: transparent;
+      transform: translateY(6px);
+    }
+
+    10% {
+      opacity: 1;
+      background-color: transparent;
+      transform: translateY(0);
+    }
+
+    30%,
+    70% {
+      opacity: 1;
+      background-color: var(--row-tint);
+      transform: translateY(0);
+    }
+
+    100% {
+      opacity: 1;
+      background-color: transparent;
+      transform: translateY(0);
+    }
   }
 
   .walk-key,
@@ -303,6 +491,29 @@ const yLabels = [...ticks].reverse();
     font-family: var(--font-body);
     font-size: 0.6875rem;
     line-height: 0.875rem;
+  }
+
+  .walk.is-revealed .walk-note {
+    transition:
+      opacity 0.4s ease-out 1.8s,
+      transform 0.4s ease-out 1.8s;
+  }
+
+  :global(.js) .walk:not(.is-revealed) .walk-note {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .walk-bar,
+    .walk-x-label,
+    .walk-legend-row,
+    .walk-baseline,
+    .walk-delta,
+    .walk-note {
+      animation-delay: 0s !important;
+      transition-delay: 0s !important;
+    }
   }
 
   @media (width >= 1200px) and (width < 1440px) {
