@@ -1,5 +1,5 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1202.14" height="291.323" viewBox="0 0 1202.14 291.323" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Particles">
+<svg preserveAspectRatio="none" overflow="visible" width="1202.14" height="291.323" viewBox="0 0 1202.14 291.323" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g class="particles">
 <circle id="Particle" cx="2.78786" cy="268.324" r="1.30231" fill="#AAB8DC" fill-opacity="0.245139"/>
 <circle id="Particle_2" cx="1097.24" cy="264.838" r="1.42089" fill="#AAB8DC" fill-opacity="0.177978"/>
 <circle id="Particle_3" cx="359.7" cy="125.369" r="1.11311" fill="#7B9BFF" fill-opacity="0.453584"/>
