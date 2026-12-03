@@ -19,8 +19,10 @@ repository.
 - The content shell is `min(100% - 2 × gutter, 75rem)`.
 - Breakpoints are written as `(width >= 768px)`, `(width >= 1200px)`, etc., so
   the tablet range ends before the desktop gutter change.
-- The header is fixed above a spacer that preserves the expanded offset, so
-  the content never reflows when the header condenses. The masked gradient
+- With JavaScript, the header is fixed above a spacer that preserves the
+  expanded offset, so the content never reflows when the header condenses.
+  Without JavaScript the header stays in flow and the mobile menu remains
+  visible. The masked gradient
   backdrop and the nav-rule fade start with the first scroll pixel; the height
   condenses after 12px. The backdrop fades into the content below, so the
   transition has no hard edge. `--header-offset` is 93px on mobile/tablet and

@@ -264,6 +264,7 @@ import { navigation } from "../data/navigation";
 
 <style>
   .site-header-spacer {
+    display: none;
     block-size: var(--header-offset);
     pointer-events: none;
   }
@@ -271,12 +272,20 @@ import { navigation } from "../data/navigation";
   .site-header {
     --header-offset-current: var(--header-offset);
 
-    position: fixed;
+    position: relative;
     z-index: var(--z-header);
-    inset-inline: 0;
-    top: 0;
     padding-block-start: var(--header-top);
     transition: padding-block-start 200ms ease;
+  }
+
+  :global(.js) .site-header-spacer {
+    display: block;
+  }
+
+  :global(.js) .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
   }
 
   .site-header::before {
@@ -369,6 +378,7 @@ import { navigation } from "../data/navigation";
     padding-block: var(--space-12);
     gap: var(--space-8);
     color: var(--color-text-secondary);
+    transition: background-color 160ms ease;
   }
 
   .site-link-index {
@@ -509,7 +519,7 @@ import { navigation } from "../data/navigation";
       );
     }
 
-    .site-link.is-active::before {
+    .site-link::before {
       position: absolute;
       inset-block: 0;
       inset-inline-start: 0;
@@ -517,6 +527,13 @@ import { navigation } from "../data/navigation";
       background-color: var(--color-tier-data);
       box-shadow: 0 0 0.5rem var(--color-glow-stack-data);
       content: "";
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+    }
+
+    .site-link.is-active::before {
+      opacity: 1;
     }
 
     .site-link.is-active .site-link-label::after {
