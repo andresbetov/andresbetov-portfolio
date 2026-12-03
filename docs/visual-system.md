@@ -32,12 +32,21 @@ repository.
 
 ### Mobile menu
 
-- The menu is a fixed full-screen overlay inside the header. Opening it locks
-  body scroll and makes `main` and the Footer `inert` plus `aria-hidden`.
-- Opening focuses the first link. Escape, a link click, or a breakpoint change
-  closes it and restores focus to the toggle.
+- With JavaScript, under 768px the menu is a fixed full-screen overlay inside
+  the header. It opens with a top-down `clip-path` reveal (320ms) and closes
+  with the same edge retracting (240ms). The opaque panel never fades, so page
+  content cannot show through it.
+- Opening locks body scroll and makes `main` and the Footer `inert` plus
+  `aria-hidden`. The closed menu is `visibility: hidden`, has pointer events
+  off, and is clipped, so it is out of the tab and accessibility order. The menu
+  is inert while closed.
+- Opening resets the menu scroll and focuses the first link once the overlay is
+  visible. Escape or a link click closes it and returns focus to the toggle. A
+  breakpoint change closes it and focuses the first desktop nav link.
 - The overlay uses the current header offset for its top padding: 93px/97px
   expanded and 69px condensed.
+- The reduced-motion override zeroes the transition delays, so the menu switches
+  instantly between the open and closed states.
 
 ## Vertical rhythm
 
@@ -191,18 +200,6 @@ repository.
 - An IntersectionObserver runs the pulse while the figure is visible and pauses
   it when it leaves the viewport. The reduced-motion override neutralizes the
   animation.
-
-## Mobile menu
-
-- Under 768px the menu is a fixed, opaque overlay. It opens with a top-down
-  `clip-path` reveal (320ms) and closes with the same edge retracting (240ms).
-  The links are revealed in order by the edge; there is no opacity crossfade, so
-  the page content never shows through the panel.
-- Focus moves to the first link once the menu is visible and returns to the
-  toggle on close. The menu is removed from the tab and accessibility order when
-  closed via `visibility` and a delayed transition.
-- The reduced-motion override zeroes the transition delays, so the menu switches
-  instantly between the open and closed states.
 
 ## Navigation and anchors
 

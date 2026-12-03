@@ -70,9 +70,14 @@ import { navigation } from "../data/navigation";
         ? window.innerWidth - document.documentElement.clientWidth
         : 0;
 
+      if (open) {
+        menu.scrollTop = 0;
+      }
+
       toggle.setAttribute("aria-expanded", String(open));
       toggleLabel.textContent = open ? "CLOSE" : "MENU";
       menu.classList.toggle("is-open", open);
+      menu.inert = !open && !desktopQuery.matches;
       document.body.classList.toggle("menu-open", open);
       document.body.style.paddingInlineEnd =
         open && scrollbarWidth > 0 ? `${scrollbarWidth}px` : "";
@@ -194,7 +199,13 @@ import { navigation } from "../data/navigation";
     });
 
     desktopQuery.addEventListener("change", (event) => {
-      if (event.matches && isOpen()) {
+      if (!event.matches) {
+        return;
+      }
+
+      menu.inert = false;
+
+      if (isOpen()) {
         setOpen(false);
         getMenuLinks()[0]?.focus({ preventScroll: true });
       }
