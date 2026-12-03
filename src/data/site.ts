@@ -13,7 +13,8 @@ export const site = {
   // Keep aligned with --color-bg-base for the browser chrome.
   themeColor: "#0a1128",
   email: "andres@andresbetov.com",
-  cv: "/cv/andres-bermudez-cv.pdf",
+  // TODO: replace with the final external CV URL when available.
+  cv: "https://andresbetov.com/cv",
   socials: [
     {
       id: "linkedin",
