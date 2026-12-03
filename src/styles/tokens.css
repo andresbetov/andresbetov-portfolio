@@ -64,6 +64,11 @@
   );
   --color-surface-footer-start: var(--color-navy-975);
   --color-surface-footer-end: var(--color-navy-1000);
+  --color-surface-footer-action-hover: color-mix(
+    in srgb,
+    var(--color-surface-footer-end) 65%,
+    transparent
+  );
 
   /* Borders */
   --color-border-subtle: var(--color-navy-700);
@@ -82,6 +87,11 @@
   --color-text-contribution-index: var(--color-teal-300);
   --color-text-contribution-label: var(--color-teal-500);
   --color-action-inverse: var(--color-ink-50);
+  --color-action-inverse-hover: color-mix(
+    in srgb,
+    var(--color-action-inverse) 65%,
+    var(--color-violet-300)
+  );
   --color-name-end: var(--color-periwinkle-300);
 
   /* Decorative material */
@@ -317,6 +327,13 @@
   --header-offset: calc(
     var(--header-top) + var(--header-nav-height) + var(--header-gap) +
       var(--header-rule-height)
+  );
+  --header-top-condensed: var(--space-12);
+  --header-nav-height-condensed: var(--space-48);
+  --header-gap-condensed: var(--space-8);
+  --header-offset-condensed: calc(
+    var(--header-top-condensed) + var(--header-nav-height-condensed) +
+      var(--header-gap-condensed) + var(--header-rule-height)
   );
 
   /* Section grid */

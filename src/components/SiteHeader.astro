@@ -3,6 +3,7 @@ import SiteActions from "./SiteActions.astro";
 import { navigation } from "../data/navigation";
 ---
 
+<div class="site-header-spacer" aria-hidden="true"></div>
 <header class="site-header" data-site-header>
   <div class="site-nav shell-container">
     <a class="brand type-code-m" href="/">
@@ -177,13 +178,92 @@ import { navigation } from "../data/navigation";
       }
     });
   }
+
+  if (header) {
+    const condenseAt = 12;
+    let scrollFrame = 0;
+
+    const syncHeader = () => {
+      const scrolled = window.scrollY > 0;
+
+      scrollFrame = 0;
+      header.classList.toggle("is-scrolled", scrolled);
+      header.classList.toggle("is-condensed", window.scrollY > condenseAt);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollFrame) {
+          return;
+        }
+
+        scrollFrame = requestAnimationFrame(syncHeader);
+      },
+      { passive: true },
+    );
+
+    syncHeader();
+  }
 </script>
 
 <style>
+  .site-header-spacer {
+    display: none;
+    block-size: var(--header-offset);
+    pointer-events: none;
+  }
+
   .site-header {
+    --header-offset-current: var(--header-offset);
+
     position: relative;
     z-index: var(--z-header);
     padding-block-start: var(--header-top);
+    transition: padding-block-start 200ms ease;
+  }
+
+  :global(.js) .site-header-spacer {
+    display: block;
+  }
+
+  :global(.js) .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+  }
+
+  .site-header::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -2rem;
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-base) 74%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-base) 58%, transparent) 55%,
+      transparent 100%
+    );
+    backdrop-filter: blur(26px) saturate(1.05);
+    content: "";
+    mask-image: linear-gradient(
+      180deg,
+      var(--color-mask) 0%,
+      var(--color-mask) 60%,
+      transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  .site-header.is-condensed {
+    --header-offset-current: var(--header-offset-condensed);
+
+    padding-block-start: var(--header-top-condensed);
+  }
+
+  .site-header.is-scrolled::before {
+    opacity: 1;
   }
 
   .site-nav {
@@ -191,6 +271,11 @@ import { navigation } from "../data/navigation";
     min-block-size: var(--header-nav-height);
     align-items: center;
     justify-content: space-between;
+    transition: min-block-size 200ms ease;
+  }
+
+  .site-header.is-condensed .site-nav {
+    min-block-size: var(--header-nav-height-condensed);
   }
 
   .brand {
@@ -199,11 +284,18 @@ import { navigation } from "../data/navigation";
     display: inline-flex;
     min-block-size: 2.75rem;
     align-items: center;
-    color: var(--color-text-secondary);
+    color: var(--color-text-primary);
+    gap: var(--space-8);
   }
 
-  .brand:hover {
-    color: var(--color-text-primary);
+  .brand::before {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-tier-data);
+    box-shadow: 0 0 0.5rem var(--color-glow-stack-data);
+    content: "";
   }
 
   .site-menu {
@@ -243,6 +335,7 @@ import { navigation } from "../data/navigation";
     font-weight: var(--weight-medium);
     letter-spacing: normal;
     line-height: var(--type-label-m-line-height);
+    transition: color 160ms ease;
   }
 
   .site-link:hover .site-link-label,
@@ -278,7 +371,24 @@ import { navigation } from "../data/navigation";
     z-index: var(--z-menu-controls);
     block-size: var(--header-rule-height);
     margin-block-start: var(--header-gap);
-    background-color: var(--color-rule);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-rule) 12%,
+      var(--color-rule) 88%,
+      transparent 100%
+    );
+    transition:
+      margin-block-start 200ms ease,
+      opacity 200ms ease;
+  }
+
+  .site-header.is-scrolled .nav-rule {
+    opacity: 0;
+  }
+
+  .site-header.is-condensed .nav-rule {
+    margin-block-start: var(--header-gap-condensed);
   }
 
   @media (width >= 1200px) {
@@ -342,7 +452,7 @@ import { navigation } from "../data/navigation";
       display: none;
       flex-direction: column;
       overflow-y: auto;
-      padding-block: var(--header-offset) var(--space-32);
+      padding-block: var(--header-offset-current) var(--space-32);
       padding-inline: var(--layout-gutter)
         calc(var(--layout-gutter) + var(--scrollbar-width, 0px));
       background-color: var(--color-bg-base);

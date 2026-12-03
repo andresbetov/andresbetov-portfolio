@@ -19,10 +19,25 @@ repository.
 - The content shell is `min(100% - 2 × gutter, 75rem)`.
 - Breakpoints are written as `(width >= 768px)`, `(width >= 1200px)`, etc., so
   the tablet range ends before the desktop gutter change.
-- The header is in normal flow and scrolls away. `--header-offset` is 93px on
-  mobile/tablet and 97px on desktop (top padding, nav height, 12px gap, 1px
-  rule). If the header becomes fixed or sticky, every anchor offset must add
-  `--header-offset`; see “Navigation and anchors”.
+- With JavaScript, the header is fixed above a spacer that preserves the
+  expanded offset, so the content never reflows when the header condenses.
+  Without JavaScript the header stays in flow and the mobile menu remains
+  visible. The masked gradient
+  backdrop and the nav-rule fade start with the first scroll pixel; the height
+  condenses after 12px. The backdrop fades into the content below, so the
+  transition has no hard edge. `--header-offset` is 93px on mobile/tablet and
+  97px on desktop (top padding, nav height, 12px gap, 1px rule); the condensed
+  offset is 69px. Anchors use the condensed offset; the skip link uses the full
+  offset. See “Navigation and anchors”.
+
+### Mobile menu
+
+- The menu is a fixed full-screen overlay inside the header. Opening it locks
+  body scroll and makes `main` and the Footer `inert` plus `aria-hidden`.
+- Opening focuses the first link. Escape, a link click, or a breakpoint change
+  closes it and restores focus to the toggle.
+- The overlay uses the current header offset for its top padding: 93px/97px
+  expanded and 69px condensed.
 
 ## Vertical rhythm
 
@@ -59,7 +74,12 @@ repository.
 - Hero name sizes: `11.9375rem` desktop, `8.75rem` tablet, and
   `calc(100cqi / 4.92)` with `wdth 93` on mobile. The mobile fluid size is the
   only responsive title fit.
-- The orbit canvas is 1440 × 900px and is only shown at `≥ 1360px`.
+- The orbit canvas is 1440 × 900px, shown at `≥ 1360px`, and nudged 5px from
+  the header offset so its ring center aligns with the hero title center.
+- Hero actions hover: the inverse “View CV” button shifts to a lavender-tinted
+  off-white and moves its arrow 2px up-right; Contact and social buttons reuse
+  the dark link edge tint, faint surface fill and icon brightening. Footer
+  actions are unchanged.
 
 ## Section titles
 
@@ -84,8 +104,17 @@ repository.
 - There is no section-local Projects particle layer; the removed
   `projects-particles-*.svg` assets should not be restored without a new
   decision.
-- Layer order: atmosphere `0`, main `1`, header `20`, skip link `100`.
-  Decorative atmosphere and seams are `aria-hidden`.
+- The “Beyond the featured work” card particles are an inline SVG
+  (`src/assets/beyond-featured-work-particles.svg`). Each particle gets a
+  random six-point path, duration, phase and direction at runtime, so the field
+  does not move in groups. The path starts and ends at the resting point
+  (`translate(0, 0)`), so each loop closes without jumps. The motion is
+  JS-driven and decorative, clipped by the card, and paused while the card is
+  off screen; without JavaScript or with reduced motion the particles stay
+  static. The page-wide particle field stays static.
+- Layer order: atmosphere `0`, main `1`, header `20` (menu `1` and menu controls
+  `2` inside the header stacking context), skip link `100`. Decorative
+  atmosphere and seams are `aria-hidden`.
 
 ## Featured project stacks
 
@@ -105,6 +134,40 @@ repository.
   at that width. Revisit this band if the three projects should match exactly.
 - The mobile stacks are two-column grids; S&P’s first cell spans both columns
   and Portfolio’s last cell does the same.
+- Primary project resource buttons reuse the hero inverse hover: a
+  lavender-tinted background and a 2px up-right arrow shift.
+- Dark secondary link buttons (project resources and credential links) hover
+  with a soft edge tint, a faint surface fill, a brighter leading icon and a
+  2px up-right arrow shift. Other footer actions remain unchanged.
+- The Footer “View CV” button darkens with a translucent footer-end fill and
+  brightens its arrow without moving it.
+- The “Beyond the featured work” CTA lifts 2px on hover, strengthens its amber
+  glow, brightens its border and shifts the badge arrow 2px up-right.
+
+## Portfolio evaluation reveal
+
+- The “Out-of-sample evaluation” chart plays once when it is at least 35%
+  visible. The dashed baseline draws first, then bars and legend rows reveal in
+  the order B → A → C; values count from 0.000 to their exact three-decimal
+  result, and the Δ label and note fade in after them.
+- The reveal only uses transform, opacity, clip-path, and the numeric count-up;
+  bars never overshoot their value. It does not loop.
+- Without JavaScript the final chart is visible. The reduced-motion override
+  zeroes the reveal delays and the script skips the count-up.
+
+## Elara request pulse
+
+- The “Journey of a request” card lights the solid request path in sequence:
+  client → api-gateway → inventory-service → unit-of-measure-service → unit
+  database. The dashed platform-support paths stay static.
+- Connectors pulse through brightness and drop-shadow. Desktop uses the
+  individual connector images; mobile uses the band links and the right-hand
+  data arrow that reaches the unit database. At tablet the combined connector
+  image cannot isolate individual paths, so the two middle hops are carried by
+  their node glows.
+- An IntersectionObserver runs the pulse while the figure is visible and pauses
+  it when it leaves the viewport. The reduced-motion override neutralizes the
+  animation.
 
 ## Navigation and anchors
 
@@ -117,12 +180,22 @@ repository.
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
   filtering `#04-contact`.
-- The indicator carries `data-nav-focus-target` and `scroll-margin-block-start:
-48px`. The click enhancement adds `tabindex="-1"` and focuses it without
-  scrolling; direct hash navigation still works without JavaScript.
-- Because the header scrolls away, 48px is measured from the viewport top. A
-  future fixed/sticky header must use
-  `calc(var(--header-offset) + 48px)` instead.
+- The indicator carries `data-nav-focus-target` and
+  `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
+  it lands 48px below the condensed fixed header. The click enhancement adds
+  `tabindex="-1"` and focuses it without scrolling; direct hash navigation
+  still works without JavaScript. `#main` uses the full `--header-offset` for
+  the skip link.
+- The brand carries a small amber mark, and the top rule is a horizontal
+  gradient that fades at the edges.
+- Clicked in-page links (header, footer, and back-to-top) animate through the
+  `BaseLayout.astro` click enhancement: `scrollIntoView` with smooth behavior.
+  The indicator's scroll margin still positions the destination, focus moves
+  without scrolling, and the reduced-motion preference falls back to an
+  instant jump. The enhancement records the hash with `pushState`, so browser
+  back and forward still restore each anchor. The skip link and direct hash
+  navigation keep their native instant behaviour, and navigation still works
+  without JavaScript.
 - The public contact address is `contact@andresbetov.com`. `site.email` feeds
   the Hero/menu action and `footer.email` feeds the Footer; keep both aligned
   until they are consolidated into one source.

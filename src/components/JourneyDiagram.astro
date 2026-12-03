@@ -6,8 +6,22 @@ import { elara } from "../data/elara";
 const { journey } = elara;
 const { client, edge, services, data } = journey.bands;
 
-const desktopConnectors = [
-  { id: "client-gateway", file: "client-to-gateway", width: 34.8, height: 8.6 },
+type DesktopConnector = {
+  id: string;
+  file: string;
+  width: number;
+  height: number;
+  inRequestPath?: boolean;
+};
+
+const desktopConnectors: readonly DesktopConnector[] = [
+  {
+    id: "client-gateway",
+    file: "client-to-gateway",
+    width: 34.8,
+    height: 8.6,
+    inRequestPath: true,
+  },
   { id: "gateway-config", file: "gateway-to-config", width: 36.8, height: 106 },
   {
     id: "gateway-discovery",
@@ -20,6 +34,7 @@ const desktopConnectors = [
     file: "gateway-to-inventory",
     width: 36.8,
     height: 28.1,
+    inRequestPath: true,
   },
   { id: "gateway-unit", file: "gateway-to-unit", width: 36.8, height: 90.1 },
   {
@@ -40,12 +55,19 @@ const desktopConnectors = [
     file: "unit-to-postgres",
     width: 40.8,
     height: 32.1,
+    inRequestPath: true,
   },
-  { id: "inventory-unit", file: "inventory-to-unit", width: 12, height: 18 },
-] as const;
+  {
+    id: "inventory-unit",
+    file: "inventory-to-unit",
+    width: 12,
+    height: 18,
+    inRequestPath: true,
+  },
+];
 ---
 
-<figure class="journey" aria-labelledby="journey-title">
+<figure class="journey" data-journey-pulse aria-labelledby="journey-title">
   <div class="journey-topbar">
     <ul class="journey-stack" aria-label="Technology stack">
       {elara.stack.map((item) => (
@@ -111,7 +133,13 @@ const desktopConnectors = [
         </p>
         <p class="journey-band-description type-body-s">{client.description}</p>
       </div>
-      <div class="journey-node journey-node-client">
+      <div
+        class:list={[
+          "journey-node",
+          "journey-node-client",
+          { "journey-pulse-node": client.nodes[0].inRequestPath },
+        ]}
+      >
         <DiagramNode
           node={client.nodes[0]}
           iconSrc={`/icons/elara/${client.nodes[0].icon}.svg`}
@@ -119,7 +147,10 @@ const desktopConnectors = [
       </div>
     </div>
 
-    <div class="journey-link journey-link-client-edge" aria-hidden="true">
+    <div
+      class="journey-link journey-link-client-edge journey-pulse-segment"
+      aria-hidden="true"
+    >
       <FlowArrow tone="edge" />
     </div>
 
@@ -134,7 +165,13 @@ const desktopConnectors = [
         </p>
         <p class="journey-band-description type-body-s">{edge.description}</p>
       </div>
-      <div class="journey-node journey-node-gateway">
+      <div
+        class:list={[
+          "journey-node",
+          "journey-node-gateway",
+          { "journey-pulse-node": edge.nodes[0].inRequestPath },
+        ]}
+      >
         <DiagramNode
           node={edge.nodes[0]}
           iconSrc={`/icons/elara/${edge.nodes[0].icon}.svg`}
@@ -142,7 +179,10 @@ const desktopConnectors = [
       </div>
     </div>
 
-    <div class="journey-link journey-link-edge-services" aria-hidden="true">
+    <div
+      class="journey-link journey-link-edge-services journey-pulse-segment"
+      aria-hidden="true"
+    >
       <FlowArrow tone="edge" />
     </div>
 
@@ -165,7 +205,13 @@ const desktopConnectors = [
 
       <div class="journey-group journey-group-platform">
         {services.platform.map((node) => (
-          <div class:list={["journey-node", `journey-node-${node.id}`]}>
+          <div
+            class:list={[
+              "journey-node",
+              `journey-node-${node.id}`,
+              { "journey-pulse-node": node.inRequestPath },
+            ]}
+          >
             <DiagramNode
               node={node}
               iconSrc={`/icons/elara/${node.icon}.svg`}
@@ -187,7 +233,13 @@ const desktopConnectors = [
 
       <div class="journey-group journey-group-domain">
         {services.domain.map((node) => (
-          <div class:list={["journey-node", `journey-node-${node.id}`]}>
+          <div
+            class:list={[
+              "journey-node",
+              `journey-node-${node.id}`,
+              { "journey-pulse-node": node.inRequestPath },
+            ]}
+          >
             <DiagramNode
               node={node}
               iconSrc={`/icons/elara/${node.icon}.svg`}
@@ -195,7 +247,7 @@ const desktopConnectors = [
           </div>
         ))}
         <span
-          class="journey-pair-arrow journey-pair-arrow-tablet"
+          class="journey-pair-arrow journey-pair-arrow-tablet journey-pulse-segment"
           aria-hidden="true"
         >
           <img
@@ -206,7 +258,7 @@ const desktopConnectors = [
           />
         </span>
         <span
-          class="journey-pair-arrow journey-pair-arrow-mobile"
+          class="journey-pair-arrow journey-pair-arrow-mobile journey-pulse-segment"
           aria-hidden="true"
         >
           <FlowArrow tone="services" direction="right" />
@@ -218,7 +270,7 @@ const desktopConnectors = [
       <span class="journey-link-arrow journey-link-arrow-left">
         <FlowArrow tone="data" />
       </span>
-      <span class="journey-link-arrow journey-link-arrow-right">
+      <span class="journey-link-arrow journey-link-arrow-right journey-pulse-segment">
         <FlowArrow tone="data" />
       </span>
     </div>
@@ -235,7 +287,13 @@ const desktopConnectors = [
         <p class="journey-band-description type-body-s">{data.description}</p>
       </div>
       {data.nodes.map((node) => (
-        <div class:list={["journey-node", `journey-node-${node.id}`]}>
+        <div
+          class:list={[
+            "journey-node",
+            `journey-node-${node.id}`,
+            { "journey-pulse-node": node.inRequestPath },
+          ]}
+        >
           <DiagramNode node={node} iconSrc={`/icons/elara/${node.icon}.svg`} />
         </div>
       ))}
@@ -247,6 +305,7 @@ const desktopConnectors = [
           class:list={[
             "journey-connector",
             `journey-connector-${connector.id}`,
+            { "journey-pulse-segment": connector.inRequestPath },
           ]}
           src={`/icons/elara/connectors/${connector.file}.svg`}
           width={connector.width}
@@ -257,7 +316,7 @@ const desktopConnectors = [
     </div>
 
     <img
-      class="journey-connector-client-edge-tablet"
+      class="journey-connector-client-edge-tablet journey-pulse-segment"
       src="/icons/elara/connectors/client-to-gateway-tablet.svg"
       width="24"
       height="10"
@@ -287,8 +346,24 @@ const desktopConnectors = [
   </figcaption>
 </figure>
 
+<script>
+  const journey = document.querySelector<HTMLElement>("[data-journey-pulse]");
+
+  if (journey) {
+    const observer = new IntersectionObserver(([entry]) => {
+      journey.classList.toggle("is-pulsing", entry.isIntersecting);
+    });
+
+    observer.observe(journey);
+  }
+</script>
+
 <style>
   .journey {
+    --journey-cycle: 7s;
+    --journey-step: 1s;
+    --journey-segment-offset: calc(var(--journey-step) / 2);
+
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -502,12 +577,20 @@ const desktopConnectors = [
   }
 
   .journey-band-client .journey-node-client {
+    --journey-delay: 0s;
+    --journey-pulse-color: var(--color-tier-edge);
+    --journey-pulse-glow: var(--color-glow-name);
+
     inset-block-start: 13.25rem;
     inset-inline-start: 0.625rem;
     inline-size: calc(100% - 1.25rem);
   }
 
   .journey-band-edge .journey-node-gateway {
+    --journey-delay: calc(var(--journey-step) * 1);
+    --journey-pulse-color: var(--color-tier-edge);
+    --journey-pulse-glow: var(--color-glow-name);
+
     inset-block-start: 13.25rem;
     inset-inline-start: 0.5rem;
     inline-size: calc(100% - 1rem);
@@ -527,10 +610,18 @@ const desktopConnectors = [
   }
 
   .journey-node-inventory-service {
+    --journey-delay: calc(var(--journey-step) * 2);
+    --journey-pulse-color: var(--color-tier-services);
+    --journey-pulse-glow: var(--color-glow-services);
+
     inset-block-start: 14.9375rem;
   }
 
   .journey-node-unit-of-measure-service {
+    --journey-delay: calc(var(--journey-step) * 3);
+    --journey-pulse-color: var(--color-tier-services);
+    --journey-pulse-glow: var(--color-glow-services);
+
     inset-block-start: 19.3125rem;
   }
 
@@ -548,6 +639,10 @@ const desktopConnectors = [
   }
 
   .journey-node-unit-database {
+    --journey-delay: calc(var(--journey-step) * 4);
+    --journey-pulse-color: var(--color-tier-data);
+    --journey-pulse-glow: var(--color-glow-data);
+
     inset-block-start: 21.5rem;
   }
 
@@ -677,6 +772,104 @@ const desktopConnectors = [
 
   .journey-caption-text {
     color: var(--color-text-secondary);
+  }
+
+  /*
+   * Request pulse: the solid journey lights in sequence while the dashed
+   * platform-support paths stay still. Nodes advance one --journey-step;
+   * segments light half a step later. The observer pauses it off screen.
+   */
+  .journey-pulse-node :global(.diagram-node) {
+    position: relative;
+  }
+
+  /* Segments light half a step after their source node. */
+  :is(
+    .journey-connector-client-gateway,
+    .journey-connector-client-edge-tablet,
+    .journey-link-client-edge
+  ) {
+    --journey-delay: var(--journey-segment-offset);
+    --journey-pulse-glow: var(--color-glow-name);
+  }
+
+  :is(.journey-connector-gateway-inventory, .journey-link-edge-services) {
+    --journey-delay: calc(
+      var(--journey-step) * 1 + var(--journey-segment-offset)
+    );
+    --journey-pulse-glow: var(--color-glow-name);
+  }
+
+  :is(
+    .journey-connector-inventory-unit,
+    .journey-pair-arrow-tablet,
+    .journey-pair-arrow-mobile
+  ) {
+    --journey-delay: calc(
+      var(--journey-step) * 2 + var(--journey-segment-offset)
+    );
+    --journey-pulse-glow: var(--color-glow-services);
+  }
+
+  :is(.journey-connector-unit-postgres, .journey-link-arrow-right) {
+    --journey-delay: calc(
+      var(--journey-step) * 3 + var(--journey-segment-offset)
+    );
+    --journey-pulse-glow: var(--color-glow-data);
+  }
+
+  .journey-pulse-node :global(.diagram-node)::after {
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--journey-pulse-color);
+    border-radius: calc(var(--radius-md) + 3px);
+    background-color: color-mix(
+      in srgb,
+      var(--journey-pulse-color) 10%,
+      transparent
+    );
+    box-shadow: 0 0 1.25rem var(--journey-pulse-glow);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    animation: journey-node-pulse var(--journey-cycle) ease-in-out infinite;
+    animation-delay: var(--journey-delay);
+    animation-play-state: paused;
+  }
+
+  .journey-pulse-segment {
+    animation: journey-segment-pulse var(--journey-cycle) ease-in-out infinite;
+    animation-delay: var(--journey-delay);
+    animation-play-state: paused;
+  }
+
+  .journey.is-pulsing .journey-pulse-node :global(.diagram-node)::after,
+  .journey.is-pulsing .journey-pulse-segment {
+    animation-play-state: running;
+  }
+
+  @keyframes journey-node-pulse {
+    0%,
+    12% {
+      opacity: 1;
+    }
+
+    22%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes journey-segment-pulse {
+    0%,
+    12% {
+      filter: brightness(1.5) drop-shadow(0 0 5px var(--journey-pulse-glow));
+    }
+
+    22%,
+    100% {
+      filter: none;
+    }
   }
 
   @media (width >= 768px) and (width < 1200px) {

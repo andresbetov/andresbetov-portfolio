@@ -8,7 +8,7 @@ export const footer = {
   availability: "OPEN TO OPPORTUNITIES",
   navigateLabel: "NAVIGATE",
   elsewhereLabel: "ELSEWHERE",
-  cvLabel: "Download CV",
+  cvLabel: "View CV",
   wordmark: "SOFTWARE ENGINEERING",
   handle: "@andresbetov · Across all platforms",
   copyright: "Andrés Bermúdez · Bogotá, Colombia (UTC−5)",
