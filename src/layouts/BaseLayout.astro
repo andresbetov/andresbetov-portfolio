@@ -76,9 +76,9 @@ const isHome = Astro.url.pathname === "/";
         });
       };
 
-      // Focus the Eyebrow (or heading) that identifies a hash target. Returns
-      // the element to scroll to, or null when the hash has no in-page target.
-      const focusHashTarget = (hash: string): HTMLElement | null => {
+      // Focus the Eyebrow (or heading) for a hash and return the element to
+      // scroll to, or null when the hash has no in-page target.
+      const focusSectionForHash = (hash: string): HTMLElement | null => {
         if (hash.length < 2 || hash === "#main") {
           return null;
         }
@@ -113,6 +113,14 @@ const isHome = Astro.url.pathname === "/";
         return target;
       };
 
+      const followHash = (hash: string) => {
+        const target = focusSectionForHash(hash);
+
+        if (target) {
+          scrollToTarget(target, false);
+        }
+      };
+
       const navigateToInPageTarget = (target: HTMLElement, href: string) => {
         scrollToTarget(target, true);
 
@@ -141,7 +149,7 @@ const isHome = Astro.url.pathname === "/";
           return;
         }
 
-        const target = focusHashTarget(href);
+        const target = focusSectionForHash(href);
 
         if (!target) {
           return;
@@ -155,25 +163,13 @@ const isHome = Astro.url.pathname === "/";
       const initialHash = window.location.hash;
 
       if (initialHash) {
-        const target = focusHashTarget(initialHash);
-
-        if (target) {
-          scrollToTarget(target, false);
-        }
+        followHash(initialHash);
       }
 
       // Back/Forward follows the hash without pushing history or looping.
       window.addEventListener("popstate", () => {
-        const hash = window.location.hash;
-
-        if (!hash) {
-          return;
-        }
-
-        const target = focusHashTarget(hash);
-
-        if (target) {
-          scrollToTarget(target, false);
+        if (window.location.hash) {
+          followHash(window.location.hash);
         }
       });
     </script>
