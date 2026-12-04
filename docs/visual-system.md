@@ -97,9 +97,9 @@ repository.
   underline strengthens, Footer navigation links underline, and the Footer
   “View CV” button darkens as documented.
 - All three “View CV” actions (Hero, mobile menu, Footer) use `site.cv`, open in
-  a new tab with `rel="noopener noreferrer"`, and currently point to the
-  external placeholder `https://andresbetov.com/cv`. Replace `site.cv` with the
-  final URL when it is defined.
+  a new tab with `rel="noopener noreferrer"`, and temporarily point to the
+  owner’s LinkedIn profile. The confirmed final CV URL is not enabled yet;
+  switching `site.cv` is the only change needed when it is.
 
 ## Education hatch
 
@@ -238,25 +238,39 @@ repository.
 - With JavaScript, the indicator carries `data-nav-focus-target` and
   `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
   it lands 48px below the condensed fixed header. Without JavaScript the header
-  is in flow, so the scroll offsets are not applied. The click enhancement adds
-  `tabindex="-1"` and focuses it without scrolling; direct hash navigation
-  still works. `#main` uses the full `--header-offset` for
-  the skip link.
+  is in flow, so the scroll offsets are not applied. Clicked links, direct hash
+  loads, and Back/Forward add `tabindex="-1"` and focus the indicator without
+  scrolling. `#main` uses the full `--header-offset` for the skip link.
 - The brand carries a small amber mark, and the top rule is a horizontal
   gradient that fades at the edges.
 - Clicked in-page links (header, footer, and back-to-top) animate through the
-  `BaseLayout.astro` click enhancement: `scrollIntoView` with smooth behavior.
-  The indicator's scroll margin still positions the destination, focus moves
-  without scrolling, and the reduced-motion preference falls back to an
-  instant jump. The enhancement records the hash with `pushState`, so browser
-  back and forward still restore each anchor. The skip link and direct hash
-  navigation keep their native instant behaviour, and navigation still works
-  without JavaScript.
+  `BaseLayout.astro` enhancement: `scrollIntoView` with smooth behavior and a
+  `pushState` history entry. The indicator's scroll margin still positions the
+  destination, focus moves without scrolling, and the reduced-motion preference
+  falls back to an instant jump. Direct hash loads and Back/Forward focus the
+  matching indicator and scroll instantly without adding a history entry; an
+  empty hash on history traversal does not force focus or scroll. The skip link
+  keeps its native behavior, and navigation still works without JavaScript.
 - Keyboard focus on the destination indicator and `#main` leaves the global
   `:focus-visible` outline visible; programmatic or mouse focus does not force a
   ring.
 - The public contact address is `andres@andresbetov.com`. `site.email` feeds the
   Hero/menu action and the Footer.
+
+## 404 surface
+
+- The 404 route reuses the Shell, the atmospheric background, the type roles,
+  and the design tokens; it adds no new palette or typeface.
+- The page pairs a `404 — NOT FOUND` eyebrow with the `h1` “This page drifted
+  out of orbit.”, a short explanation, and two actions: a primary “Back to the
+  portfolio” link home and a secondary “Contact” link to `/#04-contact`.
+- The title uses `clamp(2.5rem, 7vw, 5.5rem)` with `wdth 90`; the content column
+  is capped at `52rem` and the section fills the viewport below the fixed
+  header. It stays within the 375px and 1440px shells without horizontal
+  overflow.
+- Off the home page, the header’s section links resolve to `/#…` so they still
+  reach the portfolio anchors. The 404 document is `noindex`; Wrangler serves it
+  for unknown paths through `not_found_handling: "404-page"`.
 
 ## Footer wordmark
 

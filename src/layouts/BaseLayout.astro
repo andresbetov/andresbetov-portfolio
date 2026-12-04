@@ -3,6 +3,21 @@ import PageAtmosphere from "../components/PageAtmosphere.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { site } from "../data/site";
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === "/";
+// TODO: add og:image and twitter:image when the 1200×630 asset exists.
 ---
 
 <!doctype html>
@@ -10,9 +25,25 @@ import "../styles/global.css";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
     <meta name="theme-color" content={site.themeColor} />
-    <title>{site.title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+      </>
+    )}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
@@ -29,22 +60,70 @@ import "../styles/global.css";
       Skip to content
     </a>
     <PageAtmosphere />
-    <SiteHeader />
+    <SiteHeader isHome={isHome} />
     <slot />
 
     <script>
       // `scrollIntoView` behavior ignores CSS, so reduced motion is checked
-      // here. Only clicked links call this; skip links and hash loads stay
-      // native.
-      const navigateToInPageTarget = (target: HTMLElement, href: string) => {
+      // here.
+      const scrollToTarget = (target: HTMLElement, smooth: boolean) => {
         const prefersReducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
 
         target.scrollIntoView({
-          behavior: prefersReducedMotion ? "instant" : "smooth",
+          behavior: smooth && !prefersReducedMotion ? "smooth" : "instant",
           block: "start",
         });
+      };
+
+      // Focus the Eyebrow (or heading) for a hash and return the element to
+      // scroll to, or null when the hash has no in-page target.
+      const focusSectionForHash = (hash: string): HTMLElement | null => {
+        if (hash.length < 2 || hash === "#main") {
+          return null;
+        }
+
+        const target = document.getElementById(hash.slice(1));
+
+        if (!target) {
+          return null;
+        }
+
+        const focusTarget =
+          hash === "#top"
+            ? (document.querySelector<HTMLElement>(".brand") ?? target)
+            : target.matches("h1, h2, h3")
+              ? target
+              : (target.querySelector<HTMLElement>("h1, h2, h3") ?? target);
+
+        const isNativelyFocusable = focusTarget.matches(
+          "a[href], button, input, select, textarea, [contenteditable]",
+        );
+
+        if (!isNativelyFocusable && !focusTarget.hasAttribute("tabindex")) {
+          focusTarget.setAttribute("tabindex", "-1");
+        }
+
+        if (focusTarget.matches("h1, h2, h3")) {
+          focusTarget.setAttribute("data-nav-focus-target", "");
+        }
+
+        focusTarget.focus({ preventScroll: true });
+
+        return target;
+      };
+
+      const followHash = (hash: string) => {
+        const target = focusSectionForHash(hash);
+
+        if (target) {
+          scrollToTarget(target, false);
+        }
+      };
+
+      const navigateToInPageTarget = (target: HTMLElement, href: string) => {
+        scrollToTarget(target, true);
 
         if (window.location.hash !== href) {
           window.history.pushState(null, "", href);
@@ -67,45 +146,32 @@ import "../styles/global.css";
         const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
         const href = anchor?.getAttribute("href");
 
-        if (!anchor || !href || href.length < 2 || href === "#main") {
+        if (!anchor || !href || href.length < 2) {
           return;
         }
 
-        const target = document.getElementById(href.slice(1));
+        const target = focusSectionForHash(href);
 
         if (!target) {
           return;
         }
 
-        let focusTarget: HTMLElement | null;
-
-        if (href === "#top") {
-          focusTarget = document.querySelector<HTMLElement>(".brand");
-        } else {
-          focusTarget = target.matches("h1, h2, h3")
-            ? target
-            : (target.querySelector<HTMLElement>("h1, h2, h3") ?? target);
-        }
-
-        if (!focusTarget) {
-          return;
-        }
-
-        const isNativelyFocusable = focusTarget.matches(
-          "a[href], button, input, select, textarea, [contenteditable]",
-        );
-
-        if (!isNativelyFocusable && !focusTarget.hasAttribute("tabindex")) {
-          focusTarget.setAttribute("tabindex", "-1");
-        }
-
-        if (focusTarget.matches("h1, h2, h3")) {
-          focusTarget.setAttribute("data-nav-focus-target", "");
-        }
-
         event.preventDefault();
-        focusTarget.focus({ preventScroll: true });
         navigateToInPageTarget(target, href);
+      });
+
+      // A direct link to a section focuses it without adding a history entry.
+      const initialHash = window.location.hash;
+
+      if (initialHash) {
+        followHash(initialHash);
+      }
+
+      // Back/Forward follows the hash without pushing history or looping.
+      window.addEventListener("popstate", () => {
+        if (window.location.hash) {
+          followHash(window.location.hash);
+        }
       });
     </script>
   </body>

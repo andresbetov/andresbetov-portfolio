@@ -13,7 +13,10 @@ node_modules/
 !.dev.vars.example
 
 # Logs
-npm-debug.log*
+*.log
+
+# Captured visual evidence (attach to PRs or CI artifacts)
+docs/evidence/
 
 # Environment variables
 .env

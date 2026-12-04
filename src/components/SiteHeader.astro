@@ -1,6 +1,12 @@
 ---
 import SiteActions from "./SiteActions.astro";
 import { navigation } from "../data/navigation";
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = true } = Astro.props;
 ---
 
 <div class="site-header-spacer" aria-hidden="true"></div>
@@ -14,7 +20,7 @@ import { navigation } from "../data/navigation";
       <ul class="nav-list">
         {navigation.map((item) => (
           <li class="nav-list-item">
-            <a class="site-link" href={item.href}>
+            <a class="site-link" href={isHome ? item.href : `/${item.href}`}>
               <span class="site-link-index type-code-caps-s">{item.index}</span>
               <span class="site-link-label">{item.label}</span>
             </a>

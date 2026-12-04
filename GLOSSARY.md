@@ -41,5 +41,5 @@ The circular diagram in the Hero with the capability badges around its center la
 _Avoid_: orbit graphic, rings
 
 **CV**:
-The external CV link used by the Hero, mobile menu, and Footer. The final URL is pending and `site.cv` is the only source.
+The external CV link used by the Hero, mobile menu, and Footer. It temporarily points to the owner's LinkedIn profile; the confirmed final CV URL is not enabled yet, and `site.cv` is the only source so switching is a one-field change.
 _Avoid_: resume, CV PDF

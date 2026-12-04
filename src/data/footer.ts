@@ -10,8 +10,5 @@ export const footer = {
   wordmark: "SOFTWARE ENGINEERING",
   handle: "@andresbetov · Across all platforms",
   copyright: "Andrés Bermúdez · Bogotá, Colombia (UTC−5)",
-  copyrightYear: "2026",
-  date: "12/01/2026",
-  dateTime: "2026-12-01",
   backToTop: "BACK TO TOP",
 } as const;
