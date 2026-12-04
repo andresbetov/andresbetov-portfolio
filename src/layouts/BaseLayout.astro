@@ -34,17 +34,57 @@ import "../styles/global.css";
 
     <script>
       // `scrollIntoView` behavior ignores CSS, so reduced motion is checked
-      // here. Only clicked links call this; skip links and hash loads stay
-      // native.
-      const navigateToInPageTarget = (target: HTMLElement, href: string) => {
+      // here.
+      const scrollToTarget = (target: HTMLElement, smooth: boolean) => {
         const prefersReducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
 
         target.scrollIntoView({
-          behavior: prefersReducedMotion ? "instant" : "smooth",
+          behavior: smooth && !prefersReducedMotion ? "smooth" : "instant",
           block: "start",
         });
+      };
+
+      // Focus the Eyebrow (or heading) that identifies a hash target. Returns
+      // the element to scroll to, or null when the hash has no in-page target.
+      const focusHashTarget = (hash: string): HTMLElement | null => {
+        if (hash.length < 2 || hash === "#main") {
+          return null;
+        }
+
+        const target = document.getElementById(hash.slice(1));
+
+        if (!target) {
+          return null;
+        }
+
+        const focusTarget =
+          hash === "#top"
+            ? (document.querySelector<HTMLElement>(".brand") ?? target)
+            : target.matches("h1, h2, h3")
+              ? target
+              : (target.querySelector<HTMLElement>("h1, h2, h3") ?? target);
+
+        const isNativelyFocusable = focusTarget.matches(
+          "a[href], button, input, select, textarea, [contenteditable]",
+        );
+
+        if (!isNativelyFocusable && !focusTarget.hasAttribute("tabindex")) {
+          focusTarget.setAttribute("tabindex", "-1");
+        }
+
+        if (focusTarget.matches("h1, h2, h3")) {
+          focusTarget.setAttribute("data-nav-focus-target", "");
+        }
+
+        focusTarget.focus({ preventScroll: true });
+
+        return target;
+      };
+
+      const navigateToInPageTarget = (target: HTMLElement, href: string) => {
+        scrollToTarget(target, true);
 
         if (window.location.hash !== href) {
           window.history.pushState(null, "", href);
@@ -67,45 +107,44 @@ import "../styles/global.css";
         const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
         const href = anchor?.getAttribute("href");
 
-        if (!anchor || !href || href.length < 2 || href === "#main") {
+        if (!anchor || !href || href.length < 2) {
           return;
         }
 
-        const target = document.getElementById(href.slice(1));
+        const target = focusHashTarget(href);
 
         if (!target) {
           return;
         }
 
-        let focusTarget: HTMLElement | null;
+        event.preventDefault();
+        navigateToInPageTarget(target, href);
+      });
 
-        if (href === "#top") {
-          focusTarget = document.querySelector<HTMLElement>(".brand");
-        } else {
-          focusTarget = target.matches("h1, h2, h3")
-            ? target
-            : (target.querySelector<HTMLElement>("h1, h2, h3") ?? target);
+      // A direct link to a section focuses it without adding a history entry.
+      const initialHash = window.location.hash;
+
+      if (initialHash) {
+        const target = focusHashTarget(initialHash);
+
+        if (target) {
+          scrollToTarget(target, false);
         }
+      }
 
-        if (!focusTarget) {
+      // Back/Forward follows the hash without pushing history or looping.
+      window.addEventListener("popstate", () => {
+        const hash = window.location.hash;
+
+        if (!hash) {
           return;
         }
 
-        const isNativelyFocusable = focusTarget.matches(
-          "a[href], button, input, select, textarea, [contenteditable]",
-        );
+        const target = focusHashTarget(hash);
 
-        if (!isNativelyFocusable && !focusTarget.hasAttribute("tabindex")) {
-          focusTarget.setAttribute("tabindex", "-1");
+        if (target) {
+          scrollToTarget(target, false);
         }
-
-        if (focusTarget.matches("h1, h2, h3")) {
-          focusTarget.setAttribute("data-nav-focus-target", "");
-        }
-
-        event.preventDefault();
-        focusTarget.focus({ preventScroll: true });
-        navigateToInPageTarget(target, href);
       });
     </script>
   </body>
