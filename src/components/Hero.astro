@@ -40,17 +40,21 @@ import { hero } from "../data/hero";
 <style>
   .hero {
     --hero-block-space: 5rem;
+    --hero-space-shift: 1rem;
     --hero-top-space: calc(
-      var(--hero-block-space) - var(--header-gap) - var(--header-rule-height)
+      var(--hero-block-space) - var(--hero-space-shift) - var(--header-gap) -
+        var(--header-rule-height)
     );
 
     position: relative;
     overflow: clip;
 
-    /* The header keeps a 12px gap plus its 1px rule below the nav row. Take
-       that out of the top padding so the nav row and the Projects seam sit
-       the same distance from the hero content. */
-    padding-block: var(--hero-top-space) var(--hero-block-space);
+    /* The header keeps a 12px gap plus its 1px rule below the nav row; both
+       are subtracted from the top padding so the hero content starts where
+       the header ends. The 16px shift moves space from the top gap to the
+       bottom gap, keeping the section height unchanged. */
+    padding-block: var(--hero-top-space)
+      calc(var(--hero-block-space) + var(--hero-space-shift));
   }
 
   .hero-content {

@@ -58,8 +58,8 @@ docs/
 ```
 
 Empty placeholder directories are intentionally not committed. `public/` contains the
-self-hosted fonts, Hero icons and the page particle field, the CV, and the Workers
-`_headers` rule. `src/assets/` holds SVG sources inlined at build time. `src/content/` and
+self-hosted fonts, Hero icons, the page particle field, and the Workers `_headers` rule.
+`src/assets/` holds SVG sources inlined at build time. `src/content/` and
 `src/lib/` are deferred until their first real files need them.
 
 ## Agent configuration
@@ -212,8 +212,9 @@ Rollback is manual through Cloudflare Deployments or
 
 ## Deferred
 
-Production promotion, the favicon asset, the validated content model, manual accessibility
-evaluation, Lighthouse CI, and CSP/security headers beyond the development `noindex` rule
-are intentionally deferred. CSP will be added through Astro's `security.csp` (hashes) once
-client-side JavaScript grows beyond the current same-page anchor enhancement, or analytics
-are introduced; HSTS belongs in the Cloudflare dashboard once a custom domain is connected.
+Production promotion, the final external CV URL, the favicon asset, the validated content
+model, manual accessibility evaluation, Lighthouse CI, and CSP/security headers beyond the
+development `noindex` rule are intentionally deferred. CSP will be added through Astro's
+`security.csp` (hashes) once the client-side script surface is consolidated, or analytics
+are introduced; HSTS belongs in the Cloudflare dashboard once a custom domain is
+connected.

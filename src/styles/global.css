@@ -80,14 +80,17 @@ body.menu-open {
 .page-main {
   position: relative;
   z-index: 1;
+}
+
+.js .page-main {
   scroll-margin-block-start: var(--header-offset);
 }
 
-[data-nav-focus-target]:focus {
+[data-nav-focus-target]:focus:not(:focus-visible) {
   outline: none;
 }
 
-.page-main:focus {
+.page-main:focus:not(:focus-visible) {
   outline: none;
 }
 

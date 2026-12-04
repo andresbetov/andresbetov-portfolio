@@ -29,8 +29,8 @@ const footerNavigation = navigation.filter(
         <p class="footer-description">{footer.description}</p>
 
         <div class="footer-actions">
-          <a class="footer-email" href={`mailto:${footer.email}`}>
-            <span class="footer-email-label">{footer.email}</span>
+          <a class="footer-email" href={`mailto:${site.email}`}>
+            <span class="footer-email-label">{site.email}</span>
             <img
               class="footer-email-icon"
               src="/icons/footer/external-link.svg"
@@ -98,7 +98,7 @@ const footerNavigation = navigation.filter(
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>{footer.cvLabel}</span>
+            <span>{site.cvLabel}</span>
             <img
               class="footer-cv-icon"
               src="/icons/hero/arrow-secondary.svg"
@@ -115,7 +115,11 @@ const footerNavigation = navigation.filter(
 
     <div class="footer-bar-legal">
       <div class="footer-bar">
-        <p class="footer-wordmark" aria-hidden="true">
+        <p
+          class="footer-wordmark"
+          aria-hidden="true"
+          data-text={footer.wordmark}
+        >
           {footer.wordmark}
         </p>
       </div>
@@ -214,6 +218,24 @@ const footerNavigation = navigation.filter(
     document.addEventListener("visibilitychange", updateIfVisible);
     updateIfVisible();
     scheduleMidnight();
+  }
+
+  const wordmark = footer?.querySelector<HTMLElement>(".footer-wordmark");
+
+  if (wordmark && "IntersectionObserver" in window) {
+    const wordmarkObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || entry.intersectionRatio < 0.99) {
+          return;
+        }
+
+        wordmarkObserver.disconnect();
+        wordmark.classList.add("is-swept");
+      },
+      { threshold: 0.99 },
+    );
+
+    wordmarkObserver.observe(wordmark);
   }
 </script>
 
@@ -467,6 +489,7 @@ const footerNavigation = navigation.filter(
   }
 
   .footer-wordmark {
+    position: relative;
     inline-size: 100%;
     color: var(--color-text-secondary);
     font-family: var(--font-body);
@@ -477,11 +500,91 @@ const footerNavigation = navigation.filter(
     white-space: nowrap;
   }
 
+  /* With text-stroke support the wordmark is drawn hollow. The layer rules
+     below paint the halo and core by duplicating the visible text through
+     ::before/::after with content: attr(data-text). Keep the data-text
+     attribute in the markup or both layers lose their copy. */
   @supports (-webkit-text-stroke: 1px) {
     .footer-wordmark {
       color: transparent;
       /* stylelint-disable-next-line property-no-vendor-prefix */
       -webkit-text-stroke: 1px var(--color-text-secondary);
+    }
+  }
+
+  @supports (
+    (-webkit-text-stroke: 1px) and
+      (mask-image: linear-gradient(black, transparent))
+  ) {
+    .footer-wordmark::before,
+    .footer-wordmark::after {
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      content: attr(data-text);
+      mask-position: -70% 50%;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+      animation: footer-wordmark-sweep 2.4s linear 1 both;
+      animation-play-state: paused;
+    }
+
+    .footer-wordmark::before {
+      filter: blur(0.08em);
+      opacity: 0.65;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-text-stroke: 0.12em
+        color-mix(in srgb, var(--color-lilac-400) 30%, transparent);
+      mask-image: radial-gradient(
+        circle closest-side at center,
+        white 0%,
+        white 35%,
+        transparent 75%
+      );
+      mask-size: 4.8em 4.8em;
+    }
+
+    .footer-wordmark::after {
+      filter: drop-shadow(
+        0 0 0.03em
+          color-mix(in srgb, var(--color-text-primary) 35%, transparent)
+      );
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-text-stroke: 1.2px
+        color-mix(
+          in srgb,
+          var(--color-text-primary) 60%,
+          var(--color-lilac-400)
+        );
+      mask-image: radial-gradient(
+        circle closest-side at center,
+        white 0%,
+        white 30%,
+        transparent 70%
+      );
+      mask-size: 3.6em 3.6em;
+    }
+
+    .footer-wordmark.is-swept::before,
+    .footer-wordmark.is-swept::after {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes footer-wordmark-sweep {
+    0% {
+      mask-position: -70% 50%;
+    }
+
+    100% {
+      mask-position: 170% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-wordmark::before,
+    .footer-wordmark::after {
+      animation: none;
     }
   }
 

@@ -55,7 +55,9 @@ import { navigation } from "../data/navigation";
   const footer = document.querySelector<HTMLElement>("body > footer");
 
   if (header && menu && toggle && toggleLabel) {
-    const desktopQuery = window.matchMedia("(width >= 768px)");
+    const desktopQuery = window.matchMedia("(width > 767.98px)");
+
+    menu.inert = !desktopQuery.matches;
 
     const getMenuLinks = () =>
       Array.from(menu.querySelectorAll<HTMLAnchorElement>("a[href]"));
@@ -70,9 +72,14 @@ import { navigation } from "../data/navigation";
         ? window.innerWidth - document.documentElement.clientWidth
         : 0;
 
+      if (open) {
+        menu.scrollTop = 0;
+      }
+
       toggle.setAttribute("aria-expanded", String(open));
       toggleLabel.textContent = open ? "CLOSE" : "MENU";
       menu.classList.toggle("is-open", open);
+      menu.inert = !open && !desktopQuery.matches;
       document.body.classList.toggle("menu-open", open);
       document.body.style.paddingInlineEnd =
         open && scrollbarWidth > 0 ? `${scrollbarWidth}px` : "";
@@ -96,7 +103,31 @@ import { navigation } from "../data/navigation";
       }
 
       if (open) {
-        getMenuLinks()[0]?.focus({ preventScroll: true });
+        // The menu clips open over 320ms; ~21 frames at 60fps covers it
+        // before the focus attempt gives up.
+        const firstLink = getMenuLinks()[0];
+        let focusAttempts = 0;
+
+        const focusFirstLink = () => {
+          if (!isOpen() || focusAttempts > 20) {
+            return;
+          }
+
+          focusAttempts += 1;
+
+          if (!firstLink) {
+            return;
+          }
+
+          if (window.getComputedStyle(menu).visibility === "visible") {
+            firstLink.focus({ preventScroll: true });
+            return;
+          }
+
+          requestAnimationFrame(focusFirstLink);
+        };
+
+        requestAnimationFrame(focusFirstLink);
       } else if (restoreFocus) {
         toggle.focus({ preventScroll: true });
       }
@@ -172,7 +203,14 @@ import { navigation } from "../data/navigation";
     });
 
     desktopQuery.addEventListener("change", (event) => {
-      if (event.matches && isOpen()) {
+      if (!event.matches) {
+        menu.inert = !isOpen();
+        return;
+      }
+
+      menu.inert = false;
+
+      if (isOpen()) {
         setOpen(false);
         getMenuLinks()[0]?.focus({ preventScroll: true });
       }
@@ -449,22 +487,40 @@ import { navigation } from "../data/navigation";
       position: fixed;
       z-index: var(--z-menu);
       inset: 0;
-      display: none;
+      display: flex;
       flex-direction: column;
       overflow-y: auto;
       padding-block: var(--header-offset-current) var(--space-32);
       padding-inline: var(--layout-gutter)
         calc(var(--layout-gutter) + var(--scrollbar-width, 0px));
       background-color: var(--color-bg-base);
+      clip-path: inset(0 0 100% 0);
       overscroll-behavior: contain;
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        clip-path 240ms cubic-bezier(0.4, 0, 1, 1),
+        visibility 0s linear 240ms;
     }
 
     :global(.js) .site-menu.is-open {
-      display: flex;
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+      visibility: visible;
+      transition:
+        clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
     }
 
     :global(.js) .site-menu .nav-list {
       padding-block-start: var(--space-16);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .site-menu,
+    :global(.js) .site-menu.is-open {
+      transition-delay: 0s !important;
     }
   }
 </style>

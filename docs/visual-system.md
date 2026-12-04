@@ -32,12 +32,23 @@ repository.
 
 ### Mobile menu
 
-- The menu is a fixed full-screen overlay inside the header. Opening it locks
-  body scroll and makes `main` and the Footer `inert` plus `aria-hidden`.
-- Opening focuses the first link. Escape, a link click, or a breakpoint change
-  closes it and restores focus to the toggle.
+- With JavaScript, under 768px the menu is a fixed full-screen overlay inside
+  the header. It opens with a top-down `clip-path` reveal (320ms) and closes
+  with the same edge retracting (240ms). The opaque panel never fades, so page
+  content cannot show through it.
+- Opening locks body scroll and makes `main` and the Footer `inert` plus
+  `aria-hidden`. The closed menu is `visibility: hidden`, has pointer events
+  off, and is clipped, so it is out of the tab and accessibility order. The menu
+  is inert while closed.
+- Opening resets the menu scroll and focuses the first link once the overlay is
+  visible. Escape closes it and returns focus to the toggle. A link click closes
+  it; for internal anchors, the in-page click enhancement then focuses the
+  destination indicator. A breakpoint change closes it and focuses the first
+  desktop nav link.
 - The overlay uses the current header offset for its top padding: 93px/97px
   expanded and 69px condensed.
+- The local reduced-motion override zeroes the close delay, and the global
+  reduced-motion rule shortens the transition to near-instant.
 
 ## Vertical rhythm
 
@@ -45,8 +56,8 @@ repository.
 | :-------------------------------- | -----: | -----: | ------: |
 | Section boundary gap              |   80px |   96px |   120px |
 | Seam → section indicator          |   33px | 41.5px |    55px |
-| Hero nav row → hero content       |   80px |   96px |   120px |
-| Hero actions → Projects seam      |   80px |   96px |   120px |
+| Hero nav row → hero content       |   64px |   80px |   104px |
+| Hero actions → Projects seam      |   96px |  112px |   136px |
 | Opener → card / featured project  | 4.5rem | 5.5rem |    7rem |
 | Last card → next section boundary |   5rem |   6rem |  7.5rem |
 
@@ -64,9 +75,10 @@ repository.
 
 ## Hero
 
-- The hero content is vertically centered between the bottom of the nav row and
-  the Projects seam. The section uses equal 80/96/120px spacing above and below
-  the content.
+- The hero content sits 16px above the vertical center. The nav row → content
+  gap is 64/80/104px and the actions → Projects seam gap is 96/112/136px; the
+  section height is unchanged because the space was moved from the top to the
+  bottom.
 - The top padding subtracts the header’s 12px gap and 1px rule: the measured
   gap starts at the nav row, not at the header border.
 - The “SCROLL ↓ 01 SELECTED WORK” cue was removed deliberately. Do not
@@ -74,12 +86,29 @@ repository.
 - Hero name sizes: `11.9375rem` desktop, `8.75rem` tablet, and
   `calc(100cqi / 4.92)` with `wdth 93` on mobile. The mobile fluid size is the
   only responsive title fit.
-- The orbit canvas is 1440 × 900px, shown at `≥ 1360px`, and nudged 5px from
-  the header offset so its ring center aligns with the hero title center.
+- The orbit canvas is 1440 × 900px, shown at `≥ 1360px`. The composition sat 5px
+  too high; the `0.3125rem` offset corrects it. From the two-line title center,
+  the ring center is lowered by 15% of the two-line title block (`3.5812rem`, 15%
+  of 2 × `11.9375rem`), and it follows the Hero’s 16px top-space reduction.
 - Hero actions hover: the inverse “View CV” button shifts to a lavender-tinted
   off-white and moves its arrow 2px up-right; Contact and social buttons reuse
-  the dark link edge tint, faint surface fill and icon brightening. Footer
-  actions are unchanged.
+  the dark link edge tint, faint surface fill and icon brightening. The Hero
+  hover/focus treatment does not extend to Footer actions: the Footer email
+  underline strengthens, Footer navigation links underline, and the Footer
+  “View CV” button darkens as documented.
+- All three “View CV” actions (Hero, mobile menu, Footer) use `site.cv`, open in
+  a new tab with `rel="noopener noreferrer"`, and currently point to the
+  external placeholder `https://andresbetov.com/cv`. Replace `site.cv` with the
+  final URL when it is defined.
+
+## Education hatch
+
+- The two academic card hatch backgrounds drift horizontally by one 28px line
+  period over 3.5s in a linear loop. Because the diagonal pattern is periodic,
+  the loop closes without a jump. The motion uses `background-position` only,
+  is clipped by the card, and stops under reduced motion. The duration and
+  period are exposed as `--education-hatch-duration` and
+  `--education-hatch-period`.
 
 ## Section titles
 
@@ -138,7 +167,7 @@ repository.
   lavender-tinted background and a 2px up-right arrow shift.
 - Dark secondary link buttons (project resources and credential links) hover
   with a soft edge tint, a faint surface fill, a brighter leading icon and a
-  2px up-right arrow shift. Other footer actions remain unchanged.
+  2px up-right arrow shift.
 - The Footer “View CV” button darkens with a translucent footer-end fill and
   brightens its arrow without moving it.
 - The “Beyond the featured work” CTA lifts 2px on hover, strengthens its amber
@@ -146,14 +175,39 @@ repository.
 
 ## Portfolio evaluation reveal
 
-- The “Out-of-sample evaluation” chart plays once when it is at least 35%
-  visible. The dashed baseline draws first, then bars and legend rows reveal in
-  the order B → A → C; values count from 0.000 to their exact three-decimal
-  result, and the Δ label and note fade in after them.
-- The reveal only uses transform, opacity, clip-path, and the numeric count-up;
-  bars never overshoot their value. It does not loop.
+- The “Out-of-sample evaluation” chart plays once when 99% of the figure is
+  visible, not as soon as it enters the viewport: 99% of the figure when it fits
+  in the viewport, or 99% of the viewport when the figure is taller. A
+  `requestAnimationFrame` visibility check covers the taller case. The bars,
+  values, labels and note are already present; the chart is never rebuilt.
+- The dashed baseline starts at the plot floor and slides up to its value. When
+  it arrives, the `Δ +0.046` label fades in.
+- The legend rows then illuminate in the order B → A → C. Each row's background
+  tint and its related bar's brightness/glow run on the same delay, so the bar
+  and its information light together.
+- The effect only uses transform, opacity, background-color, box-shadow and
+  filter; it does not change bar height or count values up, and it does not
+  loop.
 - Without JavaScript the final chart is visible. The reduced-motion override
-  zeroes the reveal delays and the script skips the count-up.
+  zeroes the animation delays and the transition to the final state is instant.
+
+## Validation scan
+
+- The “Validation” chart plays once when at least 35% of the figure is visible.
+  A single scan line crosses the fold lanes from left to right while the chart
+  stays fully visible; no bars are hidden or rebuilt.
+- Each fold reacts to the same cursor. The train block brightens when the scan
+  reaches its right edge, the purge stripes blink and the cursor holds for 70ms,
+  and the test block flares once as the cursor enters it. Because the windows
+  step right, the test flares cascade diagonally.
+- The scan decelerates after the last test and stops in the gap before `FUTURE`
+  and the lock tile. It never enters the holdout. The holdout tile border, lock
+  and a single seal ring pulse once, then the scan line fades.
+- The script moves the scan transform and toggles classes; the CSS uses
+  opacity, filter, transform, stroke/fill/stroke-width. It does not count values
+  up, grow bars or loop.
+- Without JavaScript the overlay stays hidden and the static chart is
+  unchanged. Reduced motion skips the script and removes the overlay.
 
 ## Elara request pulse
 
@@ -163,11 +217,12 @@ repository.
 - Connectors pulse through brightness and drop-shadow. Desktop uses the
   individual connector images; mobile uses the band links and the right-hand
   data arrow that reaches the unit database. At tablet the combined connector
-  image cannot isolate individual paths, so the two middle hops are carried by
-  their node glows.
+  image is static; only client → gateway and inventory → unit have separate
+  pulse elements, so gateway → inventory and unit → database are carried by node
+  glows.
 - An IntersectionObserver runs the pulse while the figure is visible and pauses
-  it when it leaves the viewport. The reduced-motion override neutralizes the
-  animation.
+  it when it leaves the viewport. Reduced motion removes the animation, and
+  without JavaScript the figure stays static.
 
 ## Navigation and anchors
 
@@ -180,11 +235,12 @@ repository.
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
   filtering `#04-contact`.
-- The indicator carries `data-nav-focus-target` and
+- With JavaScript, the indicator carries `data-nav-focus-target` and
   `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
-  it lands 48px below the condensed fixed header. The click enhancement adds
+  it lands 48px below the condensed fixed header. Without JavaScript the header
+  is in flow, so the scroll offsets are not applied. The click enhancement adds
   `tabindex="-1"` and focuses it without scrolling; direct hash navigation
-  still works without JavaScript. `#main` uses the full `--header-offset` for
+  still works. `#main` uses the full `--header-offset` for
   the skip link.
 - The brand carries a small amber mark, and the top rule is a horizontal
   gradient that fades at the edges.
@@ -196,9 +252,26 @@ repository.
   back and forward still restore each anchor. The skip link and direct hash
   navigation keep their native instant behaviour, and navigation still works
   without JavaScript.
-- The public contact address is `contact@andresbetov.com`. `site.email` feeds
-  the Hero/menu action and `footer.email` feeds the Footer; keep both aligned
-  until they are consolidated into one source.
+- Keyboard focus on the destination indicator and `#main` leaves the global
+  `:focus-visible` outline visible; programmatic or mouse focus does not force a
+  ring.
+- The public contact address is `andres@andresbetov.com`. `site.email` feeds the
+  Hero/menu action and the Footer.
+
+## Footer wordmark
+
+- The wordmark is outline-only when `-webkit-text-stroke` is supported. A
+  duplicate 1.2px near-white/lilac stroke stays deliberately subtle; a wider
+  blurred lilac stroke sits behind it as an outward halo. The fill is never
+  shown.
+- The light is a radial spotlight, not a vertical band: the core uses a `3.6em`
+  mask and the halo a `4.8em` mask, both moving from `-70%` to `170%` in a
+  single 2.4s pass. It does not repeat or return. The edge stays subtle while
+  the halo blooms around the contour.
+- The sweep runs once when the whole wordmark is visible (99%), then the
+  observer disconnects and the effect never replays. Without JavaScript the
+  class is never added, so the static outline remains. Reduced motion removes
+  the animation; without mask support the static outline remains.
 
 ## QA and evidence policy
 

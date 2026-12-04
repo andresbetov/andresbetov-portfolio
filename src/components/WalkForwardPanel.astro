@@ -10,8 +10,17 @@ const baselineRatio = baseline / maxTick;
 const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
 const yLabels = [...ticks].reverse();
 
-// B anchors the baseline; A (this engine) and C follow.
-const revealDelays: Record<string, number> = { B: 380, A: 630, C: 880 };
+// The baseline rises first; the rows then illuminate in B → A → C order.
+const baselineMs = 900;
+const deltaMs = 360;
+const rowGapMs = 40;
+const rowStepMs = 400;
+const firstRowMs = baselineMs + deltaMs + rowGapMs;
+const revealDelays: Record<string, number> = {
+  B: firstRowMs,
+  A: firstRowMs + rowStepMs,
+  C: firstRowMs + rowStepMs * 2,
+};
 const revealSeries = series.map((item) => ({
   ...item,
   delay: revealDelays[item.key] ?? 0,
@@ -19,7 +28,11 @@ const revealSeries = series.map((item) => ({
 ---
 
 <EvidencePanel description={description}>
-  <div class="walk" data-walk-reveal>
+  <div
+    class="walk"
+    data-walk-reveal
+    style={`--baseline-duration: ${baselineMs}ms; --delta-duration: ${deltaMs}ms;`}
+  >
     <p class="walk-label">{label}</p>
 
     <div class="walk-chart" style={`--series-count: ${series.length};`}>
@@ -53,12 +66,7 @@ const revealSeries = series.map((item) => ({
 
       <div class="walk-x-labels" aria-hidden="true">
         {revealSeries.map((item) => (
-          <span
-            class:list={[`walk-text-${item.color}`, "walk-x-label"]}
-            style={`--reveal-delay: ${item.delay}ms;`}
-          >
-            {item.key}
-          </span>
+          <span class={`walk-text-${item.color}`}>{item.key}</span>
         ))}
       </div>
     </div>
@@ -91,87 +99,86 @@ const revealSeries = series.map((item) => ({
   const walk = document.querySelector<HTMLElement>("[data-walk-reveal]");
 
   if (walk) {
-    const values = Array.from(
-      walk.querySelectorAll<HTMLElement>(".walk-legend-row"),
-    ).flatMap((row) => {
-      const element = row.querySelector<HTMLElement>(".walk-value");
-      const target = Number(element?.textContent?.trim());
-
-      if (!element || !Number.isFinite(target)) {
-        return [];
-      }
-
-      return [
-        {
-          element,
-          target,
-          delay: Number.parseFloat(
-            row.style.getPropertyValue("--reveal-delay"),
-          ),
-        },
-      ];
-    });
-
+    const plot = walk.querySelector<HTMLElement>(".walk-plot");
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const reveal = () => {
-      walk.classList.add("is-revealed");
-
-      if (prefersReducedMotion) {
+    const setBaselineDrop = () => {
+      if (!plot) {
         return;
       }
 
-      for (const value of values) {
-        value.element.textContent = "0.000";
-      }
-
-      const startedAt = performance.now();
-      const duration = 600;
-      const countOffset = 220;
-
-      const tick = (now: number) => {
-        let running = false;
-
-        for (const value of values) {
-          const progress = Math.min(
-            1,
-            Math.max(
-              0,
-              (now - startedAt - value.delay - countOffset) / duration,
-            ),
-          );
-          const eased = 1 - (1 - progress) ** 3;
-
-          value.element.textContent = (value.target * eased).toFixed(3);
-          running ||= progress < 1;
-        }
-
-        if (running) {
-          requestAnimationFrame(tick);
-        }
-      };
-
-      requestAnimationFrame(tick);
-    };
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      reveal();
-    } else {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-
-          observer.disconnect();
-          reveal();
-        },
-        { threshold: 0.35 },
+      const ratio = Number.parseFloat(
+        plot.style.getPropertyValue("--baseline-ratio"),
       );
 
-      observer.observe(walk);
+      if (Number.isFinite(ratio)) {
+        plot.style.setProperty(
+          "--baseline-drop",
+          `${plot.clientHeight * ratio}px`,
+        );
+      }
+    };
+
+    setBaselineDrop();
+
+    const isNearlyFullyVisible = () => {
+      const rect = walk.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const visibleHeight =
+        Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+      return visibleHeight >= Math.min(rect.height, viewportHeight) * 0.99;
+    };
+
+    let revealed = false;
+    let frame = 0;
+
+    const reveal = () => {
+      if (revealed) {
+        return;
+      }
+
+      revealed = true;
+
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      window.removeEventListener("pageshow", schedule);
+      setBaselineDrop();
+      walk.classList.add("is-revealed");
+    };
+
+    const check = () => {
+      frame = 0;
+
+      if (isNearlyFullyVisible()) {
+        reveal();
+      }
+    };
+
+    const schedule = () => {
+      if (frame || revealed) {
+        return;
+      }
+
+      frame = requestAnimationFrame(check);
+    };
+
+    if (prefersReducedMotion || typeof requestAnimationFrame !== "function") {
+      reveal();
+    } else {
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("load", schedule, { once: true });
+      window.addEventListener("pageshow", schedule);
+      document.fonts?.ready.then(schedule);
+      schedule();
     }
   }
 </script>
@@ -257,12 +264,22 @@ const revealSeries = series.map((item) => ({
   }
 
   :global(.js) .walk-baseline {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.35s ease-out;
+    transform: translateY(var(--baseline-drop, 5rem));
   }
 
-  :global(.js) .walk.is-revealed .walk-baseline {
-    clip-path: inset(0 0 0 0);
+  .walk.is-revealed .walk-baseline {
+    animation: walk-baseline-rise var(--baseline-duration)
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes walk-baseline-rise {
+    from {
+      transform: translateY(var(--baseline-drop, 5rem));
+    }
+
+    to {
+      transform: translateY(0);
+    }
   }
 
   .walk-delta {
@@ -277,15 +294,26 @@ const revealSeries = series.map((item) => ({
     white-space: nowrap;
   }
 
-  .walk.is-revealed .walk-delta {
-    transition:
-      opacity 0.35s ease-out 1.38s,
-      transform 0.35s ease-out 1.38s;
-  }
-
-  :global(.js) .walk:not(.is-revealed) .walk-delta {
+  :global(.js) .walk-delta {
     opacity: 0;
     transform: translateY(4px);
+  }
+
+  .walk.is-revealed .walk-delta {
+    animation: walk-delta-in var(--delta-duration) ease-out
+      var(--baseline-duration) both;
+  }
+
+  @keyframes walk-delta-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .walk-bars {
@@ -303,13 +331,10 @@ const revealSeries = series.map((item) => ({
     justify-self: center;
     block-size: calc(var(--bar-ratio) * 100%);
     border-radius: 2px 2px 0 0;
-    transform-origin: bottom;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
   }
 
-  :global(.js) .walk:not(.is-revealed) .walk-bar {
-    transform: scaleY(0);
+  .walk.is-revealed .walk-bar {
+    animation: walk-bar-highlight 0.75s ease-out var(--reveal-delay, 0ms) both;
   }
 
   .walk-bar::before {
@@ -324,6 +349,7 @@ const revealSeries = series.map((item) => ({
 
   .walk-bar-blue {
     --bar-cap: var(--color-chart-blue);
+    --bar-glow: color-mix(in srgb, var(--color-chart-blue) 35%, transparent);
 
     background-color: color-mix(
       in srgb,
@@ -334,6 +360,7 @@ const revealSeries = series.map((item) => ({
 
   .walk-bar-slate {
     --bar-cap: color-mix(in srgb, var(--color-chart-muted) 75%, transparent);
+    --bar-glow: color-mix(in srgb, var(--color-chart-muted) 28%, transparent);
 
     background-color: color-mix(
       in srgb,
@@ -344,12 +371,27 @@ const revealSeries = series.map((item) => ({
 
   .walk-bar-amber {
     --bar-cap: color-mix(in srgb, var(--color-chart-amber) 75%, transparent);
+    --bar-glow: color-mix(in srgb, var(--color-chart-amber) 32%, transparent);
 
     background-color: color-mix(
       in srgb,
       var(--color-chart-amber) 18%,
       transparent
     );
+  }
+
+  @keyframes walk-bar-highlight {
+    0%,
+    100% {
+      box-shadow: 0 0 0 transparent;
+      filter: brightness(1);
+    }
+
+    35%,
+    65% {
+      box-shadow: 0 0 8px var(--bar-glow);
+      filter: brightness(1.2);
+    }
   }
 
   .walk-x-labels {
@@ -377,15 +419,6 @@ const revealSeries = series.map((item) => ({
     color: var(--color-chart-amber);
   }
 
-  .walk-x-label {
-    transition: opacity 0.35s ease-out;
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  :global(.js) .walk:not(.is-revealed) .walk-x-label {
-    opacity: 0;
-  }
-
   .walk-legend {
     display: flex;
     flex-direction: column;
@@ -405,12 +438,7 @@ const revealSeries = series.map((item) => ({
   }
 
   .walk.is-revealed .walk-legend-row {
-    animation: walk-row-reveal 0.6s ease-out var(--reveal-delay, 0ms) both;
-  }
-
-  :global(.js) .walk:not(.is-revealed) .walk-legend-row {
-    opacity: 0;
-    transform: translateY(6px);
+    animation: walk-row-reveal 0.75s ease-out var(--reveal-delay, 0ms) both;
   }
 
   .walk-row-blue {
@@ -426,29 +454,14 @@ const revealSeries = series.map((item) => ({
   }
 
   @keyframes walk-row-reveal {
-    0% {
-      opacity: 0;
+    0%,
+    100% {
       background-color: transparent;
-      transform: translateY(6px);
-    }
-
-    10% {
-      opacity: 1;
-      background-color: transparent;
-      transform: translateY(0);
     }
 
     30%,
     70% {
-      opacity: 1;
       background-color: var(--row-tint);
-      transform: translateY(0);
-    }
-
-    100% {
-      opacity: 1;
-      background-color: transparent;
-      transform: translateY(0);
     }
   }
 
@@ -493,26 +506,12 @@ const revealSeries = series.map((item) => ({
     line-height: 0.875rem;
   }
 
-  .walk.is-revealed .walk-note {
-    transition:
-      opacity 0.4s ease-out 1.8s,
-      transform 0.4s ease-out 1.8s;
-  }
-
-  :global(.js) .walk:not(.is-revealed) .walk-note {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .walk-bar,
-    .walk-x-label,
     .walk-legend-row,
     .walk-baseline,
-    .walk-delta,
-    .walk-note {
+    .walk-delta {
       animation-delay: 0s !important;
-      transition-delay: 0s !important;
     }
   }
 
