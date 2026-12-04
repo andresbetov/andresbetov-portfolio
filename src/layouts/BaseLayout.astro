@@ -17,6 +17,7 @@ const {
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === "/";
+// TODO: add og:image and twitter:image when the 1200×630 asset exists.
 ---
 
 <!doctype html>
