@@ -3,6 +3,8 @@ import PageAtmosphere from "../components/PageAtmosphere.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { site } from "../data/site";
 import "../styles/global.css";
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -12,6 +14,16 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={site.description} />
     <meta name="theme-color" content={site.themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
     <title>{site.title}</title>
     <script is:inline>
       document.documentElement.classList.add("js");
