@@ -125,7 +125,9 @@ repository.
 
 - The Hero glows live on a 1440px composition and fade by `75rem` desktop,
   `69.5625rem` tablet, and `69.0625rem` mobile. The mask is on a full-width
-  layer so glow blur can bleed past the composition.
+  layer so glow blur can bleed past the composition. The CSS blur is `60px`
+  for Figma's 140 layer blur; translating the radius 1:1 washes the base
+  color. Glow opacity is `1` desktop, `0.75` tablet, and `0.5` mobile.
 - The particle field is 270rem wide (three 90rem tiles), centred on the page,
   and tiles across that width and down the page. It runs behind every main
   section and stops visually at the Footer because the Footer paints an opaque

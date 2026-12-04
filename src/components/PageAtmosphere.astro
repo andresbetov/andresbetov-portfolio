@@ -1,8 +1,9 @@
 ---
-// Decorative atmosphere shared by the shell. Glow positions and blur come from
-// the Hero Glows frame (desktop 394:232, tablet 515:3, mobile 515:271). The
-// glows fade out below the Hero; the particle field runs the full page and
-// sits behind every section until the opaque Footer covers it.
+// Decorative atmosphere shared by the shell. Glow positions, opacity, and blur
+// come from the Hero Glows frame (desktop 394:232, tablet 515:3, mobile 515:271).
+// Figma's 140 layer blur renders tighter than CSS blur(140px); 60px matches the
+// export. The glows fade out below the Hero; the particle field runs the full
+// page and sits behind every section until the opaque Footer covers it.
 ---
 
 <div class="page-atmosphere" aria-hidden="true">
@@ -22,6 +23,9 @@
     --atmosphere-fade-start: 53.75rem;
     --atmosphere-fade-end: 75rem;
 
+    /* Figma Glows frame opacity: desktop 1, tablet 0.75, mobile 0.5. */
+    --atmosphere-glow-opacity: 1;
+
     position: absolute;
     z-index: var(--z-atmosphere);
     inset-block: 0;
@@ -38,6 +42,7 @@
     inset-block-start: 0;
     inset-inline: 0;
     block-size: var(--atmosphere-fade-end);
+    opacity: var(--atmosphere-glow-opacity);
     mask-image: linear-gradient(
       180deg,
       var(--color-mask) 0%,
@@ -74,6 +79,7 @@
     .page-atmosphere {
       --atmosphere-fade-start: 48.3125rem;
       --atmosphere-fade-end: 69.5625rem;
+      --atmosphere-glow-opacity: 0.75;
     }
   }
 
@@ -81,13 +87,14 @@
     .page-atmosphere {
       --atmosphere-fade-start: 47.8125rem;
       --atmosphere-fade-end: 69.0625rem;
+      --atmosphere-glow-opacity: 0.5;
     }
   }
 
   .page-atmosphere-glow {
     position: absolute;
     border-radius: 50%;
-    filter: blur(140px);
+    filter: blur(60px);
   }
 
   .page-atmosphere-glow-hub {
