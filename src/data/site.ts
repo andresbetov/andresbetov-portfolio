@@ -13,9 +13,8 @@ export const site = {
   // Keep aligned with --color-bg-base for the browser chrome.
   themeColor: "#0a1128",
   email: "andres@andresbetov.com",
-  // Temporary destination: the confirmed final CV URL exists but is not
-  // enabled yet. Keep this as the single CV source so switching is one change.
-  cv: "https://www.linkedin.com/in/andresbetov/",
+  // Single CV source for the Hero, mobile menu, and Footer actions.
+  cv: "https://files.andresbetov.com/cv-andres-bermudez-en.pdf",
   cvLabel: "View CV",
   socials: [
     {
