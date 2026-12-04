@@ -1,0 +1,164 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found — Andrés Bermúdez"
+  description="The page you are looking for does not exist. Return to the portfolio or get in touch."
+  noindex={true}
+>
+  <main id="main" class="page-main not-found" tabindex="-1">
+    <section class="not-found-section" aria-labelledby="not-found-title">
+      <div class="shell-container">
+        <div class="not-found-content">
+          <p class="not-found-eyebrow type-code-caps-m">
+            <span class="not-found-index">404</span>
+            <span class="not-found-dash" aria-hidden="true"></span>
+            <span class="not-found-label">NOT FOUND</span>
+          </p>
+
+          <h1 class="not-found-title" id="not-found-title">
+            This page drifted out of orbit.
+          </h1>
+
+          <p class="not-found-description type-body-l">
+            The page you are looking for does not exist or has moved. Head back
+            to the portfolio, or get in touch.
+          </p>
+
+          <div class="not-found-actions">
+            <a class="not-found-action not-found-action-primary" href="/">
+              Back to the portfolio
+            </a>
+            <a class="not-found-action" href="/#04-contact">
+              Contact
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    min-block-size: calc(100svh - var(--header-offset));
+    align-items: center;
+    padding-block: clamp(4rem, 12vh, 8rem);
+  }
+
+  .not-found-section {
+    inline-size: 100%;
+  }
+
+  .not-found-content {
+    display: flex;
+    max-inline-size: 52rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .not-found-eyebrow {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: var(--space-14);
+  }
+
+  .not-found-index {
+    color: var(--color-tier-data);
+  }
+
+  .not-found-dash {
+    inline-size: 2.75rem;
+    block-size: 1px;
+    background-color: var(--color-line-amber);
+  }
+
+  .not-found-label {
+    color: var(--color-text-secondary);
+  }
+
+  .not-found-title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 90;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .not-found-description {
+    max-inline-size: 36rem;
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block-start: var(--space-16);
+    gap: var(--space-12);
+  }
+
+  .not-found-action {
+    display: inline-flex;
+    min-block-size: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--space-20);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--type-label-m-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-label-m-line-height);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .not-found-action-primary {
+    border-color: transparent;
+    background-color: var(--color-action-inverse);
+    color: var(--color-text-on-light);
+  }
+
+  @media (hover: hover) {
+    .not-found-action:hover {
+      border-color: var(--color-border-edge-soft);
+      background-color: color-mix(
+        in srgb,
+        var(--color-surface-2) 55%,
+        transparent
+      );
+    }
+
+    .not-found-action-primary:hover {
+      border-color: transparent;
+      background-color: var(--color-action-inverse-hover);
+    }
+  }
+
+  .not-found-action:focus-visible {
+    border-color: var(--color-border-edge-soft);
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface-2) 55%,
+      transparent
+    );
+  }
+
+  .not-found-action-primary:focus-visible {
+    border-color: transparent;
+    background-color: var(--color-action-inverse-hover);
+  }
+</style>

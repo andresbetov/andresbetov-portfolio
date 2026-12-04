@@ -4,7 +4,19 @@ import SiteHeader from "../components/SiteHeader.astro";
 import { site } from "../data/site";
 import "../styles/global.css";
 
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+} = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === "/";
 ---
 
 <!doctype html>
@@ -12,19 +24,25 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
     <meta name="theme-color" content={site.themeColor} />
-    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+      </>
+    )}
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
-    <title>{site.title}</title>
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
@@ -41,7 +59,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
       Skip to content
     </a>
     <PageAtmosphere />
-    <SiteHeader />
+    <SiteHeader isHome={isHome} />
     <slot />
 
     <script>
