@@ -79,7 +79,7 @@ import { orbit } from "../data/hero";
     display: none;
     inline-size: 90rem;
     block-size: 56.25rem;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% - var(--hero-center-shift, 0rem)));
   }
 
   .orbit-ring,
