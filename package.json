@@ -21,6 +21,7 @@
     "verify": "npm run format:check && npm run lint && npm run stylelint && npm run check && npm run build"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
     "astro": "7.4.13"
   },
   "devDependencies": {
