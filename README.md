@@ -58,8 +58,9 @@ docs/
 ```
 
 Empty placeholder directories are intentionally not committed. `public/` contains the
-self-hosted fonts, Hero icons, the page particle field, the AB favicon, and the Workers
-`_headers` rules.
+self-hosted fonts, Hero icons, the page particle field, the AB favicon, `robots.txt`, and
+the Workers `_headers` rules. The build adds the generated `sitemap-index.xml` and
+`sitemap-0.xml` from `@astrojs/sitemap`.
 `src/assets/` holds SVG sources inlined at build time. `src/content/` and
 `src/lib/` are deferred until their first real files need them.
 
@@ -179,7 +180,10 @@ static assets on `workers.dev`; the production Worker will do the same once the 
 promotion is deployed. `public/_headers` is copied into `dist/` on build: it applies a
 `noindex` rule to the development hostname only, caches fingerprinted `_astro` assets
 immutably, and bounds caching for stable fonts, icons, images, and the favicon. HTML keeps
-the platform's revalidation behavior.
+the platform's revalidation behavior. `robots.txt` allows crawling and points at the
+canonical `sitemap-index.xml`; the document head repeats that discovery link. Both hosts
+serve the same files, so the hostname-scoped `noindex` header remains the only thing that
+keeps the development Worker out of search results.
 
 | Command                                                 | Purpose                                                          |
 | :------------------------------------------------------ | :--------------------------------------------------------------- |
