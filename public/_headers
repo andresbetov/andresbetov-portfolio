@@ -19,4 +19,7 @@ https://portfolio-development.andresbetov.workers.dev/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /favicon.svg
+/favicon.ico
+/apple-touch-icon.png
+/og-image.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
