@@ -4,9 +4,16 @@ interface Props {
   label: string;
   iconSrc: string;
   variant?: "primary" | "secondary";
+  target?: "_self" | "_blank";
 }
 
-const { href, label, iconSrc, variant = "secondary" } = Astro.props;
+const {
+  href,
+  label,
+  iconSrc,
+  variant = "secondary",
+  target = "_blank",
+} = Astro.props;
 const arrow =
   variant === "primary"
     ? "/icons/hero/arrow-primary.svg"
@@ -16,8 +23,8 @@ const arrow =
 <a
   class:list={["link-button", `link-button-${variant}`, "type-label-m"]}
   href={href}
-  target="_blank"
-  rel="noopener noreferrer"
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
 >
   <img class="link-button-icon" src={iconSrc} width="16" height="16" alt="" />
   <span class="link-button-label">{label}</span>

@@ -1,0 +1,44 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Grid" opacity="0.6" clip-path="url(#clip0_0_162)">
+<mask id="mask0_0_162" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="40" y="-120" width="1360" height="1140">
+<ellipse id="Grid mask" cx="720" cy="450" rx="680" ry="570" fill="url(#paint0_radial_0_162)"/>
+</mask>
+<g mask="url(#mask0_0_162)">
+<rect id="Grid line" opacity="0.07" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_2" opacity="0.07" x="96" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_3" opacity="0.07" x="192" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_4" opacity="0.07" x="288" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_5" opacity="0.07" x="384" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_6" opacity="0.07" x="480" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_7" opacity="0.07" x="576" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_8" opacity="0.07" x="672" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_9" opacity="0.07" x="768" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_10" opacity="0.07" x="864" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_11" opacity="0.07" x="960" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_12" opacity="0.07" x="1056" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_13" opacity="0.07" x="1152" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_14" opacity="0.07" x="1248" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_15" opacity="0.07" x="1344" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_16" opacity="0.07" x="1440" width="1" height="900" fill="#EDF2FF"/>
+<rect id="Grid line_17" opacity="0.07" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_18" opacity="0.07" y="96" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_19" opacity="0.07" y="192" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_20" opacity="0.07" y="288" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_21" opacity="0.07" y="384" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_22" opacity="0.07" y="480" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_23" opacity="0.07" y="576" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_24" opacity="0.07" y="672" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_25" opacity="0.07" y="768" width="1440" height="1" fill="#EDF2FF"/>
+<rect id="Grid line_26" opacity="0.07" y="864" width="1440" height="1" fill="#EDF2FF"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_162" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 450) scale(680 570)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_162">
+<rect width="1440" height="900" fill="white"/>
+</clipPath>
+</defs>
+</svg>

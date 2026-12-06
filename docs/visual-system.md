@@ -90,6 +90,10 @@ repository.
   too high; the `0.3125rem` offset corrects it. From the two-line title center,
   the ring center is lowered by 15% of the two-line title block (`3.5812rem`, 15%
   of 2 × `11.9375rem`), and it follows the Hero’s 16px top-space reduction.
+- At `≥ 1360px` the whole Hero composition shifts left by half the orbit’s
+  overhang so its visible center lands on the Projects seam center: from
+  `3.5rem` at 1360px to `2.25rem` at 1440px and wider. The Hero content and
+  orbit move together; the Figma positions inside the Hero are unchanged.
 - Hero actions hover: the inverse “View CV” button shifts to a lavender-tinted
   off-white and moves its arrow 2px up-right; Contact and social buttons reuse
   the dark link edge tint, faint surface fill and icon brightening. The Hero
@@ -261,18 +265,27 @@ repository.
 
 ## 404 surface
 
-- The 404 route reuses the Shell, the atmospheric background, the type roles,
-  and the design tokens; it adds no new palette or typeface.
-- The page pairs a `404 — NOT FOUND` eyebrow with the `h1` “This page drifted
-  out of orbit.”, a short explanation, and two actions: a primary “Back to the
-  portfolio” link home and a secondary “Contact” link to `/#04-contact`.
-- The title uses `clamp(2.5rem, 7vw, 5.5rem)` with `wdth 90`; the content column
-  is capped at `52rem` and the section fills the viewport below the fixed
-  header. It stays within the 375px and 1440px shells without horizontal
-  overflow.
-- Off the home page, the header’s section links resolve to `/#…` so they still
-  reach the portfolio anchors. The 404 document is `noindex`; Wrangler serves it
-  for unknown paths through `not_found_handling: "404-page"`.
+- The 404 route reuses the page shell, the type roles, and the design tokens; it
+  adds no new palette or typeface. It omits the site header to match the Figma
+  frame, keeping the header offset as top padding so the composition stays at
+  its documented position. Three local decorative SVG layers — particles, a
+  masked 96px grid, and blurred glows — sit over an opaque `--color-bg-base`
+  fill, so the shared atmosphere is covered here without a second stack.
+- Content starts at y=200 (the header offset kept as padding + 103px section
+  padding): the eyebrow
+  `00 — PAGE NOT FOUND`, a giant `404` with a `+22/+22` outline echo and a
+  white-to-lilac gradient, the `h1` “This route doesn’t resolve.”, the
+  requested-page copy, and two same-tab actions — primary “Back to home” (`/`)
+  and secondary “Report a broken link” (`mailto:` from `site.email`).
+- The mark uses `min(23.75rem, calc(100cqi / 1.7368))` with `wdth 100`, `opsz 14`,
+  `line-height: 0.88`, and an echo shift of 1/30 of the mark width; 1.7368 is
+  the measured em width of `404` and must be verified in the browser.
+- The hero is two columns at 1440px and above, stacks below that, and uses
+  full-width stacked actions at 767.98px and below. The status row sits 45px
+  above the section bottom: a rose dot, a rose-to-ink rule, and
+  `ERR_ROUTE_NOT_FOUND · HTTP 404` in mono, in flow on mobile.
+- The 404 document is `noindex`; Wrangler serves it for unknown paths through
+  `not_found_handling: "404-page"`.
 
 ## Footer wordmark
 

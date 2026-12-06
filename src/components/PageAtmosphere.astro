@@ -115,7 +115,10 @@
 
   .page-atmosphere-glow-orbit {
     top: 20.625rem;
-    left: 60rem;
+
+    /* 6rem left of the Figma frame so the blurred left edge meets the teal
+       bridge glow instead of leaving a dark seam below the orbit. */
+    left: 54rem;
     inline-size: 35rem;
     block-size: 26.25rem;
     background-color: var(--color-glow-orbit);

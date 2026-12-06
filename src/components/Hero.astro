@@ -41,6 +41,7 @@ import { hero } from "../data/hero";
   .hero {
     --hero-block-space: 5rem;
     --hero-space-shift: 1rem;
+    --hero-center-shift: 0rem;
     --hero-top-space: calc(
       var(--hero-block-space) - var(--hero-space-shift) - var(--header-gap) -
         var(--header-rule-height)
@@ -213,6 +214,21 @@ import { hero } from "../data/hero";
 
     .hero-statement {
       max-inline-size: 40rem;
+    }
+  }
+
+  /* The orbit's documented badge ends 42rem right of the page center, while
+     the page rule ends min(100vw - 15rem, 75rem) wide. Shift the whole hero
+     left by half the orbit's overhang so the visible composition is centered
+     on the rule center. The content and the orbit move together, so the Figma
+     positions inside the hero are unchanged. */
+  @media (width >= 1360px) {
+    .hero {
+      --hero-center-shift: calc(21rem - min(calc(100vw - 15rem), 75rem) / 4);
+    }
+
+    .hero-content {
+      transform: translateX(calc(-1 * var(--hero-center-shift)));
     }
   }
 </style>
