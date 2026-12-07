@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1830" height="990" viewBox="0 0 1830 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glows">
+<g id="Glow &#226;&#128;&#147; name (amber)" opacity="0.15" filter="url(#filter0_f_0_61)">
+<ellipse cx="720" cy="380" rx="360" ry="240" fill="#FFB84D"/>
+</g>
+<g id="Glow &#226;&#128;&#147; orbit (rose)" opacity="0.15" filter="url(#filter1_f_0_61)">
+<ellipse cx="420" cy="640" rx="280" ry="210" fill="#FF7B8E"/>
+</g>
+<g id="Glow &#226;&#128;&#147; bridge (violet)" opacity="0.15" filter="url(#filter2_f_0_61)">
+<ellipse cx="1340" cy="530" rx="350" ry="260" fill="#B89BFF"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_61" x="220" y="0" width="1000" height="760" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="70" result="effect1_foregroundBlur_0_61"/>
+</filter>
+<filter id="filter1_f_0_61" x="0" y="290" width="840" height="700" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="70" result="effect1_foregroundBlur_0_61"/>
+</filter>
+<filter id="filter2_f_0_61" x="850" y="130" width="980" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="70" result="effect1_foregroundBlur_0_61"/>
+</filter>
+</defs>
+</svg>

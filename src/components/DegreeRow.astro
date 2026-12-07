@@ -1,0 +1,152 @@
+---
+import Button from "./Button.astro";
+import type { Degree } from "../data/education";
+
+interface Props {
+  degree: Degree;
+}
+
+const { degree } = Astro.props;
+---
+
+<li class="degree-row">
+  <div class="degree-row-title">
+    <p class="degree-row-date type-code-caps-s">
+      <span class="degree-dot degree-dot-edge" aria-hidden="true"></span>
+      {degree.period}
+    </p>
+    <h4 class="degree-row-name">{degree.title}</h4>
+  </div>
+
+  <div class="degree-row-details">
+    <p class="degree-row-detail-label type-code-caps-s">
+      <span class="degree-dot degree-dot-data" aria-hidden="true"></span>
+      {degree.detailLabel}
+    </p>
+    <p class="degree-row-detail-title">{degree.detailTitle}</p>
+    <p class="degree-row-description">{degree.description}</p>
+  </div>
+
+  <div class="degree-row-action">
+    <span class="degree-row-action-button">
+      <Button
+        href={degree.credential.href}
+        label={degree.credential.label}
+        iconSrc="/icons/education/badge-check.svg"
+      />
+    </span>
+  </div>
+</li>
+
+<style>
+  .degree-row {
+    display: grid;
+    padding: 1.625rem var(--space-28) 1.75rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 1.375rem;
+    background-color: var(--color-surface-degree);
+    grid-template-columns: 19.75rem minmax(0, 1fr) 12.5rem;
+    gap: 2.25rem;
+  }
+
+  .degree-row-title {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .degree-row-date {
+    display: flex;
+    align-items: center;
+    color: var(--color-tier-edge);
+    gap: var(--space-8);
+    white-space: nowrap;
+  }
+
+  .degree-dot {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  .degree-dot-edge {
+    background-color: var(--color-tier-edge);
+    box-shadow: 0 0 0.375rem var(--color-glow-stack-edge);
+  }
+
+  .degree-dot-data {
+    background-color: var(--color-tier-data);
+    box-shadow: 0 0 0.375rem var(--color-glow-stack-data);
+  }
+
+  .degree-row-name {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 1.875rem;
+  }
+
+  .degree-row-details {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-inline-end: var(--space-24);
+  }
+
+  .degree-row-detail-label {
+    display: flex;
+    align-items: center;
+    color: var(--color-tier-data);
+    gap: var(--space-8);
+    white-space: nowrap;
+  }
+
+  .degree-row-detail-title {
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.015em;
+    line-height: 1.375rem;
+  }
+
+  .degree-row-description {
+    color: var(--color-text-body);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .degree-row-action {
+    display: flex;
+    inline-size: 12.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .degree-row-action-button {
+    display: block;
+    inline-size: 12.5rem;
+  }
+
+  @media (width < 1200px) {
+    .degree-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .degree-row-action {
+      inline-size: 100%;
+    }
+
+    .degree-row-action-button {
+      inline-size: 100%;
+    }
+  }
+</style>

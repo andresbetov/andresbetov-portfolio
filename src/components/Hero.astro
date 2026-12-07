@@ -1,0 +1,234 @@
+---
+import SiteActions from "./SiteActions.astro";
+import HeroOrbit from "./HeroOrbit.astro";
+import { hero } from "../data/hero";
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero-content shell-container">
+    <p class="hero-eyebrow type-code-caps-m">
+      <span class="hero-eyebrow-index">{hero.eyebrowIndex}</span>
+      <span class="hero-eyebrow-dash" aria-hidden="true"></span>
+      <span class="hero-eyebrow-label">{hero.eyebrowLabel}</span>
+    </p>
+
+    <h1 class="hero-name" id="hero-name" aria-label={hero.nameLabel}>
+      {hero.nameLines.map((line) => (
+        <span class="hero-name-line">{line} </span>
+      ))}
+    </h1>
+
+    <p class="hero-role">
+      <img
+        class="hero-role-dots"
+        src="/icons/hero/tier-dots.svg"
+        width="54"
+        height="9"
+        alt=""
+      />
+      <span class="hero-role-label">{hero.role}</span>
+    </p>
+
+    <p class="hero-statement">{hero.statement}</p>
+
+    <SiteActions />
+  </div>
+
+  <HeroOrbit />
+</section>
+
+<style>
+  .hero {
+    --hero-block-space: 5rem;
+    --hero-space-shift: 1rem;
+    --hero-center-shift: 0rem;
+    --hero-top-space: calc(
+      var(--hero-block-space) - var(--hero-space-shift) - var(--header-gap) -
+        var(--header-rule-height)
+    );
+
+    position: relative;
+    overflow: clip;
+
+    /* The header keeps a 12px gap plus its 1px rule below the nav row; both
+       are subtracted from the top padding so the hero content starts where
+       the header ends. The 16px shift moves space from the top gap to the
+       bottom gap, keeping the section height unchanged. */
+    padding-block: var(--hero-top-space)
+      calc(var(--hero-block-space) + var(--hero-space-shift));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: var(--space-14);
+  }
+
+  .hero-eyebrow-index {
+    color: var(--color-tier-data);
+  }
+
+  .hero-eyebrow-dash {
+    inline-size: 2.75rem;
+    block-size: 1px;
+    background-color: var(--color-line-amber);
+  }
+
+  .hero-eyebrow-label {
+    color: var(--color-text-secondary);
+  }
+
+  .hero-name {
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 18.4615vw, 4.5rem);
+
+    /* Fontsource v5.3 renders wider than the Figma font at this size.
+       wdth 90 restores the 899px desktop name block from node 394:419. */
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 90;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .hero-name-line {
+    display: block;
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .hero-name {
+      background-image: linear-gradient(
+        90deg,
+        var(--color-ink-50) 0%,
+        var(--color-ink-50) 60%,
+        var(--color-name-end) 100%
+      );
+      background-clip: text;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  }
+
+  .hero-role {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.01em;
+    line-height: 2.5rem;
+    white-space: nowrap;
+    gap: var(--space-16);
+  }
+
+  .hero-role-dots {
+    flex-shrink: 0;
+  }
+
+  .hero-role-label {
+    min-inline-size: 0;
+  }
+
+  .hero-statement {
+    inline-size: 100%;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: var(--weight-regular);
+    line-height: 1.75rem;
+  }
+
+  @media (width < 352px) {
+    .hero-role {
+      white-space: normal;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .hero-content {
+      container-type: inline-size;
+    }
+
+    /* BERMÚDEZ is 4.9075em at wdth 93; 4.92 leaves a sub-pixel to ~2px
+       guard so the widest line fills the phone shell. The tablet/desktop
+       hero sizes above are unchanged. */
+    .hero-name {
+      font-size: calc(100cqi / 4.92);
+      font-variation-settings:
+        "opsz" 14,
+        "wdth" 93;
+    }
+  }
+
+  @media (width >= 768px) {
+    .hero {
+      --hero-block-space: 6rem;
+    }
+
+    .hero-content {
+      gap: var(--space-24);
+    }
+
+    .hero-name {
+      font-size: 8.75rem;
+    }
+
+    .hero-role {
+      font-size: 1.75rem;
+    }
+
+    .hero-statement {
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .hero {
+      --hero-block-space: 7.5rem;
+    }
+
+    .hero-name {
+      font-size: 11.9375rem;
+    }
+
+    .hero-role {
+      font-size: 2rem;
+    }
+
+    .hero-statement {
+      max-inline-size: 40rem;
+    }
+  }
+
+  /* The orbit's documented badge ends 42rem right of the page center, while
+     the page rule ends min(100vw - 15rem, 75rem) wide. Shift the whole hero
+     left by half the orbit's overhang so the visible composition is centered
+     on the rule center. The content and the orbit move together, so the Figma
+     positions inside the hero are unchanged. */
+  @media (width >= 1360px) {
+    .hero {
+      --hero-center-shift: calc(21rem - min(calc(100vw - 15rem), 75rem) / 4);
+    }
+
+    .hero-content {
+      transform: translateX(calc(-1 * var(--hero-center-shift)));
+    }
+  }
+</style>

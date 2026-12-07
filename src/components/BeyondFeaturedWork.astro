@@ -1,0 +1,451 @@
+---
+import Card from "./Card.astro";
+// Inlined so each card particle can drift on its own timeline.
+import particlesSvg from "../assets/beyond-featured-work-particles.svg?raw";
+import { beyondFeaturedWork } from "../data/beyond-featured-work";
+
+const { action, description, eyebrow, title } = beyondFeaturedWork;
+---
+
+<div class="beyond">
+  <div class="beyond-stack shell-container">
+    <span class="beyond-layer beyond-layer-near" aria-hidden="true"></span>
+    <span class="beyond-layer beyond-layer-far" aria-hidden="true"></span>
+
+    <Card class="beyond-card" labelledby="beyond-featured-work-title">
+      <span class="beyond-glow beyond-glow-start" aria-hidden="true"></span>
+      <span class="beyond-glow beyond-glow-end" aria-hidden="true"></span>
+      <span
+        class="beyond-particles"
+        data-beyond-particles
+        aria-hidden="true"
+        set:html={particlesSvg}
+      />
+
+      <div class="beyond-copy">
+        <p class="beyond-eyebrow type-code-caps-m">
+          <span class="beyond-dot" aria-hidden="true"></span>
+          {eyebrow}
+        </p>
+
+        <h3 class="beyond-title" id="beyond-featured-work-title">
+          {title}
+        </h3>
+
+        <p class="beyond-description">{description}</p>
+
+        <span class="beyond-spacer" aria-hidden="true"></span>
+
+        <a
+          class="beyond-action"
+          href={action.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="beyond-action-label">{action.label}</span>
+          <span class="beyond-action-badge">
+            <img src="/icons/beyond/arrow.svg" width="20" height="20" alt="" />
+          </span>
+        </a>
+      </div>
+    </Card>
+  </div>
+</div>
+
+<script>
+  const container = document.querySelector<HTMLElement>(
+    "[data-beyond-particles]",
+  );
+  const particles =
+    container?.querySelectorAll<SVGElement>(".particles > *") ?? [];
+
+  if (container && particles.length > 0) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (!prefersReducedMotion) {
+      const configureParticle = (particle: SVGElement) => {
+        const duration = 12 + Math.random() * 10;
+        const rotation = Math.random() * Math.PI * 2;
+        const radiusX = 7 + Math.random() * 10;
+        const radiusY = 6 + Math.random() * 10;
+
+        particle.style.setProperty("--drift-duration", `${duration}s`);
+        particle.style.setProperty(
+          "--drift-direction",
+          Math.random() < 0.5 ? "reverse" : "normal",
+        );
+
+        // Six waypoints match the 12/26/42/58/74/90% keyframe stops.
+        for (let index = 0; index < 6; index += 1) {
+          const angle =
+            rotation + (index * Math.PI * 2) / 6 + (Math.random() - 0.5) * 0.4;
+          const scale = 0.65 + Math.random() * 0.35;
+
+          particle.style.setProperty(
+            `--drift-x${index + 1}`,
+            `${(Math.cos(angle) * radiusX * scale).toFixed(1)}px`,
+          );
+          particle.style.setProperty(
+            `--drift-y${index + 1}`,
+            `${(Math.sin(angle) * radiusY * scale).toFixed(1)}px`,
+          );
+        }
+
+        return duration;
+      };
+
+      for (const particle of particles) {
+        const duration = configureParticle(particle);
+
+        particle.style.setProperty(
+          "--drift-delay",
+          `${-Math.random() * duration}s`,
+        );
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          container.classList.toggle("is-floating", entry.isIntersecting);
+        });
+
+        observer.observe(container);
+      } else {
+        container.classList.add("is-floating");
+      }
+    }
+  }
+</script>
+
+<style>
+  .beyond {
+    position: relative;
+    margin-block: var(--space-24) 4.75rem;
+  }
+
+  .beyond-stack {
+    --beyond-layer-height: 6.25rem;
+    --beyond-layer-near-offset: 7.625rem;
+    --beyond-layer-far-offset: 6.5rem;
+    --beyond-layer-near-inset: 1.5rem;
+    --beyond-layer-far-inset: 3rem;
+
+    position: relative;
+    padding-block-end: var(--space-40);
+  }
+
+  .beyond-layer {
+    position: absolute;
+    z-index: 0;
+    block-size: var(--beyond-layer-height);
+    border: 1px solid;
+    border-radius: var(--radius-xl);
+    pointer-events: none;
+  }
+
+  .beyond-layer-near {
+    z-index: 1;
+    inset-block-start: calc(100% - var(--beyond-layer-near-offset));
+    inset-inline: var(--beyond-layer-near-inset);
+    border-color: var(--color-border-beyond-stack);
+    background-color: var(--color-surface-beyond-stack);
+  }
+
+  .beyond-layer-far {
+    inset-block-start: calc(100% - var(--beyond-layer-far-offset));
+    inset-inline: var(--beyond-layer-far-inset);
+    border-color: var(--color-border-beyond-stack-soft);
+    background-color: var(--color-surface-beyond-stack-soft);
+  }
+
+  :global(.card.beyond-card) {
+    z-index: 2;
+    display: flex;
+    block-size: auto;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-40) var(--space-48);
+    border-radius: var(--radius-xl);
+    background-image: linear-gradient(
+      180deg,
+      var(--color-surface-beyond-start) 0%,
+      var(--color-surface-beyond-end) 100%
+    );
+    box-shadow: var(--shadow-card);
+  }
+
+  .beyond-glow {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(3.75rem);
+    pointer-events: none;
+  }
+
+  .beyond-glow-start {
+    inset-block-start: -10.0625rem;
+    inset-inline-start: -8.8125rem;
+    inline-size: 32.5rem;
+    block-size: 18.75rem;
+    background-color: var(--color-glow-beyond-soft);
+  }
+
+  .beyond-glow-end {
+    inset-block-start: 3.6875rem;
+    inset-inline-start: 47.4375rem;
+    inline-size: 26.25rem;
+    block-size: 16.25rem;
+    background-color: var(--color-glow-beyond);
+  }
+
+  .beyond-particles {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 75rem;
+    block-size: 18.125rem;
+    pointer-events: none;
+  }
+
+  .beyond-particles :global(svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /*
+   * The component script gives every particle its own path, duration, phase
+   * and direction. The shared defaults keep the CSS declarative and the
+   * field pauses while the card is off screen.
+   */
+  .beyond-particles :global(.particles > *) {
+    animation-name: beyond-particle-drift;
+    animation-duration: var(--drift-duration, 12s);
+    animation-timing-function: var(--drift-easing, ease-in-out);
+    animation-iteration-count: infinite;
+    animation-delay: var(--drift-delay, 0s);
+    animation-direction: var(--drift-direction, normal);
+    animation-play-state: paused;
+  }
+
+  .beyond-particles.is-floating :global(.particles > *) {
+    animation-play-state: running;
+  }
+
+  @keyframes beyond-particle-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    12% {
+      transform: translate(var(--drift-x1, 8px), var(--drift-y1, -10px));
+    }
+
+    26% {
+      transform: translate(var(--drift-x2, 12px), var(--drift-y2, 2px));
+    }
+
+    42% {
+      transform: translate(var(--drift-x3, 5px), var(--drift-y3, 9px));
+    }
+
+    58% {
+      transform: translate(var(--drift-x4, -6px), var(--drift-y4, 4px));
+    }
+
+    74% {
+      transform: translate(var(--drift-x5, -10px), var(--drift-y5, -4px));
+    }
+
+    90% {
+      transform: translate(var(--drift-x6, 3px), var(--drift-y6, -8px));
+    }
+  }
+
+  .beyond-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    inline-size: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-10);
+    text-align: center;
+  }
+
+  .beyond-eyebrow {
+    display: flex;
+    align-items: center;
+    color: var(--color-tier-edge);
+    gap: var(--space-12);
+  }
+
+  .beyond-dot {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-beyond-dot);
+  }
+
+  .beyond-title {
+    max-inline-size: 100%;
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: var(--type-beyond-title-size);
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 100;
+    font-weight: var(--weight-semibold);
+    inline-size: max-content;
+    letter-spacing: var(--type-beyond-title-tracking);
+    line-height: var(--type-beyond-title-line-height);
+  }
+
+  .beyond-description {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--type-beyond-body-size);
+    font-weight: var(--weight-regular);
+    line-height: var(--type-beyond-body-line-height);
+  }
+
+  .beyond-spacer {
+    inline-size: 1px;
+    block-size: 1.125rem;
+  }
+
+  .beyond-action {
+    display: flex;
+    inline-size: 19.75rem;
+    align-items: center;
+    padding: var(--space-8) var(--space-8) var(--space-8) var(--space-32);
+    border: 1px solid var(--color-border-beyond-action);
+    border-radius: var(--radius-full);
+    background-image: linear-gradient(
+      180deg,
+      var(--color-beyond-action-start) 0%,
+      var(--color-beyond-action-end) 100%
+    );
+    color: var(--color-beyond-action-ink);
+    filter: brightness(1)
+      drop-shadow(0 0.5rem 1rem var(--color-glow-beyond-action));
+    gap: 1.375rem;
+    transition:
+      border-color 160ms ease,
+      filter 160ms ease,
+      transform 160ms ease;
+  }
+
+  .beyond-action-badge img {
+    transition:
+      filter 160ms ease,
+      transform 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .beyond-action:hover {
+      border-color: color-mix(in srgb, var(--color-cream-100) 90%, transparent);
+      filter: brightness(1.03)
+        drop-shadow(0 0.75rem 1.5rem var(--color-glow-beyond-action));
+      transform: translateY(-2px);
+    }
+
+    .beyond-action:hover .beyond-action-badge img {
+      filter: brightness(1.15);
+      transform: translate(2px, -2px);
+    }
+  }
+
+  .beyond-action:focus-visible {
+    border-color: color-mix(in srgb, var(--color-cream-100) 90%, transparent);
+    filter: brightness(1.03)
+      drop-shadow(0 0.75rem 1.5rem var(--color-glow-beyond-action));
+    transform: translateY(-2px);
+  }
+
+  .beyond-action:focus-visible .beyond-action-badge img {
+    filter: brightness(1.15);
+    transform: translate(2px, -2px);
+  }
+
+  .beyond-action-label {
+    min-inline-size: 0;
+    flex: 1;
+    font-family: var(--font-body);
+    font-size: var(--type-beyond-label-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-beyond-label-line-height);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .beyond-action-badge {
+    display: flex;
+    inline-size: 3rem;
+    block-size: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background-color: var(--color-beyond-action-ink);
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .beyond {
+      margin-block: 3.5rem 3.25rem;
+    }
+
+    :global(.card.beyond-card) {
+      padding-block: var(--space-56);
+    }
+
+    .beyond-title {
+      max-inline-size: calc(100% + var(--space-48) * 2);
+    }
+
+    .beyond-stack {
+      --beyond-layer-near-inset: 1.75rem;
+      --beyond-layer-far-inset: 3.5rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .beyond {
+      margin-block: 2.5rem 2.25rem;
+    }
+
+    :global(.card.beyond-card) {
+      padding: var(--space-56) var(--space-16);
+    }
+
+    .beyond-title {
+      max-inline-size: calc(100% + var(--space-16) * 2);
+      font-variation-settings:
+        "opsz" 14,
+        "wdth" 96;
+    }
+
+    .beyond-stack {
+      --beyond-layer-near-inset: 0.875rem;
+      --beyond-layer-far-inset: 1.75rem;
+    }
+
+    .beyond-action {
+      inline-size: min(100%, 18.75rem);
+      padding-inline-start: var(--space-24);
+      gap: var(--space-14);
+    }
+  }
+
+  @media (width <= 374.98px) {
+    .beyond-action-label {
+      white-space: normal;
+    }
+  }
+</style>

@@ -1,0 +1,390 @@
+/*
+ * Design tokens from the Figma Foundations page (node 494:289).
+ * Primitive values feed semantic roles. Components consume the semantic tokens.
+ */
+:root {
+  /* Primitive: navy */
+  --color-navy-1000: #04070f;
+  --color-navy-975: #080b1a;
+  --color-navy-950: #0a1128;
+  --color-navy-920: #0e1834;
+  --color-navy-900: #0f1a38;
+  --color-navy-880: #0f1c3b;
+  --color-navy-850: #121f3e;
+  --color-navy-800: #15224a;
+  --color-navy-750: #17254d;
+  --color-navy-720: #1d2f5b;
+  --color-navy-700: #22305e;
+  --color-navy-600: #34457c;
+
+  /* Primitive: ink */
+  --color-ink-50: #edf2ff;
+  --color-ink-250: #c7d1ed;
+  --color-ink-200: #ccd5e8;
+  --color-ink-300: #aab8dc;
+  --color-ink-350: #a1b0d4;
+  --color-ink-400: #8294c4;
+  --color-ink-450: #8e9bbf;
+
+  /* Primitive: accents */
+  --color-blue-400: #7b9bff;
+  --color-blue-450: #7c8cff;
+  --color-teal-300: #5cebd6;
+  --color-teal-400: #3fd6c0;
+  --color-teal-500: #33ada1;
+  --color-amber-300: #ffd175;
+  --color-amber-400: #ffb84d;
+  --color-amber-450: #ffb454;
+  --color-amber-500: #ffa838;
+  --color-cream-100: #ffebbf;
+  --color-orange-400: #ff8a3d;
+  --color-violet-300: #b8c0ff;
+  --color-violet-400: #b89bff;
+  --color-lilac-400: #e09eff;
+  --color-rose-400: #ff7b8e;
+  --color-periwinkle-300: #9eb0f2;
+  --color-periwinkle-400: #9eb0d9;
+  --color-slate-400: #7f8cad;
+
+  /* Surfaces */
+  --color-bg-base: var(--color-navy-950);
+  --color-surface-1: var(--color-navy-900);
+  --color-surface-2: var(--color-navy-800);
+  --color-surface-role-start: var(--color-navy-720);
+  --color-surface-role-end: var(--color-navy-850);
+  --color-surface-contribution: color-mix(
+    in srgb,
+    var(--color-navy-880) 70%,
+    transparent
+  );
+  --color-surface-degree: color-mix(
+    in srgb,
+    var(--color-navy-950) 75%,
+    transparent
+  );
+  --color-surface-footer-start: var(--color-navy-975);
+  --color-surface-footer-end: var(--color-navy-1000);
+  --color-surface-footer-action-hover: color-mix(
+    in srgb,
+    var(--color-surface-footer-end) 65%,
+    transparent
+  );
+
+  /* Borders */
+  --color-border-subtle: var(--color-navy-700);
+  --color-border-strong: var(--color-navy-600);
+  --color-border-context: rgb(237 242 255 / 20%);
+  --color-border-footer-soft: rgb(170 184 220 / 25%);
+  --color-border-footer-email: rgb(170 184 220 / 30%);
+  --color-rule: rgb(34 48 94 / 70%);
+
+  /* Text and actions */
+  --color-text-primary: var(--color-ink-50);
+  --color-text-secondary: var(--color-ink-300);
+  --color-text-tertiary: var(--color-ink-400);
+  --color-text-on-light: var(--color-navy-950);
+  --color-text-body: var(--color-ink-250);
+  --color-text-contribution-index: var(--color-teal-300);
+  --color-text-contribution-label: var(--color-teal-500);
+  --color-action-inverse: var(--color-ink-50);
+  --color-action-inverse-hover: color-mix(
+    in srgb,
+    var(--color-action-inverse) 65%,
+    var(--color-violet-300)
+  );
+  --color-name-end: var(--color-periwinkle-300);
+
+  /* Decorative material */
+  --color-glow-hub: rgb(184 155 255 / 5%);
+  --color-glow-name: rgb(123 155 255 / 20%);
+  --color-glow-orbit: rgb(184 155 255 / 20%);
+  --color-glow-bridge: rgb(63 214 192 / 20%);
+  --color-line-amber: rgb(255 184 77 / 70%);
+  --color-line-ink-mid: rgb(170 184 220 / 22%);
+  --color-line-ink-end: rgb(170 184 220 / 14%);
+  --color-rule-step: rgb(51 69 125 / 80%);
+  --color-orbit-label: rgb(170 184 220 / 90%);
+  --color-mask: #000;
+  --color-grid-dot: rgb(170 184 220 / 16%);
+  --color-evidence-dot: rgb(183 198 255 / 15%);
+  --color-glow-coral: rgb(255 123 142 / 14%);
+  --color-glow-ambient: rgb(123 155 255 / 10%);
+  --color-glow-experience: rgb(46 189 214 / 26%);
+  --color-glow-experience-warm: color-mix(
+    in srgb,
+    var(--color-orange-400) 12%,
+    transparent
+  );
+  --color-glow-chart: rgb(124 140 255 / 16%);
+  --color-glow-services: rgb(63 214 192 / 28%);
+  --color-glow-data: rgb(255 184 77 / 28%);
+  --color-glow-footer: rgb(184 155 255 / 9%);
+  --color-divider-footer-start: rgb(170 184 220 / 22%);
+  --color-divider-footer-end: rgb(170 184 220 / 4%);
+  --color-glow-stack-edge: rgb(123 155 255 / 85%);
+  --color-glow-stack-services: rgb(63 214 192 / 85%);
+  --color-glow-stack-data: rgb(255 184 77 / 85%);
+  --color-glow-stack-fault: rgb(255 123 142 / 85%);
+
+  /* Beyond the featured work */
+  --color-surface-beyond-start: var(--color-navy-750);
+  --color-surface-beyond-end: var(--color-navy-920);
+  --color-surface-beyond-stack: var(--color-surface-1);
+  --color-surface-beyond-stack-soft: color-mix(
+    in srgb,
+    var(--color-surface-1) 45%,
+    transparent
+  );
+  --color-border-beyond-stack: var(--color-border-subtle);
+  --color-border-beyond-stack-soft: color-mix(
+    in srgb,
+    var(--color-border-subtle) 45%,
+    transparent
+  );
+  --color-glow-beyond: color-mix(
+    in srgb,
+    var(--color-amber-400) 10%,
+    transparent
+  );
+  --color-glow-beyond-soft: color-mix(
+    in srgb,
+    var(--color-amber-400) 6%,
+    transparent
+  );
+  --color-beyond-dot: var(--color-amber-400);
+  --color-beyond-action-ink: var(--color-navy-700);
+  --color-beyond-action-start: var(--color-amber-300);
+  --color-beyond-action-end: var(--color-amber-500);
+  --color-border-beyond-action: color-mix(
+    in srgb,
+    var(--color-cream-100) 70%,
+    transparent
+  );
+  --color-glow-beyond-action: color-mix(
+    in srgb,
+    var(--color-amber-400) 45%,
+    transparent
+  );
+
+  /* Figma gives the amber satellite a teal halo. */
+  --color-glow-satellite-amber: rgb(63 214 192 / 90%);
+  --color-glow-satellite-violet: rgb(184 155 255 / 90%);
+
+  /* Tier (layer) colors */
+  --color-tier-edge: var(--color-blue-400);
+  --color-tier-services: var(--color-teal-400);
+  --color-tier-data: var(--color-amber-400);
+  --color-tier-security: var(--color-violet-400);
+  --color-tier-fault: var(--color-rose-400);
+
+  /* Tints */
+  --color-tint-edge: rgb(123 155 255 / 7%);
+  --color-tint-services: rgb(63 214 192 / 7%);
+  --color-tint-data: rgb(255 184 77 / 7%);
+  --color-tint-security-strong: rgb(184 155 255 / 16%);
+  --color-tint-services-strong: rgb(63 214 192 / 11%);
+
+  /* Translucent borders */
+  --color-border-edge-soft: rgb(123 155 255 / 30%);
+  --color-border-edge-strong: rgb(123 155 255 / 70%);
+  --color-border-services-soft: rgb(63 214 192 / 30%);
+  --color-border-data-soft: rgb(255 184 77 / 30%);
+  --color-border-security-soft: rgb(184 155 255 / 34%);
+  --color-border-security: rgb(184 155 255 / 50%);
+  --color-border-services-focus: rgb(63 214 192 / 75%);
+
+  /* Orbit rings */
+  --color-orbit-strong: rgb(184 155 255 / 55%);
+  --color-orbit-medium: rgb(184 155 255 / 30%);
+  --color-orbit-faint: rgb(184 155 255 / 15%);
+
+  /* Validation diagram */
+  --color-viz-training: rgb(63 214 192 / 30%);
+  --color-viz-training-border: rgb(63 214 192 / 80%);
+  --color-viz-validation: rgb(123 155 255 / 42%);
+  --color-viz-validation-border: rgb(123 155 255 / 90%);
+  --color-viz-purge: rgb(255 123 142 / 16%);
+  --color-viz-purge-border: rgb(255 123 142 / 90%);
+  --color-viz-holdout: rgb(184 155 255 / 13%);
+  --color-viz-holdout-border: rgb(184 155 255 / 70%);
+
+  /* Data visualization */
+  --color-chart-blue: var(--color-blue-450);
+  --color-chart-amber: var(--color-amber-450);
+  --color-chart-lavender: var(--color-violet-300);
+  --color-chart-slate: var(--color-slate-400);
+  --color-chart-label: var(--color-periwinkle-400);
+  --color-chart-value: var(--color-ink-200);
+  --color-chart-value-soft: var(--color-ink-250);
+  --color-chart-holdout: var(--color-lilac-400);
+  --color-chart-muted: var(--color-ink-450);
+  --color-chart-footnote: var(--color-ink-350);
+
+  /* Typography families and weights */
+  --font-display:
+    "Bricolage Grotesque", "Bricolage Grotesque Variable", sans-serif;
+  --font-body: "Geist", "Geist Variable", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Variable", monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Display */
+  --type-section-size: 7.4325rem;
+  --type-section-line-height: 7.4325rem;
+  --type-section-tracking: -0.02em;
+  --type-display-xl-size: 3.5rem;
+  --type-display-xl-line-height: 3.75rem;
+  --type-display-xl-tracking: -0.025em;
+  --type-display-l-size: 2.75rem;
+  --type-display-l-line-height: 3rem;
+  --type-display-l-tracking: -0.025em;
+  --type-display-m-size: 2.125rem;
+  --type-display-m-line-height: 2.375rem;
+  --type-display-m-tracking: -0.025em;
+  --type-beyond-title-size: 2.5rem;
+  --type-beyond-title-line-height: 3rem;
+  --type-beyond-title-tracking: -0.02em;
+  --type-heading-l-size: 1.5rem;
+  --type-heading-l-line-height: 1.75rem;
+  --type-heading-l-tracking: -0.02em;
+  --type-heading-m-size: 1.25rem;
+  --type-heading-m-line-height: 1.625rem;
+  --type-heading-m-tracking: -0.005em;
+
+  /* Body */
+  --type-body-l-size: 1.125rem;
+  --type-body-l-line-height: 1.75rem;
+  --type-body-m-size: 0.9375rem;
+  --type-body-m-line-height: 1.375rem;
+  --type-body-caption-size: 0.8125rem;
+  --type-body-caption-line-height: 1.0625rem;
+  --type-body-s-size: 0.75rem;
+  --type-body-s-line-height: 1rem;
+  --type-beyond-body-size: 1rem;
+  --type-beyond-body-line-height: 1.3125rem;
+
+  /* Label */
+  --type-label-m-size: 0.875rem;
+  --type-label-m-line-height: 1.25rem;
+  --type-label-caps-size: 0.875rem;
+  --type-label-caps-line-height: 1.25rem;
+  --type-label-caps-tracking: 0.08em;
+  --type-label-s-size: 0.75rem;
+  --type-label-s-line-height: 1rem;
+  --type-beyond-label-size: 1.0625rem;
+  --type-beyond-label-line-height: 1.375rem;
+
+  /* Code */
+  --type-code-m-size: 0.8125rem;
+  --type-code-m-line-height: 1.125rem;
+  --type-code-xs-size: 0.6875rem;
+  --type-code-xs-line-height: 0.875rem;
+  --type-code-caps-m-size: 0.75rem;
+  --type-code-caps-m-line-height: 1rem;
+  --type-code-caps-m-tracking: 0.12em;
+  --type-code-caps-s-size: 0.6875rem;
+  --type-code-caps-s-line-height: 1rem;
+  --type-code-caps-s-tracking: 0.08em;
+  --type-code-block-size: 0.8125rem;
+  --type-code-block-line-height: 1.625rem;
+  --type-chart-label-size: 0.625rem;
+  --type-chart-label-line-height: 0.75rem;
+  --type-chart-axis-size: 0.5625rem;
+  --type-chart-axis-line-height: 0.75rem;
+
+  /* Spacing */
+  --space-4: 0.25rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-28: 1.75rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-56: 3.5rem;
+  --space-120: 7.5rem;
+
+  /* Radius */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 999px;
+
+  /* Layout */
+  --layout-max-width: 75rem;
+  --layout-gutter: var(--space-20);
+  --header-top: var(--space-24);
+  --header-nav-height: 3.5rem;
+  --header-gap: var(--space-12);
+  --header-rule-height: 1px;
+  --header-offset: calc(
+    var(--header-top) + var(--header-nav-height) + var(--header-gap) +
+      var(--header-rule-height)
+  );
+  --header-top-condensed: var(--space-12);
+  --header-nav-height-condensed: var(--space-48);
+  --header-gap-condensed: var(--space-8);
+  --header-offset-condensed: calc(
+    var(--header-top-condensed) + var(--header-nav-height-condensed) +
+      var(--header-gap-condensed) + var(--header-rule-height)
+  );
+
+  /* Section grid */
+  --grid-cell: 6rem;
+  --grid-line-color: rgb(237 242 255 / 7%);
+
+  /* Interaction */
+  --opacity-pressed: 0.85;
+
+  /* Elevation */
+  --shadow-card: 0 1.125rem 2.5rem -0.75rem
+    color-mix(in srgb, var(--color-mask) 35%, transparent);
+
+  /* Focus */
+  --focus-outline: 2px solid var(--color-border-services-focus);
+  --focus-outline-offset: 2px;
+
+  /* Layers */
+  --z-atmosphere: 0;
+  --z-menu: 1;
+  --z-menu-controls: 2;
+  --z-header: 20;
+  --z-skip-link: 100;
+}
+
+@media (width >= 768px) {
+  :root {
+    --layout-gutter: var(--space-40);
+  }
+}
+
+@media (width >= 768px) and (width < 1200px) {
+  :root {
+    --type-section-size: 4rem;
+    --type-section-line-height: 4rem;
+    --type-beyond-title-size: 2.375rem;
+    --type-beyond-title-line-height: 2.875rem;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --layout-gutter: var(--space-120);
+    --header-top: var(--space-28);
+  }
+}
+
+@media (width <= 767.98px) {
+  :root {
+    --type-section-size: 2.75rem;
+    --type-section-line-height: 2.75rem;
+    --grid-cell: 5rem;
+  }
+}

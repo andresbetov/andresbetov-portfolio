@@ -1,6 +1,32 @@
 ---
-import "../styles/global.css";
+import PageAtmosphere from "../components/PageAtmosphere.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { createEntityGraph } from "../data/entity-graph";
 import { site } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  hideHeader?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+  hideHeader = false,
+} = Astro.props;
+// Single indexable page: keep the canonical clean even with tracking params.
+const canonicalUrl = new URL("/", Astro.site);
+const ogImageUrl = new URL("/og-image.jpg", Astro.site);
+const ogImageAlt = `${site.name} — Backend Software Engineer`;
+const isHome = Astro.url.pathname === "/";
+const entityGraphJson =
+  isHome && !noindex
+    ? JSON.stringify(createEntityGraph(canonicalUrl)).replace(/</g, "\\u003c")
+    : "";
 ---
 
 <!doctype html>
@@ -8,10 +34,173 @@ import { site } from "../data/site";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={site.description} />
-    <title>{site.title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta
+      name="robots"
+      content={noindex ? "noindex" : "index, follow, max-image-preview:large"}
+    />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+      </>
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.xHandle} />
+    <meta name="twitter:creator" content={site.xHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl.href} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {isHome && !noindex && (
+      <script type="application/ld+json" is:inline set:html={entityGraphJson} />
+    )}
+    <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
-  <body>
+  <body id="top">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <PageAtmosphere />
+    {!hideHeader && <SiteHeader isHome={isHome} />}
     <slot />
+
+    <script>
+      // `scrollIntoView` behavior ignores CSS, so reduced motion is checked
+      // here.
+      const scrollToTarget = (target: HTMLElement, smooth: boolean) => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        target.scrollIntoView({
+          behavior: smooth && !prefersReducedMotion ? "smooth" : "instant",
+          block: "start",
+        });
+      };
+
+      // Focus the Eyebrow (or heading) for a hash and return the element to
+      // scroll to, or null when the hash has no in-page target.
+      const focusSectionForHash = (hash: string): HTMLElement | null => {
+        if (hash.length < 2 || hash === "#main") {
+          return null;
+        }
+
+        const target = document.getElementById(hash.slice(1));
+
+        if (!target) {
+          return null;
+        }
+
+        const focusTarget =
+          hash === "#top"
+            ? (document.querySelector<HTMLElement>(".brand") ?? target)
+            : target.matches("h1, h2, h3")
+              ? target
+              : (target.querySelector<HTMLElement>("h1, h2, h3") ?? target);
+
+        const isNativelyFocusable = focusTarget.matches(
+          "a[href], button, input, select, textarea, [contenteditable]",
+        );
+
+        if (!isNativelyFocusable && !focusTarget.hasAttribute("tabindex")) {
+          focusTarget.setAttribute("tabindex", "-1");
+        }
+
+        if (focusTarget.matches("h1, h2, h3")) {
+          focusTarget.setAttribute("data-nav-focus-target", "");
+        }
+
+        focusTarget.focus({ preventScroll: true });
+
+        return target;
+      };
+
+      const followHash = (hash: string) => {
+        const target = focusSectionForHash(hash);
+
+        if (target) {
+          scrollToTarget(target, false);
+        }
+      };
+
+      const navigateToInPageTarget = (target: HTMLElement, href: string) => {
+        scrollToTarget(target, true);
+
+        if (window.location.hash !== href) {
+          window.history.pushState(null, "", href);
+        }
+      };
+
+      document.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          !(event.target instanceof Element)
+        ) {
+          return;
+        }
+
+        const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+        const href = anchor?.getAttribute("href");
+
+        if (!anchor || !href || href.length < 2) {
+          return;
+        }
+
+        const target = focusSectionForHash(href);
+
+        if (!target) {
+          return;
+        }
+
+        event.preventDefault();
+        navigateToInPageTarget(target, href);
+      });
+
+      // A direct link to a section focuses it without adding a history entry.
+      const initialHash = window.location.hash;
+
+      if (initialHash) {
+        followHash(initialHash);
+      }
+
+      // Back/Forward follows the hash without pushing history or looping.
+      window.addEventListener("popstate", () => {
+        if (window.location.hash) {
+          followHash(window.location.hash);
+        }
+      });
+    </script>
   </body>
 </html>

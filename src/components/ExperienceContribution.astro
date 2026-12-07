@@ -1,0 +1,97 @@
+---
+import type { ExperienceContribution as Contribution } from "../data/experience";
+
+interface Props {
+  contribution: Contribution;
+}
+
+const { contribution } = Astro.props;
+---
+
+<li class="experience-contribution">
+  <p class="experience-contribution-index type-display-xl" aria-hidden="true">
+    {contribution.index}
+  </p>
+  <span class="experience-contribution-divider" aria-hidden="true"></span>
+  <div class="experience-contribution-content">
+    <p class="experience-contribution-label type-code-caps-s">
+      {contribution.label}
+    </p>
+    <h4 class="experience-contribution-title">{contribution.title}</h4>
+    <p class="experience-contribution-description">
+      {contribution.description}
+    </p>
+  </div>
+</li>
+
+<style>
+  .experience-contribution {
+    display: grid;
+    align-items: center;
+    padding: var(--space-20) var(--space-28);
+    border: 1px solid var(--color-border-context);
+    border-radius: 1.125rem;
+    background-color: var(--color-surface-contribution);
+    background-clip: padding-box;
+    grid-template-columns: 4.5rem 1px minmax(0, 1fr);
+    gap: var(--space-28);
+  }
+
+  .experience-contribution-index {
+    color: var(--color-text-contribution-index);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .experience-contribution-divider {
+    align-self: stretch;
+    background-color: var(--color-rule-step);
+  }
+
+  .experience-contribution-content {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .experience-contribution-label {
+    color: var(--color-text-contribution-label);
+  }
+
+  .experience-contribution-title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.005em;
+    line-height: 1.5rem;
+  }
+
+  .experience-contribution-description {
+    color: var(--color-text-body);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .experience-contribution-description {
+      max-inline-size: 26.5rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .experience-contribution {
+      padding: var(--space-20) 1.125rem;
+      grid-template-columns: 3.5rem 1px minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+
+    .experience-contribution-index {
+      font-size: var(--type-display-l-size);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+  }
+</style>

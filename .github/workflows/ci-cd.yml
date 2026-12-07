@@ -39,6 +39,15 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+      # The deploy jobs consume this artifact so they ship the exact bytes CI verified.
+      - name: Upload build artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
 
   deploy-development:
     name: deploy-development
@@ -46,7 +55,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: development
+    environment:
+      name: development
+      url: https://portfolio-development.andresbetov.workers.dev
     concurrency:
       group: deploy-development
       cancel-in-progress: false
@@ -60,13 +71,18 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build
-        run: npm run build
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
       - name: Deploy Worker (development)
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Multiple environments are defined in wrangler.jsonc; `--env=""` explicitly
+          # targets the top-level development Worker, as Wrangler recommends.
           command: deploy --env=""
 
   deploy-production:
@@ -75,7 +91,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.created
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: production
+    environment:
+      name: production
+      url: https://andresbetov.com
     concurrency:
       group: deploy-production
       cancel-in-progress: false
@@ -89,8 +107,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build
-        run: npm run build
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
       - name: Deploy Worker (production)
         uses: cloudflare/wrangler-action@v4
         with:

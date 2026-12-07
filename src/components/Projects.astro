@@ -1,0 +1,119 @@
+---
+import BeyondFeaturedWork from "./BeyondFeaturedWork.astro";
+import Elara from "./Elara.astro";
+import PortfolioEngine from "./PortfolioEngine.astro";
+import SectionOpener from "./SectionOpener.astro";
+import Sp500Volatility from "./Sp500Volatility.astro";
+import { projectsSection } from "../data/projects";
+---
+
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <span class="section-seam" aria-hidden="true"></span>
+  <span class="projects-glow projects-glow-ambient" aria-hidden="true"></span>
+  <div class="section-grid projects-grid" aria-hidden="true"></div>
+
+  <div class="projects-content shell-container">
+    <SectionOpener
+      id="projects-title"
+      indicatorId="01-projects"
+      {...projectsSection}
+    />
+    <Elara />
+  </div>
+
+  <PortfolioEngine />
+  <Sp500Volatility />
+  <BeyondFeaturedWork />
+</section>
+
+<style>
+  .projects {
+    position: relative;
+    overflow: clip;
+    padding-block: 3.4375rem 2.5rem;
+  }
+
+  /*
+   * Figma Background "Glow – ambient". A blue light behind the masked grid at
+   * the right edge, below the grid lines, particles, and content. The radial
+   * falloff and blur match the S&P 500 section glow so both have the same
+   * visibility.
+   */
+  .projects-glow {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .projects-glow-ambient {
+    inset-block-start: 29.375rem;
+    inset-inline-start: calc(50% + 8.75rem);
+    inline-size: 40rem;
+    block-size: 28.75rem;
+    border-radius: 50%;
+    background-image: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-tier-edge) 16%, transparent) 0%,
+      transparent 70%
+    );
+    filter: blur(4rem);
+  }
+
+  /*
+   * Keep the grid mask centered on the glow and make the grid pattern track
+   * the page center when the viewport widens. The background is offset by
+   * half a cell so a cell center lands on the glow center.
+   */
+  @media (width >= 1200px) {
+    .projects-grid {
+      --grid-mask-x: calc(50% + 28.75rem);
+
+      background-position: calc(50% + 25.75rem) 40.75rem;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .projects-grid {
+      background-position: calc(100% - 13rem) 34.5rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .projects-grid {
+      background-position: calc(100% - 5rem) 28.75rem;
+    }
+  }
+
+  .projects-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .projects-glow-ambient {
+      inset-block-start: 25rem;
+      inset-inline-start: calc(100% - 27.5rem);
+      inline-size: 35rem;
+      block-size: 25rem;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .projects {
+      padding-block-start: 2.5938rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .projects {
+      padding-block-start: 2.0625rem;
+    }
+
+    .projects-glow-ambient {
+      inset-block-start: 21.25rem;
+      inset-inline-start: calc(100% - 15.625rem);
+      inline-size: 26.25rem;
+      block-size: 20rem;
+    }
+  }
+</style>

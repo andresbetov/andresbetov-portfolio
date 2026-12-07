@@ -1,0 +1,442 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Page not found — Andrés Bermúdez"
+  description="The page you requested isn’t part of this portfolio. Head back home or report the broken link."
+  noindex={true}
+  hideHeader={true}
+>
+  <main id="main" class="page-main not-found" tabindex="-1">
+    <div class="not-found-backdrop" aria-hidden="true"></div>
+
+    <section class="not-found-section" aria-labelledby="not-found-title">
+      <div class="shell-container">
+        <div class="not-found-content">
+          <p class="not-found-eyebrow type-code-caps-m">
+            <span class="not-found-index">00</span>
+            <span class="not-found-dash" aria-hidden="true"></span>
+            <span class="not-found-label">PAGE NOT FOUND</span>
+          </p>
+
+          <div class="not-found-hero">
+            <span class="not-found-mark" aria-hidden="true">
+              <span class="not-found-mark-echo">404</span>
+              <span class="not-found-mark-front">404</span>
+            </span>
+
+            <div class="not-found-message">
+              <h1 id="not-found-title" class="not-found-title type-display-l">
+                This route doesn’t resolve.
+              </h1>
+
+              <p class="not-found-description type-body-l">
+                The page you requested isn’t part of this portfolio. It may have
+                moved, or the URL may contain a typo. Head back home or report
+                the broken link.
+              </p>
+
+              <div class="not-found-actions">
+                <div class="not-found-action-cell">
+                  <Button
+                    href="/"
+                    label="Back to home"
+                    iconSrc="/icons/404/home.svg"
+                    variant="primary"
+                    target="_self"
+                  />
+                </div>
+                <div class="not-found-action-cell">
+                  <Button
+                    href={`mailto:${site.email}`}
+                    label="Report a broken link"
+                    iconSrc="/icons/hero/mail.svg"
+                    variant="secondary"
+                    target="_self"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="not-found-status">
+      <span class="not-found-status-dot" aria-hidden="true"></span>
+      <span class="not-found-status-rule" aria-hidden="true"></span>
+      <span class="not-found-status-meta type-code-caps-m">
+        <span class="not-found-meta-wide">
+          ERR_ROUTE_NOT_FOUND&nbsp;&nbsp;·&nbsp;&nbsp;HTTP 404
+        </span>
+        <span class="not-found-meta-narrow">ERR_ROUTE_NOT_FOUND · 404</span>
+      </span>
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  /* The header is omitted on this route, so keep its offset as padding to
+     preserve the Figma frame positions. */
+  .not-found {
+    display: flex;
+    min-block-size: 100svh;
+    padding-block-start: var(--header-offset);
+    flex-direction: column;
+  }
+
+  .not-found-backdrop {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline: 0;
+    background-color: var(--color-bg-base);
+    background-image:
+      url("/images/404/particles.svg"), url("/images/404/grid.svg"),
+      url("/images/404/glows.svg");
+    background-position:
+      center top,
+      center top,
+      center -3.125rem;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size:
+      90rem 56.25rem,
+      90rem 56.25rem,
+      114.375rem 61.875rem;
+    pointer-events: none;
+  }
+
+  .not-found-section {
+    inline-size: 100%;
+  }
+
+  .not-found-content {
+    container-type: inline-size;
+    padding-block: 6.4375rem var(--space-120);
+    padding-inline: var(--space-10);
+  }
+
+  .not-found-eyebrow {
+    display: flex;
+    align-items: center;
+    margin-block-end: var(--space-20);
+    gap: var(--space-14);
+  }
+
+  .not-found-index {
+    color: var(--color-tier-data);
+  }
+
+  .not-found-dash {
+    inline-size: 2.75rem;
+    block-size: 1px;
+    background-color: var(--color-line-amber);
+  }
+
+  .not-found-label {
+    color: var(--color-text-secondary);
+  }
+
+  .not-found-hero {
+    display: flex;
+    align-items: center;
+    gap: var(--space-40);
+  }
+
+  .not-found-mark {
+    --not-found-mark-width: 41.25rem;
+    --not-found-mark-font-size: clamp(12rem, 26.4vw, 23.75rem);
+    --not-found-echo-shift: calc(var(--not-found-mark-width) / 30);
+
+    position: relative;
+    flex: 0 0 auto;
+    inline-size: var(--not-found-mark-width);
+    block-size: calc(var(--not-found-mark-font-size) * 0.88);
+    font-family: var(--font-display);
+    font-size: var(--not-found-mark-font-size);
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 95;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.046em;
+    line-height: 0.88;
+    white-space: nowrap;
+  }
+
+  @supports (inline-size: 1cqi) {
+    .not-found-mark {
+      --not-found-mark-width: min(41.25rem, 100cqi);
+
+      /* 1.731 is the measured em width of "404" at wdth 95. */
+      --not-found-mark-font-size: min(23.75rem, calc(100cqi / 1.731));
+    }
+  }
+
+  .not-found-mark-front,
+  .not-found-mark-echo {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .not-found-mark-front {
+    color: var(--color-text-primary);
+  }
+
+  .not-found-mark-echo {
+    color: var(--color-text-secondary);
+    transform: translate(
+      var(--not-found-echo-shift),
+      var(--not-found-echo-shift)
+    );
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .not-found-mark-front {
+      background-image: linear-gradient(
+        90deg,
+        var(--color-text-primary) 0%,
+        var(--color-text-primary) 60%,
+        var(--color-name-end) 100%
+      );
+      background-clip: text;
+      color: transparent;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-background-clip: text;
+    }
+  }
+
+  @supports (-webkit-text-stroke: 1px) {
+    .not-found-mark-echo {
+      color: transparent;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-text-stroke: 1px var(--color-text-secondary);
+    }
+  }
+
+  .not-found-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 30rem;
+  }
+
+  .not-found-title {
+    color: var(--color-text-primary);
+  }
+
+  .not-found-description {
+    max-inline-size: 100%;
+    margin-block-start: var(--space-16);
+    color: var(--color-text-secondary);
+  }
+
+  .not-found-actions {
+    display: flex;
+    margin-block-start: 2.75rem;
+    gap: var(--space-12);
+  }
+
+  .not-found-action-cell {
+    flex-shrink: 0;
+    inline-size: 13.75rem;
+  }
+
+  .not-found-status {
+    display: grid;
+    inline-size: min(
+      calc(100% - 2 * var(--layout-gutter)),
+      var(--layout-max-width)
+    );
+    grid-template-columns: 0.4375rem minmax(0, 55.375rem) 17.1875rem;
+    margin-block: auto 2.8125rem;
+    margin-inline: auto;
+    align-items: center;
+    column-gap: var(--space-16);
+    block-size: var(--space-16);
+    color: var(--color-text-secondary);
+  }
+
+  .not-found-status-dot {
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-tier-fault);
+    box-shadow: 0 0 0.625rem
+      color-mix(in srgb, var(--color-tier-fault) 80%, transparent);
+  }
+
+  .not-found-status-rule {
+    block-size: 1px;
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-tier-fault) 70%, transparent) 0%,
+      var(--color-line-ink-mid) 35%,
+      var(--color-line-ink-end) 100%
+    );
+  }
+
+  .not-found-status-meta {
+    white-space: nowrap;
+  }
+
+  .not-found-meta-narrow {
+    display: none;
+  }
+
+  @media (width < 1440px) {
+    .not-found-hero {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-24);
+    }
+
+    .not-found-mark {
+      margin-inline: auto;
+
+      /* Center the front and its offset echo as one composition. */
+      transform: translateX(calc(var(--not-found-echo-shift) / -2));
+    }
+
+    .not-found-mark-front,
+    .not-found-mark-echo {
+      text-align: center;
+    }
+
+    .not-found-message {
+      inline-size: 100%;
+    }
+  }
+
+  @media (width < 1200px) {
+    .not-found-content {
+      padding-block-start: var(--space-40);
+    }
+  }
+
+  /* Tablet 768 frame: content at y=175, 360px mark with a +21px echo. */
+  @media (width >= 768px) and (width < 1200px) {
+    .not-found-content {
+      padding-block-start: 5.125rem;
+    }
+
+    .not-found-hero {
+      gap: 1.75rem;
+    }
+
+    .not-found-mark {
+      --not-found-mark-font-size: 22.5rem;
+      --not-found-echo-shift: 1.3125rem;
+    }
+  }
+
+  /* Mobile 390 frame: content at y=100, 192px mark with a +11px echo. */
+  @media (width <= 767.98px) {
+    .not-found-content {
+      padding-block: 0.4375rem var(--space-24);
+      padding-inline: 0;
+    }
+
+    .not-found-hero {
+      gap: 2.25rem;
+    }
+
+    .not-found-mark {
+      --not-found-mark-font-size: 12rem;
+      --not-found-echo-shift: 0.6875rem;
+    }
+
+    .not-found-title {
+      font-size: var(--type-display-m-size);
+      letter-spacing: var(--type-display-m-tracking);
+      line-height: var(--type-display-m-line-height);
+    }
+
+    .not-found-description {
+      margin-block-start: var(--space-20);
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    .not-found-actions {
+      flex-direction: column;
+      inline-size: 100%;
+      margin-block-start: var(--space-20);
+    }
+
+    .not-found-action-cell {
+      inline-size: 100%;
+    }
+
+    .not-found-status {
+      grid-template-columns: 0.4375rem minmax(0, 1fr) 13.4375rem;
+    }
+
+    .not-found-meta-wide {
+      display: none;
+    }
+
+    .not-found-meta-narrow {
+      display: inline;
+    }
+  }
+
+  /* Short viewports: keep the whole page in view, below the Figma frame sizes. */
+  @media (height <= 850px) and (width >= 768px) {
+    .not-found-content {
+      padding-block: 2rem 2.5rem;
+    }
+
+    .not-found-hero {
+      gap: var(--space-16);
+    }
+
+    .not-found-mark {
+      --not-found-mark-font-size: 17rem;
+      --not-found-echo-shift: 1.25rem;
+    }
+
+    .not-found-actions {
+      margin-block-start: var(--space-16);
+    }
+
+    .not-found-status {
+      margin-block-end: 1.5rem;
+    }
+  }
+
+  @media (height <= 700px) and (width <= 767.98px) {
+    .not-found-content {
+      padding-block: 0 0.5rem;
+    }
+
+    .not-found-eyebrow {
+      margin-block-end: 0.75rem;
+    }
+
+    .not-found-hero {
+      gap: 1.25rem;
+    }
+
+    .not-found-mark {
+      --not-found-mark-font-size: 9rem;
+      --not-found-echo-shift: 0.5rem;
+    }
+
+    .not-found-description,
+    .not-found-actions {
+      margin-block-start: 1rem;
+    }
+
+    .not-found-actions {
+      gap: 0.5rem;
+    }
+
+    .not-found-status {
+      margin-block-end: 0.75rem;
+    }
+  }
+</style>

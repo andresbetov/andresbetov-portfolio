@@ -1,0 +1,137 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  iconSrc: string;
+  variant?: "primary" | "secondary";
+  target?: "_self" | "_blank";
+}
+
+const {
+  href,
+  label,
+  iconSrc,
+  variant = "secondary",
+  target = "_blank",
+} = Astro.props;
+const arrow =
+  variant === "primary"
+    ? "/icons/hero/arrow-primary.svg"
+    : "/icons/hero/arrow-secondary.svg";
+---
+
+<a
+  class:list={["link-button", `link-button-${variant}`, "type-label-m"]}
+  href={href}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+>
+  <img class="link-button-icon" src={iconSrc} width="16" height="16" alt="" />
+  <span class="link-button-label">{label}</span>
+  <img class="link-button-arrow" src={arrow} width="14" height="14" alt="" />
+</a>
+
+<style>
+  .link-button {
+    display: flex;
+    inline-size: 100%;
+    block-size: 3rem;
+    align-items: center;
+    padding-inline: var(--space-16) var(--space-14);
+    border-radius: var(--radius-full);
+    gap: var(--space-10);
+  }
+
+  .link-button-primary {
+    background-color: var(--color-action-inverse);
+    color: var(--color-text-on-light);
+    transition: background-color 160ms ease;
+  }
+
+  .link-button-icon,
+  .link-button-arrow {
+    flex-shrink: 0;
+  }
+
+  .link-button-primary .link-button-arrow {
+    transition: transform 160ms ease;
+  }
+
+  .link-button-secondary {
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .link-button-secondary .link-button-icon {
+    transition: filter 160ms ease;
+  }
+
+  .link-button-secondary .link-button-arrow {
+    transition:
+      filter 160ms ease,
+      transform 160ms ease;
+  }
+
+  /* Secondary link buttons only; hero and footer actions use their own classes. */
+  @media (hover: hover) {
+    .link-button-primary:hover {
+      background-color: var(--color-action-inverse-hover);
+    }
+
+    .link-button-primary:hover .link-button-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .link-button-secondary:hover {
+      border-color: var(--color-border-edge-soft);
+      background-color: color-mix(
+        in srgb,
+        var(--color-surface-2) 55%,
+        transparent
+      );
+    }
+
+    .link-button-secondary:hover .link-button-icon {
+      filter: brightness(1.15);
+    }
+
+    .link-button-secondary:hover .link-button-arrow {
+      filter: brightness(1.25);
+      transform: translate(2px, -2px);
+    }
+  }
+
+  .link-button-primary:focus-visible {
+    background-color: var(--color-action-inverse-hover);
+  }
+
+  .link-button-primary:focus-visible .link-button-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .link-button-secondary:focus-visible {
+    border-color: var(--color-border-edge-soft);
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface-2) 55%,
+      transparent
+    );
+  }
+
+  .link-button-secondary:focus-visible .link-button-icon {
+    filter: brightness(1.15);
+  }
+
+  .link-button-secondary:focus-visible .link-button-arrow {
+    filter: brightness(1.25);
+    transform: translate(2px, -2px);
+  }
+
+  .link-button-label {
+    flex: 1;
+    text-align: start;
+  }
+</style>

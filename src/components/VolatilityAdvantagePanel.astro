@@ -1,0 +1,231 @@
+---
+import VolatilityPanel from "./VolatilityPanel.astro";
+import { sp500 } from "../data/sp500-volatility";
+
+const {
+  heading,
+  caption,
+  modelLabel,
+  benchmarkLabel,
+  peak,
+  trough,
+  groups,
+  description,
+} = sp500.panels.advantage;
+
+const zeroX = 205.2;
+const modelStart = 206;
+const benchmarkEnd = 205;
+const rowTop = 61;
+const rowStep = 19;
+const barHeight = 11;
+const dividerY = 171;
+
+const rows = groups.map((item) => {
+  const top = rowTop + (item.group - 1) * rowStep;
+  const width = Math.abs(item.value);
+  const isModel = item.value > 0;
+
+  return {
+    ...item,
+    top,
+    width,
+    tone: isModel ? ("model" as const) : ("benchmark" as const),
+    barX: isModel ? modelStart : benchmarkEnd - width,
+    capX: isModel ? modelStart + width - 2 : benchmarkEnd - width,
+    dropX: isModel ? modelStart + width : benchmarkEnd - width,
+    labelY: top + 7,
+  };
+});
+
+const peakRow = rows.find((row) => row.group === peak.group);
+const troughRow = rows.find((row) => row.group === trough.group);
+---
+
+<VolatilityPanel description={description}>
+  <svg
+    class="advantage-chart"
+    viewBox="0 0 336 296"
+    role="presentation"
+    focusable="false"
+  >
+    <text class="advantage-heading" x="166" y="29" text-anchor="middle">
+      {heading}
+    </text>
+
+    <line
+      class="advantage-divider"
+      x1="23"
+      y1={dividerY}
+      x2="317"
+      y2={dividerY}
+    />
+    <line class="advantage-zero" x1={zeroX} y1="53" x2={zeroX} y2="251" />
+
+    {rows.map((row) => (
+      <g>
+        <text
+          class="advantage-group"
+          x="31"
+          y={row.labelY}
+          text-anchor="middle"
+        >
+          {row.group}
+        </text>
+        <line
+          class="advantage-dropline"
+          x1={row.dropX}
+          y1={row.top + barHeight / 2}
+          x2={row.dropX}
+          y2={dividerY}
+        />
+        <rect
+          class:list={["advantage-bar", `advantage-bar-${row.tone}`]}
+          x={row.barX}
+          y={row.top}
+          width={row.width}
+          height={barHeight}
+        />
+        <rect
+          class:list={["advantage-cap", `advantage-cap-${row.tone}`]}
+          x={row.capX}
+          y={row.top}
+          width="2"
+          height={barHeight}
+        />
+      </g>
+    ))}
+
+    {peakRow && (
+      <text
+        class="advantage-value"
+        x={zeroX + peak.value + 26.5}
+        y={peakRow.top + 9}
+        text-anchor="middle"
+      >
+        +{peak.value}%
+      </text>
+    )}
+    {troughRow && (
+      <text
+        class="advantage-value"
+        x={zeroX + trough.value - 26.5}
+        y={troughRow.top + 9}
+        text-anchor="middle"
+      >
+        −{Math.abs(trough.value)}%
+      </text>
+    )}
+
+    <text
+      class="advantage-side advantage-side-benchmark"
+      x="114.1"
+      y="159"
+      text-anchor="middle"
+    >
+      {benchmarkLabel}
+    </text>
+    <text
+      class="advantage-side advantage-side-model"
+      x="261.1"
+      y="189"
+      text-anchor="middle"
+    >
+      {modelLabel}
+    </text>
+
+    <text class="advantage-caption" x="166" y="272" text-anchor="middle">
+      {caption}
+    </text>
+  </svg>
+</VolatilityPanel>
+
+<style>
+  .advantage-chart {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .advantage-heading,
+  .advantage-side,
+  .advantage-group,
+  .advantage-value {
+    font-family: var(--font-mono);
+    font-weight: var(--weight-medium);
+  }
+
+  .advantage-heading {
+    fill: var(--color-text-tertiary);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .advantage-divider {
+    stroke: var(--color-text-tertiary);
+    stroke-opacity: 0.6;
+    stroke-width: 0.75;
+  }
+
+  .advantage-zero {
+    stroke: var(--color-text-tertiary);
+    stroke-opacity: 0.8;
+    stroke-width: 0.75;
+  }
+
+  .advantage-group {
+    fill: var(--color-text-tertiary);
+    font-size: 9px;
+  }
+
+  .advantage-dropline {
+    stroke: var(--color-text-tertiary);
+    stroke-dasharray: 0.6 2.4;
+    stroke-opacity: 0.55;
+    stroke-width: 0.75;
+  }
+
+  .advantage-bar {
+    fill-opacity: 0.3;
+  }
+
+  .advantage-bar-model {
+    fill: var(--color-tier-edge);
+  }
+
+  .advantage-bar-benchmark {
+    fill: var(--color-tier-data);
+  }
+
+  .advantage-cap-model {
+    fill: var(--color-tier-edge);
+  }
+
+  .advantage-cap-benchmark {
+    fill: var(--color-tier-data);
+  }
+
+  .advantage-value {
+    fill: var(--color-text-primary);
+    font-size: 8.5px;
+  }
+
+  .advantage-side {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .advantage-side-benchmark {
+    fill: var(--color-tier-data);
+  }
+
+  .advantage-side-model {
+    fill: var(--color-tier-edge);
+  }
+
+  .advantage-caption {
+    fill: var(--color-text-tertiary);
+    font-family: var(--font-body);
+    font-size: 10.5px;
+  }
+</style>

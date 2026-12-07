@@ -1,0 +1,134 @@
+---
+// Decorative atmosphere shared by the shell. Glow positions, opacity, and blur
+// come from the Hero Glows frame (desktop 394:232, tablet 515:3, mobile 515:271).
+// Figma's 140 layer blur renders tighter than CSS blur(140px); 60px matches the
+// export. The glows fade out below the Hero; the particle field runs the full
+// page and sits behind every section until the opaque Footer covers it.
+---
+
+<div class="page-atmosphere" aria-hidden="true">
+  <div class="page-atmosphere-glows">
+    <div class="page-atmosphere-canvas">
+      <span class="page-atmosphere-glow page-atmosphere-glow-hub"></span>
+      <span class="page-atmosphere-glow page-atmosphere-glow-name"></span>
+      <span class="page-atmosphere-glow page-atmosphere-glow-orbit"></span>
+      <span class="page-atmosphere-glow page-atmosphere-glow-bridge"></span>
+    </div>
+  </div>
+  <div class="page-atmosphere-particles"></div>
+</div>
+
+<style>
+  .page-atmosphere {
+    --atmosphere-fade-start: 53.75rem;
+    --atmosphere-fade-end: 75rem;
+
+    /* Figma Glows frame opacity: desktop 1, tablet 0.75, mobile 0.5. */
+    --atmosphere-glow-opacity: 1;
+
+    position: absolute;
+    z-index: var(--z-atmosphere);
+    inset-block: 0;
+    inset-inline: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Only the Hero glows fade out; the particle field below is separate so it
+     can continue past the Featured seam. The mask is on a full-width layer,
+     not the 1440px canvas, so the glows still bleed past the composition. */
+  .page-atmosphere-glows {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--atmosphere-fade-end);
+    opacity: var(--atmosphere-glow-opacity);
+    mask-image: linear-gradient(
+      180deg,
+      var(--color-mask) 0%,
+      var(--color-mask) var(--atmosphere-fade-start),
+      transparent var(--atmosphere-fade-end)
+    );
+  }
+
+  .page-atmosphere-canvas {
+    position: absolute;
+    inset-block-start: 0;
+    left: 50%;
+    inline-size: 90rem;
+    block-size: 56.25rem;
+    transform: translateX(-50%);
+  }
+
+  /* Full-page particle field, one composition width past each side of the page
+     (1440px + 100% + 100%). It runs behind every section; the Footer's opaque
+     background covers it, so stars stop at the contact area. */
+  .page-atmosphere-particles {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    inline-size: 270rem;
+    background-image: url("/images/hero-particles.svg");
+    background-position: top center;
+    background-repeat: repeat;
+    background-size: 90rem 56.25rem;
+    transform: translateX(-50%);
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .page-atmosphere {
+      --atmosphere-fade-start: 48.3125rem;
+      --atmosphere-fade-end: 69.5625rem;
+      --atmosphere-glow-opacity: 0.75;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .page-atmosphere {
+      --atmosphere-fade-start: 47.8125rem;
+      --atmosphere-fade-end: 69.0625rem;
+      --atmosphere-glow-opacity: 0.5;
+    }
+  }
+
+  .page-atmosphere-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+  }
+
+  .page-atmosphere-glow-hub {
+    top: 11.875rem;
+    left: 54.375rem;
+    inline-size: 37.5rem;
+    block-size: 30rem;
+    background-color: var(--color-glow-hub);
+  }
+
+  .page-atmosphere-glow-name {
+    top: 12.5rem;
+    left: 2.5rem;
+    inline-size: 45rem;
+    block-size: 30rem;
+    background-color: var(--color-glow-name);
+  }
+
+  .page-atmosphere-glow-orbit {
+    top: 20.625rem;
+
+    /* 6rem left of the Figma frame so the blurred left edge meets the teal
+       bridge glow instead of leaving a dark seam below the orbit. */
+    left: 54rem;
+    inline-size: 35rem;
+    block-size: 26.25rem;
+    background-color: var(--color-glow-orbit);
+  }
+
+  .page-atmosphere-glow-bridge {
+    top: 37.5rem;
+    left: 32.5rem;
+    inline-size: 30rem;
+    block-size: 16.25rem;
+    background-color: var(--color-glow-bridge);
+  }
+</style>

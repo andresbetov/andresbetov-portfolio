@@ -1,0 +1,513 @@
+---
+import AllocationPanel from "./AllocationPanel.astro";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import Chip from "./Chip.astro";
+import CorrelationPanel from "./CorrelationPanel.astro";
+import EvidenceCard from "./EvidenceCard.astro";
+import WalkForwardPanel from "./WalkForwardPanel.astro";
+import { portfolioEngine } from "../data/portfolio-engine";
+
+const { evidence, footnote, links, meta, stack, subtitle, titleLines } =
+  portfolioEngine;
+---
+
+<section class="portfolio-engine" aria-labelledby="pce-meta-name pce-title">
+  <span class="portfolio-engine-glow" aria-hidden="true"></span>
+  <div class="section-grid portfolio-engine-grid" aria-hidden="true"></div>
+
+  <div class="portfolio-engine-content shell-container">
+    <header class="portfolio-engine-header">
+      <div class="portfolio-engine-meta">
+        <div class="portfolio-engine-index type-label-caps">
+          <span class="portfolio-engine-index-label">{meta.featured}</span>
+          <span class="portfolio-engine-index-name" id="pce-meta-name">
+            {meta.name}
+          </span>
+          <span
+            class="portfolio-engine-bars"
+            role="img"
+            aria-label={`Project ${meta.projectIndex} of ${meta.projectCount}`}
+          >
+            {Array.from({ length: meta.projectCount }, (_, index) => (
+              <span
+                class:list={[
+                  "portfolio-engine-bar",
+                  index + 1 === meta.projectIndex &&
+                    "portfolio-engine-bar-current",
+                ]}
+                aria-hidden="true"
+              />
+            ))}
+          </span>
+        </div>
+
+        <ul class="portfolio-engine-tags" aria-label="Project tags">
+          {meta.chips.map((chip) => (
+            <li>
+              <Chip label={chip} />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <h3 class="portfolio-engine-title type-display-xl" id="pce-title">
+        {titleLines[0]} <br class="portfolio-engine-title-break" />
+        {titleLines[1]}
+      </h3>
+      <p class="portfolio-engine-subtitle type-body-l">{subtitle}</p>
+    </header>
+
+    <div class="portfolio-engine-cards">
+      <div class="portfolio-engine-bento">
+        <div class="portfolio-engine-left">
+          <EvidenceCard card={evidence.relationships} dots glow="blue-violet">
+            <CorrelationPanel slot="panel" />
+          </EvidenceCard>
+
+          <EvidenceCard card={evidence.allocation} dots glow="amber-blue">
+            <AllocationPanel slot="panel" />
+          </EvidenceCard>
+        </div>
+
+        <EvidenceCard card={evidence.evaluation} orbits vertical>
+          <WalkForwardPanel slot="panel" />
+        </EvidenceCard>
+      </div>
+
+      <Card>
+        <div class="portfolio-engine-explore">
+          <ul class="portfolio-engine-stack" aria-label="Technology stack">
+            {stack.map((item) => (
+              <li
+                class:list={[
+                  "portfolio-engine-stack-cell",
+                  `portfolio-engine-stack-cell-${item.tier}`,
+                ]}
+              >
+                <span
+                  class="portfolio-engine-stack-dot"
+                  aria-hidden="true"
+                ></span>
+                <span class="portfolio-engine-stack-label type-code-xs">
+                  {item.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <ul class="portfolio-engine-links">
+            {links.map((link) => (
+              <li class="portfolio-engine-link">
+                <Button
+                  href={link.href}
+                  label={link.label}
+                  iconSrc={`/icons/elara/${link.icon}.svg`}
+                  variant={link.variant}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Card>
+
+      <p class="portfolio-engine-footnote type-body-s">{footnote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio-engine {
+    --glow-offset: 11.25rem;
+    --portfolio-shell-left: max(
+      var(--layout-gutter),
+      (100% - var(--layout-max-width)) / 2
+    );
+
+    position: relative;
+    overflow: clip;
+    padding-block: 5rem 0;
+    margin-block-start: var(--space-40);
+  }
+
+  .portfolio-engine-glow {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: 12rem;
+    inset-inline-start: calc(var(--portfolio-shell-left) - var(--glow-offset));
+    inline-size: 40rem;
+    block-size: 28.75rem;
+    border-radius: 50%;
+    background-image: radial-gradient(
+      ellipse at center,
+      var(--color-glow-chart) 0%,
+      transparent 70%
+    );
+    filter: blur(5rem);
+    pointer-events: none;
+  }
+
+  /*
+   * The mask center is the glow center; the background is offset by half a
+   * cell so a cell center lands on the glow. Both track the centered shell.
+   */
+  .portfolio-engine-grid {
+    --grid-mask-x: calc(var(--portfolio-shell-left) + 8.75rem);
+    --grid-mask-y: 26.375rem;
+    --grid-mask-width: 34.375rem;
+    --grid-mask-height: 25.625rem;
+
+    background-position: calc(var(--portfolio-shell-left) + 5.75rem) 23.375rem;
+  }
+
+  .portfolio-engine-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .portfolio-engine-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .portfolio-engine-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-14);
+  }
+
+  .portfolio-engine-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    color: var(--color-text-secondary);
+    gap: var(--space-14);
+  }
+
+  .portfolio-engine-index-name {
+    color: var(--color-tier-edge);
+  }
+
+  .portfolio-engine-bars {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .portfolio-engine-bar {
+    inline-size: 1.75rem;
+    block-size: 0.25rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-border-strong);
+  }
+
+  .portfolio-engine-bar-current {
+    background-color: var(--color-tier-edge);
+  }
+
+  .portfolio-engine-tags {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    gap: var(--space-8);
+    list-style: none;
+  }
+
+  .portfolio-engine-title {
+    /* Fontsource renders wider than the Figma text; wdth 95 restores the
+       1440px line breaks and line lengths. */
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 95;
+    color: var(--color-text-primary);
+  }
+
+  .portfolio-engine-title-break {
+    display: none;
+  }
+
+  @media (width >= 1280px) {
+    .portfolio-engine-title-break {
+      display: initial;
+    }
+  }
+
+  .portfolio-engine-subtitle {
+    max-inline-size: 47.5rem;
+    color: var(--color-text-secondary);
+  }
+
+  .portfolio-engine-cards {
+    display: flex;
+    flex-direction: column;
+    margin-block-start: var(--space-56);
+    gap: var(--space-24);
+  }
+
+  .portfolio-engine-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 776fr) minmax(0, 400fr);
+    gap: var(--space-24);
+  }
+
+  .portfolio-engine-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .portfolio-engine-explore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .portfolio-engine-stack {
+    display: flex;
+    flex-shrink: 0;
+    padding: 1px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    margin: 0;
+    background-color: var(--color-surface-2);
+    list-style: none;
+  }
+
+  .portfolio-engine-stack-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: var(--space-8) var(--space-14);
+    gap: 0.4375rem;
+  }
+
+  .portfolio-engine-stack-cell::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: 1rem;
+    background-color: var(--color-border-strong);
+    content: none;
+    transform: translateY(-50%);
+  }
+
+  @media (width >= 768px) {
+    .portfolio-engine-stack-cell + .portfolio-engine-stack-cell::before {
+      content: "";
+    }
+  }
+
+  .portfolio-engine-stack-dot {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  .portfolio-engine-stack-cell-edge .portfolio-engine-stack-dot {
+    background-color: var(--color-tier-edge);
+  }
+
+  .portfolio-engine-stack-cell-data .portfolio-engine-stack-dot {
+    background-color: var(--color-tier-data);
+  }
+
+  .portfolio-engine-stack-cell-security .portfolio-engine-stack-dot {
+    background-color: var(--color-tier-security);
+  }
+
+  .portfolio-engine-stack-label {
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+
+  .portfolio-engine-links {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    gap: var(--space-12);
+    list-style: none;
+  }
+
+  .portfolio-engine-link {
+    inline-size: 13.75rem;
+  }
+
+  .portfolio-engine-footnote {
+    color: var(--color-chart-footnote);
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .portfolio-engine {
+      --glow-offset: 10rem;
+
+      padding-block-start: var(--space-56);
+    }
+
+    .portfolio-engine-glow {
+      inset-block-start: 19rem;
+      inline-size: 35rem;
+      block-size: 25rem;
+    }
+
+    .portfolio-engine-grid {
+      --grid-mask-x: calc(var(--portfolio-shell-left) + 7.5rem);
+      --grid-mask-y: 31.5rem;
+      --grid-mask-width: 28.125rem;
+      --grid-mask-height: 22.5rem;
+
+      background-position: calc(var(--portfolio-shell-left) + 4.5rem) 28.5rem;
+    }
+
+    .portfolio-engine-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .portfolio-engine-title {
+      font-size: var(--type-display-l-size);
+      letter-spacing: var(--type-display-l-tracking);
+      line-height: var(--type-display-l-line-height);
+    }
+
+    .portfolio-engine-cards {
+      margin-block-start: var(--space-40);
+    }
+
+    .portfolio-engine-bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (width >= 768px) and (width < 1440px) {
+    .portfolio-engine-stack {
+      inline-size: 100%;
+    }
+
+    .portfolio-engine-explore {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .portfolio-engine-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-engine-link {
+      inline-size: auto;
+      min-inline-size: 0;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .portfolio-engine-stack-cell {
+      padding-inline: var(--space-10);
+    }
+  }
+
+  @media (width >= 1200px) and (width < 1440px) {
+    .portfolio-engine-stack-cell {
+      min-inline-size: 0;
+      flex: 1 1 auto;
+      padding-inline: var(--space-12);
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .portfolio-engine {
+      --glow-offset: 11.875rem;
+
+      padding-block-start: var(--space-40);
+    }
+
+    .portfolio-engine-glow {
+      inset-block-start: 16rem;
+      inline-size: 26.25rem;
+      block-size: 20rem;
+    }
+
+    .portfolio-engine-grid {
+      --grid-mask-x: calc(var(--portfolio-shell-left) + 1.25rem);
+      --grid-mask-y: 26rem;
+      --grid-mask-width: 18.75rem;
+      --grid-mask-height: 16.25rem;
+
+      background-position: calc(var(--portfolio-shell-left) - 1.25rem) 23.5rem;
+    }
+
+    .portfolio-engine-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .portfolio-engine-index {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-8);
+    }
+
+    .portfolio-engine-title {
+      font-size: var(--type-display-m-size);
+      font-variation-settings:
+        "opsz" 14,
+        "wdth" 100;
+      letter-spacing: var(--type-display-m-tracking);
+      line-height: var(--type-display-m-line-height);
+    }
+
+    .portfolio-engine-subtitle {
+      font-size: var(--type-body-m-size);
+      line-height: var(--type-body-m-line-height);
+    }
+
+    .portfolio-engine-cards {
+      margin-block-start: var(--space-32);
+    }
+
+    .portfolio-engine-bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-engine-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      inline-size: 100%;
+      border-radius: var(--radius-lg);
+    }
+
+    .portfolio-engine-stack-cell {
+      min-inline-size: 0;
+    }
+
+    .portfolio-engine-stack-cell:nth-child(even)::before {
+      content: "";
+    }
+
+    .portfolio-engine-stack-cell:nth-child(n + 3) {
+      border-block-start: 1px solid var(--color-border-strong);
+    }
+
+    .portfolio-engine-stack-cell:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .portfolio-engine-explore {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .portfolio-engine-links {
+      flex-direction: column;
+    }
+
+    .portfolio-engine-link {
+      inline-size: auto;
+    }
+  }
+</style>

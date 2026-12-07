@@ -1,0 +1,543 @@
+---
+import EvidencePanel from "./EvidencePanel.astro";
+import { portfolioEngine } from "../data/portfolio-engine";
+
+const { label, axisLabel, ticks, baseline, delta, series, note, description } =
+  portfolioEngine.panels.evaluation;
+
+const maxTick = Number(ticks[ticks.length - 1]);
+const baselineRatio = baseline / maxTick;
+const gridlineRatios = ticks.slice(1).map((tick) => Number(tick) / maxTick);
+const yLabels = [...ticks].reverse();
+
+// The baseline rises first; the rows then illuminate in B → A → C order.
+const baselineMs = 900;
+const deltaMs = 360;
+const rowGapMs = 40;
+const rowStepMs = 400;
+const firstRowMs = baselineMs + deltaMs + rowGapMs;
+const revealDelays: Record<string, number> = {
+  B: firstRowMs,
+  A: firstRowMs + rowStepMs,
+  C: firstRowMs + rowStepMs * 2,
+};
+const revealSeries = series.map((item) => ({
+  ...item,
+  delay: revealDelays[item.key] ?? 0,
+}));
+---
+
+<EvidencePanel description={description}>
+  <div
+    class="walk"
+    data-walk-reveal
+    style={`--baseline-duration: ${baselineMs}ms; --delta-duration: ${deltaMs}ms;`}
+  >
+    <p class="walk-label">{label}</p>
+
+    <div class="walk-chart" style={`--series-count: ${series.length};`}>
+      <p class="walk-axis-title">{axisLabel}</p>
+      <div class="walk-y-labels" aria-hidden="true">
+        {yLabels.map((tick) => (
+          <span>{tick}</span>
+        ))}
+      </div>
+
+      <div
+        class="walk-plot"
+        style={`--baseline-ratio: ${baselineRatio};`}
+        aria-hidden="true"
+      >
+        {gridlineRatios.map((ratio) => (
+          <span class="walk-gridline" style={`--line-ratio: ${ratio};`}></span>
+        ))}
+        <span class="walk-baseline"></span>
+        <span class="walk-delta">Δ +{delta}</span>
+
+        <div class="walk-bars">
+          {revealSeries.map((item) => (
+            <div
+              class:list={["walk-bar", `walk-bar-${item.color}`]}
+              style={`--bar-ratio: ${item.value / maxTick}; --reveal-delay: ${item.delay}ms;`}
+            ></div>
+          ))}
+        </div>
+      </div>
+
+      <div class="walk-x-labels" aria-hidden="true">
+        {revealSeries.map((item) => (
+          <span class={`walk-text-${item.color}`}>{item.key}</span>
+        ))}
+      </div>
+    </div>
+
+    <ul class="walk-legend">
+      {revealSeries.map((item) => (
+        <li
+          class:list={["walk-legend-row", `walk-row-${item.color}`]}
+          style={`--reveal-delay: ${item.delay}ms;`}
+        >
+          <span class:list={["walk-key", `walk-text-${item.color}`]}>
+            {item.key}
+          </span>
+          <span class="walk-name">
+            {item.name}
+            {item.tag && <span class="walk-tag">{item.tag}</span>}
+          </span>
+          <span class:list={["walk-value", `walk-text-${item.color}`]}>
+            {item.value.toFixed(3)}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="walk-note">{note}</p>
+  </div>
+</EvidencePanel>
+
+<script>
+  const walk = document.querySelector<HTMLElement>("[data-walk-reveal]");
+
+  if (walk) {
+    const plot = walk.querySelector<HTMLElement>(".walk-plot");
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const setBaselineDrop = () => {
+      if (!plot) {
+        return;
+      }
+
+      const ratio = Number.parseFloat(
+        plot.style.getPropertyValue("--baseline-ratio"),
+      );
+
+      if (Number.isFinite(ratio)) {
+        plot.style.setProperty(
+          "--baseline-drop",
+          `${plot.clientHeight * ratio}px`,
+        );
+      }
+    };
+
+    setBaselineDrop();
+
+    const isNearlyFullyVisible = () => {
+      const rect = walk.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const visibleHeight =
+        Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+      return visibleHeight >= Math.min(rect.height, viewportHeight) * 0.99;
+    };
+
+    let revealed = false;
+    let frame = 0;
+
+    const reveal = () => {
+      if (revealed) {
+        return;
+      }
+
+      revealed = true;
+
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      window.removeEventListener("pageshow", schedule);
+      setBaselineDrop();
+      walk.classList.add("is-revealed");
+    };
+
+    const check = () => {
+      frame = 0;
+
+      if (isNearlyFullyVisible()) {
+        reveal();
+      }
+    };
+
+    const schedule = () => {
+      if (frame || revealed) {
+        return;
+      }
+
+      frame = requestAnimationFrame(check);
+    };
+
+    if (prefersReducedMotion || typeof requestAnimationFrame !== "function") {
+      reveal();
+    } else {
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("load", schedule, { once: true });
+      window.addEventListener("pageshow", schedule);
+      document.fonts?.ready.then(schedule);
+      schedule();
+    }
+  }
+</script>
+
+<style>
+  .walk {
+    display: flex;
+    block-size: 100%;
+    aspect-ratio: 350 / 422;
+    flex-direction: column;
+    padding: var(--space-14) var(--space-16);
+  }
+
+  .walk-label {
+    margin: 0;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-label-size);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: var(--type-chart-label-line-height);
+  }
+
+  .walk-chart {
+    display: grid;
+    min-block-size: 6rem;
+    flex: 1;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-rows: 1rem minmax(0, 1fr) 1rem;
+    column-gap: var(--space-4);
+    margin-block-start: var(--space-10);
+  }
+
+  .walk-axis-title {
+    align-self: end;
+    margin: 0;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-axis-size);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: var(--type-chart-axis-line-height);
+    opacity: 0.75;
+    grid-area: 1 / 2;
+  }
+
+  .walk-y-labels {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-label-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-chart-label-line-height);
+    opacity: 0.85;
+    grid-area: 2 / 1;
+  }
+
+  .walk-plot {
+    position: relative;
+    border-block-end: 1px solid
+      color-mix(in srgb, var(--color-text-tertiary) 50%, transparent);
+    border-inline-start: 1px solid
+      color-mix(in srgb, var(--color-text-tertiary) 50%, transparent);
+    grid-area: 2 / 2;
+  }
+
+  .walk-gridline {
+    position: absolute;
+    inset-block-end: calc(var(--line-ratio) * 100%);
+    inset-inline: 0;
+    border-block-start: 1px solid var(--color-border-subtle);
+    opacity: 0.6;
+  }
+
+  .walk-baseline {
+    position: absolute;
+    inset-block-end: calc(var(--baseline-ratio) * 100%);
+    inset-inline: 0;
+    border-block-start: 1px dashed var(--color-chart-muted);
+  }
+
+  :global(.js) .walk-baseline {
+    transform: translateY(var(--baseline-drop, 5rem));
+  }
+
+  .walk.is-revealed .walk-baseline {
+    animation: walk-baseline-rise var(--baseline-duration)
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes walk-baseline-rise {
+    from {
+      transform: translateY(var(--baseline-drop, 5rem));
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .walk-delta {
+    position: absolute;
+    inset-block-end: calc(var(--baseline-ratio) * 100% + 0.25rem);
+    inset-inline-start: 28%;
+    color: var(--color-chart-blue);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-label-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-chart-label-line-height);
+    white-space: nowrap;
+  }
+
+  :global(.js) .walk-delta {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .walk.is-revealed .walk-delta {
+    animation: walk-delta-in var(--delta-duration) ease-out
+      var(--baseline-duration) both;
+  }
+
+  @keyframes walk-delta-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .walk-bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--series-count), minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .walk-bar {
+    position: relative;
+    inline-size: 46%;
+    max-inline-size: 2.75rem;
+    justify-self: center;
+    block-size: calc(var(--bar-ratio) * 100%);
+    border-radius: 2px 2px 0 0;
+  }
+
+  .walk.is-revealed .walk-bar {
+    animation: walk-bar-highlight 0.75s ease-out var(--reveal-delay, 0ms) both;
+  }
+
+  .walk-bar::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 2px;
+    border-radius: 1px;
+    background-color: var(--bar-cap);
+    content: "";
+  }
+
+  .walk-bar-blue {
+    --bar-cap: var(--color-chart-blue);
+    --bar-glow: color-mix(in srgb, var(--color-chart-blue) 35%, transparent);
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-chart-blue) 30%,
+      transparent
+    );
+  }
+
+  .walk-bar-slate {
+    --bar-cap: color-mix(in srgb, var(--color-chart-muted) 75%, transparent);
+    --bar-glow: color-mix(in srgb, var(--color-chart-muted) 28%, transparent);
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-chart-muted) 18%,
+      transparent
+    );
+  }
+
+  .walk-bar-amber {
+    --bar-cap: color-mix(in srgb, var(--color-chart-amber) 75%, transparent);
+    --bar-glow: color-mix(in srgb, var(--color-chart-amber) 32%, transparent);
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-chart-amber) 18%,
+      transparent
+    );
+  }
+
+  @keyframes walk-bar-highlight {
+    0%,
+    100% {
+      box-shadow: 0 0 0 transparent;
+      filter: brightness(1);
+    }
+
+    35%,
+    65% {
+      box-shadow: 0 0 8px var(--bar-glow);
+      filter: brightness(1.2);
+    }
+  }
+
+  .walk-x-labels {
+    display: grid;
+    grid-template-columns: repeat(var(--series-count), minmax(0, 1fr));
+    align-items: center;
+    color: var(--color-chart-blue);
+    font-family: var(--font-mono);
+    font-size: var(--type-code-xs-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-code-xs-line-height);
+    text-align: center;
+    grid-area: 3 / 2;
+  }
+
+  .walk-text-blue {
+    color: var(--color-chart-blue);
+  }
+
+  .walk-text-slate {
+    color: var(--color-chart-muted);
+  }
+
+  .walk-text-amber {
+    color: var(--color-chart-amber);
+  }
+
+  .walk-legend {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 0;
+    margin: var(--space-14) 0.875rem 0;
+    list-style: none;
+  }
+
+  .walk-legend-row {
+    display: grid;
+    min-block-size: 1.625rem;
+    align-items: center;
+    border-block-start: 1px solid var(--color-border-subtle);
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    gap: var(--space-10);
+  }
+
+  .walk.is-revealed .walk-legend-row {
+    animation: walk-row-reveal 0.75s ease-out var(--reveal-delay, 0ms) both;
+  }
+
+  .walk-row-blue {
+    --row-tint: color-mix(in srgb, var(--color-chart-blue) 8%, transparent);
+  }
+
+  .walk-row-slate {
+    --row-tint: color-mix(in srgb, var(--color-chart-muted) 8%, transparent);
+  }
+
+  .walk-row-amber {
+    --row-tint: color-mix(in srgb, var(--color-chart-amber) 8%, transparent);
+  }
+
+  @keyframes walk-row-reveal {
+    0%,
+    100% {
+      background-color: transparent;
+    }
+
+    30%,
+    70% {
+      background-color: var(--row-tint);
+    }
+  }
+
+  .walk-key,
+  .walk-value {
+    font-family: var(--font-mono);
+    font-size: var(--type-code-xs-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-code-xs-line-height);
+  }
+
+  .walk-name {
+    display: flex;
+    align-items: center;
+    color: var(--color-chart-value);
+    font-family: var(--font-body);
+    font-size: var(--type-body-caption-size);
+    font-weight: var(--weight-medium);
+    line-height: 1.125rem;
+    gap: var(--space-8);
+  }
+
+  .walk-tag {
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--type-chart-axis-size);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: var(--type-chart-axis-line-height);
+  }
+
+  .walk-value {
+    font-size: 0.75rem;
+  }
+
+  .walk-note {
+    padding-block-start: var(--space-8);
+    margin: auto 0 0;
+    color: var(--color-chart-muted);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .walk-bar,
+    .walk-legend-row,
+    .walk-baseline,
+    .walk-delta {
+      animation-delay: 0s !important;
+    }
+  }
+
+  @media (width >= 1200px) and (width < 1440px) {
+    .walk {
+      inline-size: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .walk {
+      aspect-ratio: 334 / 250;
+      padding: var(--space-12) var(--space-16);
+    }
+
+    .walk-chart {
+      min-block-size: 4.5rem;
+    }
+
+    .walk-legend-row {
+      min-block-size: 1.125rem;
+    }
+
+    .walk-note {
+      padding-block-start: 0;
+    }
+  }
+</style>

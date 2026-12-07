@@ -1,0 +1,265 @@
+---
+interface Props {
+  id: string;
+  indicatorId: string;
+  index: string;
+  label: string;
+  title: string;
+  meta?: string;
+  balanced?: boolean;
+  variant?: "section" | "contact";
+}
+
+const {
+  id,
+  indicatorId,
+  index,
+  label,
+  title,
+  meta,
+  balanced,
+  variant = "section",
+} = Astro.props;
+const isContact = variant === "contact";
+const titleParts = title.trim().split(/\s+/);
+const titleEnd = titleParts.pop() ?? title;
+const titleStart = titleParts.join(" ");
+---
+
+<div
+  class:list={[
+    "section-opener",
+    balanced && "section-opener-balanced",
+    isContact && "section-opener-contact",
+  ]}
+>
+  <p
+    class="section-opener-eyebrow type-code-caps-m"
+    id={indicatorId}
+    data-nav-focus-target
+  >
+    <span class="section-opener-index">{index}</span>
+    <span class="section-opener-dash" aria-hidden="true"></span>
+    <span class="section-opener-label">{label}</span>
+  </p>
+
+  <h2 class="section-opener-title type-section" id={id}>
+    {isContact ? (
+      title
+    ) : (
+      <>
+        {titleStart ? `${titleStart} ` : ""}
+        <span class="section-opener-title-end">{titleEnd}</span>
+      </>
+    )}
+  </h2>
+
+  {!isContact && meta && (
+    <div class="section-opener-rule">
+      <span class="section-opener-node" aria-hidden="true">
+        <img src="/icons/hero/scroll-node.svg" width="27" height="27" alt="" />
+      </span>
+      <span class="section-opener-line" aria-hidden="true"></span>
+      <p class="section-opener-meta type-code-caps-m">{meta}</p>
+    </div>
+  )}
+</div>
+
+<style>
+  .section-opener {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.375rem;
+  }
+
+  .section-opener-balanced {
+    gap: 0.625rem;
+  }
+
+  .section-opener-contact {
+    gap: var(--space-28);
+  }
+
+  .section-opener-eyebrow {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: var(--space-14);
+  }
+
+  :global(.js) .section-opener-eyebrow {
+    scroll-margin-block-start: calc(
+      var(--header-offset-condensed) + var(--space-48)
+    );
+  }
+
+  .section-opener-index {
+    color: var(--color-tier-data);
+  }
+
+  .section-opener-dash {
+    inline-size: 2.75rem;
+    block-size: 1px;
+    background-color: var(--color-line-amber);
+  }
+
+  .section-opener-label {
+    color: var(--color-text-secondary);
+  }
+
+  .section-opener-title {
+    /* Fontsource renders wider than the Figma text at this size; wdth 88
+       keeps the 1440px title on one line and the tablet title on one line. */
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 88;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-text-primary) 0%,
+      var(--color-text-primary) 60%,
+      var(--color-name-end) 100%
+    );
+    background-clip: text;
+    color: transparent;
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-background-clip: text;
+  }
+
+  .section-opener-contact .section-opener-title {
+    max-inline-size: 100%;
+    background-image: none;
+    color: var(--color-text-primary);
+    font-size: 4rem;
+    font-variation-settings:
+      "opsz" 14,
+      "wdth" 96;
+    letter-spacing: -0.03em;
+    line-height: 1.2031;
+  }
+
+  .section-opener-balanced .section-opener-title {
+    margin-block-start: 1.5rem;
+  }
+
+  @media (width >= 768px) {
+    .section-opener:not(.section-opener-contact) {
+      container-type: inline-size;
+    }
+
+    /* The widest title measures 9.9373em at wdth 88; 9.95 leaves a
+       1.0-1.5px guard across the 688-1200px content shells, so the same
+       rule covers tablet and desktop: all three titles keep one line and
+       the widest ends at the content edge. The contact opener is excluded:
+       it keeps its own multi-line sizing. */
+    .section-opener:not(.section-opener-contact) .section-opener-title {
+      font-size: calc(100cqi / 9.95);
+      line-height: 1;
+    }
+  }
+
+  .section-opener-rule {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    gap: var(--space-16);
+  }
+
+  .section-opener-balanced .section-opener-rule {
+    margin-block-start: 1.5625rem;
+  }
+
+  .section-opener-node {
+    position: relative;
+    display: inline-flex;
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .section-opener-node img {
+    max-inline-size: none;
+  }
+
+  .section-opener-line {
+    flex: 1;
+    block-size: 1px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-line-amber) 0%,
+      var(--color-line-ink-mid) 35%,
+      var(--color-line-ink-end) 100%
+    );
+  }
+
+  .section-opener-meta {
+    color: var(--color-text-secondary);
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  @media (width >= 768px) and (width < 1200px) {
+    .section-opener-balanced {
+      gap: 1rem;
+    }
+
+    .section-opener-balanced .section-opener-title {
+      margin-block-start: 0.75rem;
+    }
+
+    .section-opener-balanced .section-opener-rule {
+      margin-block-start: 0.9063rem;
+    }
+  }
+
+  @media (width <= 767.98px) {
+    .section-opener-title {
+      background-image: none;
+      color: var(--color-text-primary);
+    }
+
+    .section-opener-title-end {
+      background-image: linear-gradient(
+        90deg,
+        var(--color-text-primary) 0%,
+        var(--color-text-primary) 50%,
+        var(--color-name-end) 100%
+      );
+      background-clip: text;
+      color: transparent;
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-background-clip: text;
+    }
+
+    .section-opener-balanced {
+      gap: 1.125rem;
+    }
+
+    .section-opener-balanced .section-opener-title {
+      margin-block-start: 0.5rem;
+    }
+
+    .section-opener-balanced .section-opener-rule {
+      margin-block-start: 0.4375rem;
+    }
+
+    .section-opener-contact .section-opener-title {
+      font-size: 2.75rem;
+    }
+
+    .section-opener:not(.section-opener-contact) {
+      container-type: inline-size;
+    }
+
+    /* The widest mobile word (ENGINEERING) measures 5.6595em at wdth 88;
+       5.68 leaves about 1px at the 350px phone shell, so the first word fills
+       the line and the second word wraps to its own line. The contact opener
+       is excluded: it keeps its own multi-line sizing. */
+    .section-opener:not(.section-opener-contact) .section-opener-title {
+      font-size: calc(100cqi / 5.68);
+      line-height: 1;
+    }
+  }
+</style>
