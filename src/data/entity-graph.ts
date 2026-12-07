@@ -88,7 +88,7 @@ export function createEntityGraph(canonicalUrl: URL) {
           name: thesis.title,
           alternateName: thesis.originalTitle,
           url: thesis.url,
-          dateproductPublished: thesis.published,
+          datePublished: thesis.published,
           inLanguage: "es",
           author: { "@id": personId },
           inSupportOf: thesis.degree,
