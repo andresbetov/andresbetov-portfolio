@@ -93,7 +93,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://portfolio-production.andresbetov.workers.dev
+      url: https://andresbetov.com
     concurrency:
       group: deploy-production
       cancel-in-progress: false
