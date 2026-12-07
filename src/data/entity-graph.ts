@@ -2,6 +2,29 @@ import { institutions } from "./education";
 import { hero } from "./hero";
 import { site } from "./site";
 
+// Verified profile facts, published only as structured text in the graph.
+const thesis = {
+  title:
+    "Guide for Creating a Microservices Architecture with a Best Practices Approach",
+  originalTitle:
+    "Guía para la Creación de una Arquitectura de Microservicios con un Enfoque de Buenas Prácticas",
+  url: "https://doi.org/10.5281/zenodo.23679956",
+  published: "2026-10-27",
+  degree: "Systems Engineering",
+  institution: "Universidad ECCI",
+} as const;
+
+const certificate = {
+  name: "EF SET English Certificate",
+  result: "C1 Advanced, 66/100",
+  issuer: "EF SET",
+  url: "https://cert.efset.org/UKby9y",
+  issued: "2025-09-01",
+} as const;
+
+const languages = ["Spanish", "English"] as const;
+const location = { city: "Bogotá", countryCode: "CO" } as const;
+
 // The owner explicitly consented to publishing the legal-name variants.
 const legalNames = [
   "Julián Andrés Bermúdez Tovar",
@@ -59,6 +82,41 @@ export function createEntityGraph(canonicalUrl: URL) {
           name: institution.name,
         })),
         award: awards,
+        subjectOf: {
+          "@type": "Thesis",
+          "@id": `${url}#thesis`,
+          name: thesis.title,
+          alternateName: thesis.originalTitle,
+          url: thesis.url,
+          dateproductPublished: thesis.published,
+          inLanguage: "es",
+          author: { "@id": personId },
+          inSupportOf: thesis.degree,
+          sourceOrganization: {
+            "@type": "CollegeOrUniversity",
+            name: thesis.institution,
+          },
+        },
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          name: certificate.name,
+          credentialCategory: certificate.result,
+          recognizedBy: {
+            "@type": "Organization",
+            name: certificate.issuer,
+          },
+          url: certificate.url,
+          dateCreated: certificate.issued,
+        },
+        knowsLanguage: languages.map((name) => ({
+          "@type": "Language",
+          name,
+        })),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: location.city,
+          addressCountry: location.countryCode,
+        },
         knowsAbout: [
           "Distributed systems",
           "Microservices",
