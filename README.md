@@ -177,13 +177,14 @@ request is out of date and cannot merge.
 Wrangler is configured in `wrangler.jsonc`: the base Worker is `portfolio-development`, and
 `--env production` targets `portfolio-production`. The development Worker serves `dist/` as
 static assets on `workers.dev`; the production Worker will do the same once the first
-promotion is deployed. `public/_headers` is copied into `dist/` on build: it applies a
-`noindex` rule to the development hostname only, caches fingerprinted `_astro` assets
-immutably, and bounds caching for stable fonts, icons, images, and the favicon. HTML keeps
-the platform's revalidation behavior. `robots.txt` allows crawling and points at the
-canonical `sitemap-index.xml`; the document head repeats that discovery link. Both hosts
-serve the same files, so the hostname-scoped `noindex` header remains the only thing that
-keeps the development Worker out of search results.
+promotion is deployed. `public/_headers` is copied into `dist/` on build: it applies
+hostname-scoped `noindex` rules to the development and production Workers, caches
+fingerprinted `_astro` assets immutably, and bounds caching for stable fonts, icons,
+images, and the favicon. HTML keeps the platform's revalidation behavior. `robots.txt`
+allows crawling and points at the canonical `sitemap-index.xml`; the document head repeats
+that discovery link. Both Workers serve the same files, so the hostname-scoped `noindex`
+headers remain the only thing keeping their `workers.dev` hosts out of search results
+while the canonical domain stays indexable.
 
 | Command                                                 | Purpose                                                          |
 | :------------------------------------------------------ | :--------------------------------------------------------------- |
@@ -221,7 +222,7 @@ Rollback is manual through Cloudflare Deployments or
 
 Production promotion, the final external CV URL, the 1200×630 Open Graph image, the
 validated content model, manual accessibility evaluation, Lighthouse CI, and CSP/security
-headers beyond the development `noindex` rule are intentionally deferred. CSP will be added through Astro's
-`security.csp` (hashes) once the client-side script surface is consolidated, or analytics
-are introduced; HSTS belongs in the Cloudflare dashboard once a custom domain is
-connected.
+headers beyond the hostname-scoped `noindex` rules are intentionally deferred. CSP will
+be added through Astro's `security.csp` (hashes) once the client-side script surface is
+consolidated, or analytics are introduced; HSTS belongs in the Cloudflare dashboard once
+a custom domain is connected.
