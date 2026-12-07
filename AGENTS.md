@@ -68,8 +68,9 @@ Single-context: root `GLOSSARY.md`; ADRs live in `docs/adr/` when present. See `
 
 ## Pointers
 
-- `README.md` — commands, definition of done, GitFlow, deployment, deferred work.
+- `README.md` — public portfolio overview and local setup.
 - `package.json` — scripts.
 - `.github/workflows/ci-cd.yml` — CI/CD.
+- `docs/deployment.md` — recovery steps for failed deployments and Worker rollbacks.
 - `docs/agents/` — issue tracker, domain docs, triage labels.
 - `docs/visual-system.md` — durable layout, spacing, anchor, atmosphere, and breakpoint decisions.
