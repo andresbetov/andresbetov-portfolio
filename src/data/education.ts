@@ -72,7 +72,7 @@ export const institutions: readonly Institution[] = [
           "Developed skills in Python, Java, SQL and REST APIs to build, test and deploy web applications in agile teams.",
         credential: {
           label: "View credential",
-          href: "https://drive.google.com/file/d/1OYCJL38A55OEpjeo5soQ7lWWB_1TFBFm/view?usp=sharing",
+          href: "https://files.andresbetov.com/certificates/mision-tic-ueb-2022.pdf",
         },
       },
     ],

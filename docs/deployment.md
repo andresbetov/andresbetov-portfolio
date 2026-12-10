@@ -11,8 +11,12 @@ that creates `main`.
   deployment, rerun the failed `deploy-development` job for the pull request head
   SHA. Do not push to `develop` while that pull request is open.
 - After a promotion, sync `main` back into `develop` before the next promotion.
-  Open a pull request from `main` to `develop` or use the promotion pull
-  request's **Update branch** action.
+  Open a pull request from `main` to `develop` and merge it with a **merge
+  commit**, not a squash, so the squash commit on `main` becomes an ancestor of
+  `develop`. The `develop` ruleset allows both merge and squash for this reason.
+  If the pull request has no file changes, add an empty commit on a branch based
+  on `main` and merge that instead. The promotion pull request's **Update branch**
+  action may be unavailable because `develop` is protected.
 - To roll back, use Cloudflare's Deployments page or run
   `npx wrangler rollback <version-id> --env production`. Omit
   `--env production` to roll back the development Worker.
