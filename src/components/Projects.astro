@@ -30,7 +30,7 @@ import { projectsSection } from "../data/projects";
   .projects {
     position: relative;
     overflow: clip;
-    padding-block: 3.4375rem 2.5rem;
+    padding-block: var(--section-seam-gap) 2.5rem;
   }
 
   /*
@@ -98,17 +98,7 @@ import { projectsSection } from "../data/projects";
     }
   }
 
-  @media (width >= 768px) and (width < 1200px) {
-    .projects {
-      padding-block-start: 2.5938rem;
-    }
-  }
-
   @media (width <= 767.98px) {
-    .projects {
-      padding-block-start: 2.0625rem;
-    }
-
     .projects-glow-ambient {
       inset-block-start: 21.25rem;
       inset-inline-start: calc(100% - 15.625rem);

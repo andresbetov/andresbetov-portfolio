@@ -320,6 +320,12 @@
   /* Layout */
   --layout-max-width: 75rem;
   --layout-gutter: var(--space-20);
+
+  /* Header → seam clearance on hash navigation. */
+  --section-anchor-gap: var(--space-8);
+
+  /* Seam → section indicator. Mirrors each section's top padding. */
+  --section-seam-gap: 3.4375rem;
   --header-top: var(--space-24);
   --header-nav-height: 3.5rem;
   --header-gap: var(--space-12);
@@ -371,6 +377,7 @@
     --type-section-line-height: 4rem;
     --type-beyond-title-size: 2.375rem;
     --type-beyond-title-line-height: 2.875rem;
+    --section-seam-gap: 2.5938rem;
   }
 }
 
@@ -386,5 +393,6 @@
     --type-section-size: 2.75rem;
     --type-section-line-height: 2.75rem;
     --grid-cell: 5rem;
+    --section-seam-gap: 2.0625rem;
   }
 }

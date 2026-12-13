@@ -66,7 +66,8 @@ repository.
   seam is full-bleed.
 - Experience and Education use `3.4375rem` desktop, `2.5938rem` tablet, and
   `2.0625rem` mobile top padding so the seam sits 55/41.5/33px above the
-  indicator.
+  indicator. The values are exposed as `--section-seam-gap` and also feed the
+  section top padding, so the seam and the nav anchor cannot drift apart.
 - Projects uses the same three top-padding values so its new seam matches the
   other sections. Its bottom padding stays `2.5rem`.
 - The “Beyond the featured work” block is tuned so the visual gap above and
@@ -241,9 +242,11 @@ repository.
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
   filtering `#contact`.
-- With JavaScript, the indicator carries `data-nav-focus-target` and
-  `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
-  it lands 48px below the condensed fixed header. Without JavaScript the header
+- With JavaScript, the indicator carries `data-nav-focus-target` and a
+  `scroll-margin-block-start` of the condensed header offset, the 8px
+  `--section-anchor-gap`, and the responsive `--section-seam-gap`. The section
+  seam lands 8px below the condensed fixed header and the indicator follows at
+  the 55/41.5/33px gap (96/56/40px in the Footer). Without JavaScript the header
   is in flow, so the scroll offsets are not applied. Clicked links, direct hash
   loads, and Back/Forward add `tabindex="-1"` and focus the indicator without
   scrolling. `#main` uses the full `--header-offset` for the skip link.
