@@ -232,15 +232,15 @@ repository.
 
 ## Navigation and anchors
 
-| Link             | Target element                 | Heading for aria-labelledby |
-| :--------------- | :----------------------------- | :-------------------------- |
-| `#01-projects`   | Projects indicator `<p>`       | `#projects-title`           |
-| `#02-experience` | Experience indicator `<p>`     | `#experience`               |
-| `#03-education`  | Education indicator `<p>`      | `#education`                |
-| `#04-contact`    | Footer contact indicator `<p>` | `#contact`                  |
+| Link          | Target element                 | Heading for aria-labelledby |
+| :------------ | :----------------------------- | :-------------------------- |
+| `#projects`   | Projects indicator `<p>`       | `#projects-title`           |
+| `#experience` | Experience indicator `<p>`     | `#experience-title`         |
+| `#education`  | Education indicator `<p>`      | `#education-title`          |
+| `#contact`    | Footer contact indicator `<p>` | `#contact-title`            |
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
-  filtering `#04-contact`.
+  filtering `#contact`.
 - With JavaScript, the indicator carries `data-nav-focus-target` and
   `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` so
   it lands 48px below the condensed fixed header. Without JavaScript the header

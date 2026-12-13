@@ -5,7 +5,7 @@ import SectionOpener from "./SectionOpener.astro";
 import { educationSection, institutions } from "../data/education";
 ---
 
-<section class="education" aria-labelledby="education">
+<section class="education" aria-labelledby="education-title">
   <span class="section-seam" aria-hidden="true"></span>
   <span class="section-fade" aria-hidden="true"></span>
   <div class="section-grid education-grid" aria-hidden="true"></div>
@@ -13,8 +13,8 @@ import { educationSection, institutions } from "../data/education";
 
   <div class="education-content shell-container">
     <SectionOpener
-      id="education"
-      indicatorId="03-education"
+      id="education-title"
+      indicatorId="education"
       {...educationSection}
       balanced
     />

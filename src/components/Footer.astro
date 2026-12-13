@@ -4,13 +4,11 @@ import { footer } from "../data/footer";
 import { navigation } from "../data/navigation";
 import { site } from "../data/site";
 
-const footerNavigation = navigation.filter(
-  (item) => item.href !== "#04-contact",
-);
+const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 const copyrightYear = new Date().getFullYear();
 ---
 
-<footer class="footer" aria-labelledby="contact">
+<footer class="footer" aria-labelledby="contact-title">
   <span class="section-seam footer-seam" aria-hidden="true"></span>
   <span class="footer-glow" aria-hidden="true"></span>
   <div class="section-grid footer-grid" aria-hidden="true"></div>
@@ -19,8 +17,8 @@ const copyrightYear = new Date().getFullYear();
     <div class="footer-main">
       <div class="footer-contact">
         <SectionOpener
-          id="contact"
-          indicatorId="04-contact"
+          id="contact-title"
+          indicatorId="contact"
           index={footer.index}
           label={footer.label}
           title={footer.title}

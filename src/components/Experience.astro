@@ -5,15 +5,15 @@ import SectionOpener from "./SectionOpener.astro";
 import { experience, experienceSection } from "../data/experience";
 ---
 
-<section class="experience" aria-labelledby="experience">
+<section class="experience" aria-labelledby="experience-title">
   <span class="section-seam" aria-hidden="true"></span>
   <span class="experience-glow" aria-hidden="true"></span>
   <div class="section-grid experience-grid" aria-hidden="true"></div>
 
   <div class="experience-content shell-container">
     <SectionOpener
-      id="experience"
-      indicatorId="02-experience"
+      id="experience-title"
+      indicatorId="experience"
       {...experienceSection}
       balanced
     />
