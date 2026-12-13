@@ -1,0 +1,21 @@
+# Public project links. Cloudflare applies this file before serving dist/ and
+# does not serve it. Matching is exact and case-sensitive, so each alias lists
+# both slash variants. A redirect wins over a future page at the same path.
+# Test with `npm run build && npx wrangler dev`; `astro dev` and `astro preview`
+# do not apply this file.
+# https://developers.cloudflare.com/workers/static-assets/redirects/
+
+/elara https://github.com/elara-app 301
+/elara/ https://github.com/elara-app 301
+
+/sp500 https://github.com/andresbetov/sp500-dataset-ml-pipeline 301
+/sp500/ https://github.com/andresbetov/sp500-dataset-ml-pipeline 301
+
+/portfolio-engine https://github.com/andresbetov/hierarchical-clustering-portfolio-selector 301
+/portfolio-engine/ https://github.com/andresbetov/hierarchical-clustering-portfolio-selector 301
+
+/github https://github.com/andresbetov 301
+/github/ https://github.com/andresbetov 301
+
+/source https://github.com/andresbetov/andresbetov-portfolio 301
+/source/ https://github.com/andresbetov/andresbetov-portfolio 301
