@@ -4,13 +4,11 @@ import { footer } from "../data/footer";
 import { navigation } from "../data/navigation";
 import { site } from "../data/site";
 
-const footerNavigation = navigation.filter(
-  (item) => item.href !== "#04-contact",
-);
+const footerNavigation = navigation.filter((item) => item.href !== "#contact");
 const copyrightYear = new Date().getFullYear();
 ---
 
-<footer class="footer" aria-labelledby="contact">
+<footer class="footer" aria-labelledby="contact-title">
   <span class="section-seam footer-seam" aria-hidden="true"></span>
   <span class="footer-glow" aria-hidden="true"></span>
   <div class="section-grid footer-grid" aria-hidden="true"></div>
@@ -19,8 +17,8 @@ const copyrightYear = new Date().getFullYear();
     <div class="footer-main">
       <div class="footer-contact">
         <SectionOpener
-          id="contact"
-          indicatorId="04-contact"
+          id="contact-title"
+          indicatorId="contact"
           index={footer.index}
           label={footer.label}
           title={footer.title}
@@ -168,11 +166,12 @@ const copyrightYear = new Date().getFullYear();
       var(--layout-gutter),
       (100% - var(--layout-max-width)) / 2
     );
+    --section-seam-gap: 6rem;
 
     position: relative;
     z-index: 1;
     overflow: clip;
-    padding-block: 6rem;
+    padding-block: var(--section-seam-gap);
     background-image: linear-gradient(
       180deg,
       var(--color-surface-footer-start) 0%,
@@ -590,7 +589,7 @@ const copyrightYear = new Date().getFullYear();
 
   @media (width >= 768px) and (width < 1200px) {
     .footer {
-      padding-block: 3.5rem;
+      --section-seam-gap: 3.5rem;
     }
 
     .footer-glow {
@@ -658,7 +657,7 @@ const copyrightYear = new Date().getFullYear();
 
   @media (width <= 767.98px) {
     .footer {
-      padding-block: 2.5rem;
+      --section-seam-gap: 2.5rem;
     }
 
     .footer-actions {

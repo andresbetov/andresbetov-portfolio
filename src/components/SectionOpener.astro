@@ -90,7 +90,8 @@ const titleStart = titleParts.join(" ");
 
   :global(.js) .section-opener-eyebrow {
     scroll-margin-block-start: calc(
-      var(--header-offset-condensed) + var(--space-48)
+      var(--header-offset-condensed) + var(--section-anchor-gap) +
+        var(--section-seam-gap)
     );
   }
 
