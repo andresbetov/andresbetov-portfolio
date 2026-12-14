@@ -233,16 +233,25 @@ repository.
 
 ## Navigation and anchors
 
-| Link          | Target element                 | Heading for aria-labelledby |
-| :------------ | :----------------------------- | :-------------------------- |
-| `#projects`   | Projects indicator `<p>`       | `#projects-title`           |
-| `#experience` | Experience indicator `<p>`     | `#experience-title`         |
-| `#education`  | Education indicator `<p>`      | `#education-title`          |
-| `#contact`    | Footer contact indicator `<p>` | `#contact-title`            |
+| Link                | Target element                 | Heading for aria-labelledby |
+| :------------------ | :----------------------------- | :-------------------------- |
+| `#projects`         | Projects indicator `<p>`       | `#projects-title`           |
+| `#experience`       | Experience indicator `<p>`     | `#experience-title`         |
+| `#education`        | Education indicator `<p>`      | `#education-title`          |
+| `#contact`          | Footer contact indicator `<p>` | `#contact-title`            |
+| `#elara`            | Elara header `<header>`        | `#elara-title`              |
+| `#portfolio-engine` | Portfolio Engine `<header>`    | `#pce-title`                |
+| `#sp500`            | S&P 500 header `<header>`      | `#sp500-title`              |
 
 - `navigation.ts` owns the four hrefs. The Footer nav excludes Contact by
   filtering `#contact`.
-- With JavaScript, the indicator carries `data-nav-focus-target` and a
+- Featured project anchors target each project header with
+  `scroll-margin-block-start: calc(var(--header-offset-condensed) + 48px)` and
+  focus the project `<h3>` on direct loads and Back/Forward. The hashes are the
+  showcase URLs; `/elara`, `/portfolio-engine`, and `/sp500` are the repository
+  redirects. The heading is a non-interactive focus target, so it suppresses the
+  global focus outline; section indicators keep theirs.
+- With JavaScript, the section indicator carries `data-nav-focus-target` and a
   `scroll-margin-block-start` of the condensed header offset, the 8px
   `--section-anchor-gap`, and the responsive `--section-seam-gap`. The section
   seam lands 8px below the condensed fixed header and the indicator follows at
@@ -254,8 +263,8 @@ repository.
   gradient that fades at the edges.
 - Clicked in-page links (header, footer, and back-to-top) animate through the
   `BaseLayout.astro` enhancement: `scrollIntoView` with smooth behavior and a
-  `pushState` history entry. The indicator's scroll margin still positions the
-  destination, focus moves without scrolling, and the reduced-motion preference
+  `pushState` history entry. The destination's scroll margin still positions the
+  target, focus moves without scrolling, and the reduced-motion preference
   falls back to an instant jump. Direct hash loads and Back/Forward focus the
   matching indicator and scroll instantly without adding a history entry; an
   empty hash on history traversal does not force focus or scroll. The skip link
